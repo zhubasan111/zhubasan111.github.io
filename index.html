@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>路过人间</title>
+  <title>“路过人间”</title>
   <link rel="icon" type="image/x-icon" href="./Images/miku-icon.ico" />
   <style>
     * {
@@ -28,12 +28,37 @@
       padding: 24px;
     }
 
+    main {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+    }
+
     h1 {
       font-size: clamp(2rem, 5vw, 3.25rem);
       font-weight: 400;
-      letter-spacing: 0.28em;
-      text-indent: 0.28em;
+      letter-spacing: 0.22em;
+      text-indent: 0.22em;
       user-select: none;
+    }
+
+    .frog-link {
+      display: inline-block;
+      line-height: 0;
+      border-radius: 14px;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .frog-link:hover {
+      transform: translateY(-3px) scale(1.04);
+    }
+
+    .frog-link img {
+      display: block;
+      max-width: 150px;
+      height: auto;
+      border-radius: 14px;
     }
 
     @media (prefers-color-scheme: dark) {
@@ -46,6 +71,11 @@
   </style>
 </head>
 <body>
-  <h1>路过人间</h1>
+  <main>
+    <h1>“路过人间”</h1>
+    <a class="frog-link" href="./blindspot/" aria-label="进入盲点推理游戏">
+      <img src="./Images/Frog_Sing.gif" alt="Frog Sing" />
+    </a>
+  </main>
 </body>
 </html>
