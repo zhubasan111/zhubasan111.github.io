@@ -1,15 +1,51 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <title>Kukuku ~~!!!</title>
-        <link rel="icon" type="image/x-icon" href="./Images/miku-icon.ico">
-        <meta charset="utf-8"> 
-    </head>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>路过人间</title>
+  <link rel="icon" type="image/x-icon" href="./Images/miku-icon.ico" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-    <body>
-      <h1>“路过人间”</h1>
-      <p>Per aspera ad astra.</p><br>
-      <img src="Images/sky.jpeg" alt="sky" height="300"><br>
+    html,
+    body {
+      height: 100%;
+      background: #faf9f6;
+      color: #1f1f1f;
+      font-family: "Songti SC", "Noto Serif SC", "STSong", "PingFang SC", Georgia, serif;
+      -webkit-font-smoothing: antialiased;
+    }
 
-    </body>
+    body {
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.25rem);
+      font-weight: 400;
+      letter-spacing: 0.28em;
+      text-indent: 0.28em;
+      user-select: none;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      html,
+      body {
+        background: #121212;
+        color: #eae8e3;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>路过人间</h1>
+</body>
 </html>
