@@ -113,17 +113,17 @@
   const BOT_QUESTIONS = [
     { text: { en: 'Is it a living thing?', zh: '它是活的生物吗？' }, trait: 'alive' },
     { text: { en: 'Is it man-made?', zh: '它是人造的吗？' }, trait: 'manmade' },
-    { text: { en: 'Can you eat or drink it?', zh: '它能吃或能喝吗？' }, trait: 'edible' },
+    { text: { en: 'Can you eat it?', zh: '它是可以吃的食物吗？' }, trait: 'edible' },
     { text: { en: 'Is it larger than a car?', zh: '它比汽车大吗？' }, trait: 'big' },
-    { text: { en: 'Does it live in or involve water?', zh: '它生活在水里或和水有关吗？' }, trait: 'water' },
+    { text: { en: 'Does it live in water?', zh: '它生活在水里吗？' }, trait: 'water' },
     { text: { en: 'Is it an animal?', zh: '它是一种动物吗？' }, trait: 'animal' },
     { text: { en: 'Can it fly?', zh: '它会飞吗？' }, trait: 'flies' },
     { text: { en: 'Can you easily hold it in one hand?', zh: '能用一只手轻松拿起来吗？' }, trait: 'handheld' },
     { text: { en: 'Does it use electricity?', zh: '它需要用电吗？' }, trait: 'electric' },
-    { text: { en: 'Is it a place or landmark?', zh: '它是一个地点或著名地标吗？' }, trait: 'place' },
+    { text: { en: 'Is it a famous landmark?', zh: '它是一个著名地标吗？' }, trait: 'place' },
     { text: { en: 'Is it usually sweet?', zh: '它通常是甜的吗？' }, trait: 'sweet' },
     { text: { en: 'Is it typically served hot?', zh: '它通常是热着吃的吗？' }, trait: 'hot' },
-    { text: { en: 'Is it associated with cold weather?', zh: '它和寒冷或冰雪有关吗？' }, trait: 'cold' },
+    { text: { en: 'Is it associated with cold weather?', zh: '它和寒冷天气有关吗？' }, trait: 'cold' },
     { text: { en: 'Is it a mammal?', zh: '它是哺乳动物吗？' }, trait: 'mammal' },
   ];
 

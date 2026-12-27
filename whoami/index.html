@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>盲点推理 — 多人猜词网格游戏</title>
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <title>我是谁 — 多人推理猜词游戏</title>
+  <link rel="stylesheet" href="styles.css?v=7" />
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -14,8 +14,8 @@
         <div class="brand" id="brandBtn">
           <span class="brand-mark" aria-hidden="true">?</span>
           <div class="brand-text">
-            <span class="brand-title" id="brandTitle">盲点推理</span>
-            <span class="brand-sub" id="brandSub">多人猜词推理网格</span>
+            <span class="brand-title" id="brandTitle">我是谁</span>
+            <span class="brand-sub" id="brandSub">多人推理猜词游戏</span>
           </div>
         </div>
 
@@ -74,32 +74,53 @@
 
     <!-- ==================== VIEW 1: CREATE & JOIN ROOM MENU ==================== -->
     <main class="menu-view" id="menuView">
-      <div class="menu-container">
-        <div class="menu-hero">
-          <h1 id="menuHeroTitle"></h1>
-          <p id="menuHeroDesc"></p>
-        </div>
+      <div class="menu-split-container">
+        <!-- LEFT COLUMN: Rules & How to Play -->
+        <aside class="rules-panel">
+          <div class="rules-hero">
+            <span class="rules-kicker" id="rulesKicker"></span>
+            <h1 id="menuHeroTitle"></h1>
+          </div>
 
-        <div class="nickname-card">
-          <label class="field-label" for="nicknameInput" id="nicknameLabel"></label>
-          <input
-            id="nicknameInput"
-            class="nickname-input"
-            type="text"
-            maxlength="24"
-            autocomplete="nickname"
-          />
-          <p class="menu-error hidden" id="menuError"></p>
-        </div>
+          <div class="rules-list-wrap">
+            <h2 class="rules-heading" id="rulesHeading"></h2>
+            <ol class="rules-list" id="rulesList"></ol>
+          </div>
 
-        <div class="menu-cards-grid">
-          <!-- Create Room Card -->
+          <div class="menu-footer-demo">
+            <span id="tryDemoPrompt"></span>
+            <button class="link-btn" id="enterDemoBtn" type="button"></button>
+          </div>
+        </aside>
+
+        <!-- RIGHT COLUMN: Name -> Host -> Join (Top to Bottom) -->
+        <div class="menu-actions-stack">
+          <!-- 1. Name -->
+          <section class="menu-card nickname-section">
+            <div class="menu-card-head-row">
+              <span class="step-pill">1</span>
+              <label class="field-label" for="nicknameInput" id="nicknameLabel"></label>
+            </div>
+            <input
+              id="nicknameInput"
+              class="nickname-input"
+              type="text"
+              maxlength="24"
+              autocomplete="nickname"
+            />
+            <p class="menu-error hidden" id="menuError"></p>
+          </section>
+
+          <!-- 2. Host / Create Room -->
           <section class="menu-card">
-            <div class="menu-card-badge create-badge">HOST</div>
+            <div class="menu-card-head-row">
+              <span class="step-pill">2</span>
+              <span class="menu-card-badge create-badge">HOST</span>
+            </div>
             <h2 id="createCardTitle"></h2>
             <p class="menu-card-desc" id="createCardDesc"></p>
 
-            <div class="menu-card-fields">
+            <div class="menu-card-fields create-fields-row">
               <div class="setup-section">
                 <label class="field-label" for="createPackSelect" id="createPackLabel"></label>
                 <select id="createPackSelect" class="select-input"></select>
@@ -121,9 +142,12 @@
             <button class="btn btn-primary btn-lg" id="createRoomBtn" type="button"></button>
           </section>
 
-          <!-- Join Room Card -->
+          <!-- 3. Join Room -->
           <section class="menu-card">
-            <div class="menu-card-badge join-badge">JOIN</div>
+            <div class="menu-card-head-row">
+              <span class="step-pill">3</span>
+              <span class="menu-card-badge join-badge">JOIN</span>
+            </div>
             <h2 id="joinCardTitle"></h2>
             <p class="menu-card-desc" id="joinCardDesc"></p>
 
@@ -142,11 +166,6 @@
               <button class="btn btn-primary btn-lg" id="joinRoomBtn" type="submit"></button>
             </form>
           </section>
-        </div>
-
-        <div class="menu-footer-demo">
-          <span id="tryDemoPrompt"></span>
-          <button class="link-btn" id="enterDemoBtn" type="button"></button>
         </div>
       </div>
     </main>
@@ -243,7 +262,7 @@
     <div class="modal-card setup-card">
       <div class="modal-header">
         <div>
-          <h2 id="setupTitle">新建盲点推理对局</h2>
+          <h2 id="setupTitle">新建「我是谁」对局</h2>
           <p class="modal-subtitle" id="setupSubtitle"></p>
         </div>
         <button class="icon-btn" id="closeSetupBtn" type="button" aria-label="Close setup">✕</button>
@@ -308,10 +327,10 @@
   </div>
 
   <script defer src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
-  <script defer src="js/i18n.js?v=4"></script>
-  <script defer src="js/words.js?v=4"></script>
-  <script defer src="js/state.js?v=4"></script>
-  <script defer src="js/p2p.js?v=4"></script>
-  <script defer src="js/app.js?v=4"></script>
+  <script defer src="js/i18n.js?v=7"></script>
+  <script defer src="js/words.js?v=7"></script>
+  <script defer src="js/state.js?v=7"></script>
+  <script defer src="js/p2p.js?v=7"></script>
+  <script defer src="js/app.js?v=7"></script>
 </body>
 </html>

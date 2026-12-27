@@ -531,7 +531,7 @@
       entries: {
         p1: {
           playerId: 'p1', skippedSolved: false, type: 'ask',
-          text: { en: 'Does it live in cold or icy places?', zh: '它生活在寒冷或冰雪覆盖的地方吗？' },
+          text: { en: 'Does it live in icy places?', zh: '它生活在冰雪覆盖的地方吗？' },
           lockedIn: true, resolved: false, guessCorrect: null, autoMatched: false,
           votes: { p2: 'yes', p3: 'yes', p4: 'yes' },
         },

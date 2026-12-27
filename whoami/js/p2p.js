@@ -457,6 +457,9 @@
       if (!entry || entry.skippedSolved) return { error: 'already_solved' };
       const clean = String(payload.text || '').trim().slice(0, 140);
       if (!clean || (payload.type !== 'ask' && payload.type !== 'guess')) return { error: 'invalid_input' };
+      if (payload.type === 'ask' && (/\bor\b/i.test(clean) || /(还是|或者|或是|抑或|或(?!许))/.test(clean))) {
+        return { error: 'or_not_allowed' };
+      }
       entry.type = payload.type;
       entry.text = clean;
       entry.lockedIn = true;

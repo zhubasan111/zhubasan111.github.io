@@ -81,8 +81,10 @@
     gameView: document.getElementById('gameView'),
     actionDock: document.getElementById('actionDock'),
     // Menu elements
+    rulesKicker: document.getElementById('rulesKicker'),
+    rulesHeading: document.getElementById('rulesHeading'),
+    rulesList: document.getElementById('rulesList'),
     menuHeroTitle: document.getElementById('menuHeroTitle'),
-    menuHeroDesc: document.getElementById('menuHeroDesc'),
     nicknameLabel: document.getElementById('nicknameLabel'),
     nicknameInput: document.getElementById('nicknameInput'),
     menuError: document.getElementById('menuError'),
@@ -261,6 +263,12 @@
     const key = getNotesStorageKey(player.id);
     localNotesMap[key] = val;
     player.notes = val;
+  }
+
+  function containsForbiddenOr(text) {
+    const trimmed = (text || '').trim();
+    if (!trimmed) return false;
+    return /\bor\b/i.test(trimmed) || /(还是|或者|或是|抑或|或(?!许))/.test(trimmed);
   }
 
   function isLikelyNonBinaryQuestion(text) {
@@ -584,8 +592,23 @@
   function renderMenuView() {
     if (appMode !== 'menu') return;
 
+    els.rulesKicker.textContent = t('rulesKicker');
+    els.rulesHeading.textContent = t('rulesHeading');
     els.menuHeroTitle.textContent = t('menuHeroTitle');
-    els.menuHeroDesc.textContent = t('menuHeroDesc');
+    const rules = t('rulesItems') || [];
+    els.rulesList.innerHTML = rules
+      .map(
+        (r, i) => `
+          <li class="rule-item ${r.highlight ? 'rule-highlight' : ''}">
+            <span class="rule-num">${i + 1}</span>
+            <div class="rule-body">
+              <span class="rule-title">${escapeHtml(r.title)}</span>
+              <span class="rule-desc">${escapeHtml(r.desc)}</span>
+            </div>
+          </li>
+        `
+      )
+      .join('');
     els.nicknameLabel.textContent = t('nicknameLabel');
     els.nicknameInput.placeholder = t('nicknamePlaceholder');
 
@@ -1186,7 +1209,9 @@
 
       const draft = getDraft(viewer.id);
       const isGuess = draft.mode === 'guess';
-      const showBinaryWarning = !isGuess && isLikelyNonBinaryQuestion(draft.text);
+      const hasForbiddenOr = !isGuess && containsForbiddenOr(draft.text);
+      const showBinaryWarning = !isGuess && !hasForbiddenOr && isLikelyNonBinaryQuestion(draft.text);
+      const canSubmitP1 = Boolean(draft.text.trim()) && !hasForbiddenOr;
       const quickQuestions = t('quickQuestions');
 
       // Avoid clobbering active typing input when background SSE updates arrive
@@ -1221,14 +1246,16 @@
               value="${escapeHtml(draft.text)}"
               placeholder="${escapeHtml(isGuess ? t('placeholderGuess') : t('placeholderAsk'))}"
             />
-            <button class="btn btn-primary" id="phase1SubmitBtn" type="submit" ${draft.text.trim() ? '' : 'disabled'}>
+            <button class="btn btn-primary" id="phase1SubmitBtn" type="submit" ${canSubmitP1 ? '' : 'disabled'}>
               ${escapeHtml(isGuess ? t('lockGuessBtn') : t('lockQuestionBtn'))}
             </button>
           </form>
 
           <div class="dock-helper-row">
             ${
-              showBinaryWarning
+              hasForbiddenOr
+                ? `<span class="dock-hint" style="color:var(--no-ink);font-weight:700;">⛔ ${escapeHtml(t('noOrWarning'))}</span>`
+                : showBinaryWarning
                 ? `<span class="dock-hint" style="color:var(--unsure-ink);font-weight:600;">${escapeHtml(t('nonBinaryWarning'))}</span>`
                 : !isGuess
                 ? `<div class="quick-chips">
@@ -1910,13 +1937,16 @@
     if (e.target.id === 'phase1Input' && state) {
       const draft = getDraft(state.viewerId);
       draft.text = e.target.value;
+      const isAsk = draft.mode === 'ask';
+      const hasOr = isAsk && containsForbiddenOr(draft.text);
       const submitBtn = document.getElementById('phase1SubmitBtn');
-      if (submitBtn) submitBtn.disabled = !draft.text.trim();
+      if (submitBtn) submitBtn.disabled = !draft.text.trim() || hasOr;
 
       const helper = els.actionDock.querySelector('.dock-helper-row');
-      if (helper && draft.mode === 'ask') {
-        const warn = isLikelyNonBinaryQuestion(draft.text);
-        if (warn) {
+      if (helper && isAsk) {
+        if (hasOr) {
+          helper.innerHTML = `<span class="dock-hint" style="color:var(--no-ink);font-weight:700;">⛔ ${escapeHtml(t('noOrWarning'))}</span>`;
+        } else if (isLikelyNonBinaryQuestion(draft.text)) {
           helper.innerHTML = `<span class="dock-hint" style="color:var(--unsure-ink);font-weight:600;">${escapeHtml(t('nonBinaryWarning'))}</span>`;
         } else {
           const quickQuestions = t('quickQuestions');
@@ -1939,6 +1969,10 @@
     const draft = getDraft(state.viewerId);
     const text = draft.text.trim();
     if (!text) return;
+    if (draft.mode === 'ask' && containsForbiddenOr(text)) {
+      showToast(t('noOrWarning'), 4000);
+      return;
+    }
 
     if (appMode === 'online' && session) {
       const submitBtn = document.getElementById('phase1SubmitBtn');

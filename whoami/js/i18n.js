@@ -3,9 +3,9 @@
 
   const DICT = {
     en: {
-      pageTitle: 'Blindspot — Multiplayer Word Deduction Grid',
-      brandTitle: 'Blindspot',
-      brandSub: 'Word Deduction Grid',
+      pageTitle: 'Who Am I — Multiplayer Word Deduction Game',
+      brandTitle: 'Who Am I',
+      brandSub: 'Multiplayer Word Deduction',
       turnBadge: (n) => `Turn ${n}`,
       finishedBadge: (n) => `Finished · ${n} Turns`,
       phase1Step: 'Ask or Guess',
@@ -82,13 +82,14 @@
       lockGuessBtn: 'Lock In Guess',
       lockQuestionBtn: 'Lock In Question',
       nonBinaryWarning: 'Tip: Questions starting with “What/Who/Where/Which” may not be Yes/No — try starting with “Is it…”, “Can it…”, or “Does it…”.',
+      noOrWarning: 'Rule: No “or” questions allowed (e.g., “Is it a building or an animal?”). Please ask a single Yes/No question instead.',
       quickIdeas: 'Quick ideas:',
       quickQuestions: [
         'Is it alive?',
         'Is it man-made?',
-        'Can you eat or drink it?',
+        'Can you eat it?',
         'Is it larger than a car?',
-        'Does it involve water?',
+        'Does it live in water?',
       ],
       guessAutoNote: 'Exact matches are verified automatically; close matches or typos can be accepted by other players in Phase 2.',
       p2SubmittedTitle: (name) => `✓ ${name}'s answers submitted`,
@@ -98,7 +99,7 @@
       submitAnswersReady: (a, t) => `Submit Answers (${a}/${t})`,
       submitAnswersWait: (a, t) => `Answer All First (${a}/${t})`,
       // Setup modal
-      setupTitle: 'New Blindspot Game',
+      setupTitle: 'New “Who Am I” Game',
       setupSubtitle: 'Every player gets a column and a secret word only others can see. Every turn adds a row.',
       playersLabel: 'Players (Columns)',
       addPlayerBtn: '+ Add Player',
@@ -118,7 +119,7 @@
       endSubtitle: (solved, target, turns) =>
         `Goal reached (${solved}/${target} players solved) after ${turns} turn${turns === 1 ? '' : 's'}.`,
       podiumRank: (rank, turn) => `#${rank} · Turn ${turn}`,
-      inspectBoardBtn: 'Inspect Full Grid',
+      inspectBoardBtn: 'Inspect Full Board',
       newRoundBtn: 'New Round',
       // Toasts
       toastDemoLoaded: 'Turn 3 Demo loaded — vote Yes / No / Not Sure in Row T3, or click New Game!',
@@ -132,8 +133,36 @@
       defaultPlayers: ['You', 'Maya', 'Liam', 'Zoe'],
       extraNames: ['Alex', 'Maya', 'Liam', 'Zoe', 'Noah', 'Chloe', 'Sam', 'Kai'],
       // Room Create & Join Menu + Waiting Lobby
-      menuHeroTitle: 'Everyone sees your word — except you.',
-      menuHeroDesc: 'Every player gets a column, every turn adds a row. Phase 1: ask a yes/no question or guess. Phase 2: answer everyone else.',
+      rulesKicker: 'How to Play',
+      rulesHeading: 'Game Rules',
+      rulesItems: [
+        {
+          title: 'Hidden Secret Words',
+          desc: 'Every player gets a secret word hidden from themselves, while everyone else can see it at the top of their column.',
+        },
+        {
+          title: 'Phase 1 · Ask or Guess',
+          desc: 'Each turn adds a row. All unsolved players simultaneously decide to either ask a question or guess their word.',
+        },
+        {
+          title: 'Binary Questions Only',
+          desc: 'Questions must be answerable by Yes / No / Not Sure.',
+        },
+        {
+          title: 'No “OR” Questions Allowed',
+          desc: 'Do not combine choices with “or” — for example, do not ask “Is it a building or an animal?”.',
+          highlight: true,
+        },
+        {
+          title: 'Phase 2 · Answer Others',
+          desc: 'Everyone answers other players’ questions using Yes / No / Not Sure based on the word above each column.',
+        },
+        {
+          title: 'Winning the Game',
+          desc: 'The game ends as soon as the target number of players correctly guess their secret word.',
+        },
+      ],
+      menuHeroTitle: 'Ask other players questions to guess your word',
       nicknameLabel: 'Your Nickname',
       nicknamePlaceholder: 'Enter your name (e.g., Alex)',
       createCardTitle: 'Create a Room',
@@ -181,9 +210,9 @@
       p2pHostKeepOpenHint: 'P2P room hosted in your browser — keep this tab open while playing.',
     },
     zh: {
-      pageTitle: '盲点推理 — 多人猜词网格游戏',
-      brandTitle: '盲点推理',
-      brandSub: '多人猜词推理网格',
+      pageTitle: '我是谁 — 多人推理猜词游戏',
+      brandTitle: '我是谁',
+      brandSub: '多人推理猜词游戏',
       turnBadge: (n) => `第 ${n} 回合`,
       finishedBadge: (n) => `已结束 · 共 ${n} 回合`,
       phase1Step: '提问或猜词',
@@ -260,13 +289,14 @@
       lockGuessBtn: '锁定猜测',
       lockQuestionBtn: '锁定提问',
       nonBinaryWarning: '提示：包含“什么 / 谁 / 哪里 / 为什么 / 多少”的问题可能不是是非题，建议改用“它是……吗？”、“它能……吗？”。',
+      noOrWarning: '规则限制：禁止使用「或 / 还是 / or」选择问句（例如不能问“它是建筑还是动物？”），请改为单一是非题！',
       quickIdeas: '快捷提问：',
       quickQuestions: [
         '它是活的生物吗？',
         '它是人造的吗？',
-        '它能吃或能喝吗？',
+        '它是食物吗？',
         '它比汽车大吗？',
-        '它和水有关吗？',
+        '它生活在水里吗？',
       ],
       guessAutoNote: '完全一致的答案会自动判定正确；拼写相近或同义词可在阶段 2 由其他玩家投票确认。',
       p2SubmittedTitle: (name) => `✓ ${name} 已提交本回合回答`,
@@ -276,7 +306,7 @@
       submitAnswersReady: (a, t) => `提交回答（${a}/${t}）`,
       submitAnswersWait: (a, t) => `请先全部回答（${a}/${t}）`,
       // Setup modal
-      setupTitle: '新建盲点推理对局',
+      setupTitle: '新建「我是谁」对局',
       setupSubtitle: '每位玩家占一列，头顶的词仅他人可见；每回合新增一行。',
       playersLabel: '玩家列表（每列一位）',
       addPlayerBtn: '+ 添加玩家',
@@ -296,7 +326,7 @@
       endSubtitle: (solved, target, turns) =>
         `共进行 ${turns} 回合，已达成结束目标（${solved}/${target} 人猜中）。`,
       podiumRank: (rank, turn) => `第 ${rank} 名 · 第 ${turn} 回合`,
-      inspectBoardBtn: '查看完整网格',
+      inspectBoardBtn: '查看完整记录',
       newRoundBtn: '开始新一局',
       // Toasts
       toastDemoLoaded: '已载入第 3 回合演示——直接在第 3 行帮阿明和小雨选「是 / 否 / 不确定」，或点击「新游戏」！',
@@ -310,8 +340,36 @@
       defaultPlayers: ['你', '小美', '阿明', '小雨'],
       extraNames: ['小明', '小美', '阿明', '小雨', '阿杰', '小雅', '大伟', '小琳'],
       // Room Create & Join Menu + Waiting Lobby
-      menuHeroTitle: '每个人都能看到你的词——唯独你自己看不到',
-      menuHeroDesc: '每位玩家占一列，每回合新增一行。阶段 1 决定提问（是非题）或猜词，阶段 2 回答其他玩家的问题。',
+      rulesKicker: '玩法说明',
+      rulesHeading: '游戏规则',
+      rulesItems: [
+        {
+          title: '每人一个隐藏词',
+          desc: '每位玩家占一列，头顶会分配一个只有其他玩家能看到、但你自己看不到的词。',
+        },
+        {
+          title: '阶段 1 · 提问或猜词',
+          desc: '每回合新增一行。所有未猜中的玩家同时决定：提出一个问题，或直接猜测自己的词。',
+        },
+        {
+          title: '只能提是非题',
+          desc: '所提的问题必须能够用「是 / 否 / 不确定」来回答。',
+        },
+        {
+          title: '禁止使用「或 / 还是」问句',
+          desc: '不允许在问题中用“或 / 还是 / or”合并多个选项，例如不能问「它是建筑还是动物？」。',
+          highlight: true,
+        },
+        {
+          title: '阶段 2 · 回答他人',
+          desc: '所有玩家根据每列顶部的词，为其他玩家本回合的问题选择「是 / 否 / 不确定」。',
+        },
+        {
+          title: '游戏结束条件',
+          desc: '当达到设定人数的玩家成功猜中自己的词时，本局游戏结束并揭晓所有人的词。',
+        },
+      ],
+      menuHeroTitle: '向其他玩家提问来猜出你的词',
       nicknameLabel: '你的昵称',
       nicknamePlaceholder: '输入昵称（例如：小明）',
       createCardTitle: '创建房间',
