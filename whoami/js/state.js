@@ -2,18 +2,16 @@
   const Blindspot = (global.Blindspot = global.Blindspot || {});
 
   const PLAYER_COLORS = [
-    { bg: '#EEF2FF', border: '#C7D2FE', accent: '#4F46E5', avatar: '#4F46E5' }, // Indigo
-    { bg: '#F0FDF4', border: '#BBF7D0', accent: '#059669', avatar: '#0D9488' }, // Teal
-    { bg: '#FFF7ED', border: '#FED7AA', accent: '#EA580C', avatar: '#EA580C' }, // Orange
-    { bg: '#FDF2F8', border: '#FBCFE8', accent: '#DB2777', avatar: '#DB2777' }, // Pink
-    { bg: '#EFF6FF', border: '#BFDBFE', accent: '#2563EB', avatar: '#2563EB' }, // Blue
-    { bg: '#FAF5FF', border: '#E9D5FF', accent: '#9333EA', avatar: '#9333EA' }, // Purple
-    { bg: '#FEFCE8', border: '#FEF08A', accent: '#CA8A04', avatar: '#CA8A04' }, // Amber
-    { bg: '#F0FDFA', border: '#99F6E4', accent: '#0F766E', avatar: '#0F766E' }, // Cyan-Teal
+    { bg: '#EEF2FF', border: '#C7D2FE', accent: '#4F46E5', avatar: '#4F46E5' },
+    { bg: '#F0FDF4', border: '#BBF7D0', accent: '#059669', avatar: '#0D9488' },
+    { bg: '#FFF7ED', border: '#FED7AA', accent: '#EA580C', avatar: '#EA580C' },
+    { bg: '#FDF2F8', border: '#FBCFE8', accent: '#DB2777', avatar: '#DB2777' },
+    { bg: '#EFF6FF', border: '#BFDBFE', accent: '#2563EB', avatar: '#2563EB' },
+    { bg: '#FAF5FF', border: '#E9D5FF', accent: '#9333EA', avatar: '#9333EA' },
+    { bg: '#FEFCE8', border: '#FEF08A', accent: '#CA8A04', avatar: '#CA8A04' },
+    { bg: '#F0FDFA', border: '#99F6E4', accent: '#0F766E', avatar: '#0F766E' },
   ];
 
-  // Unicode/CJK-safe normalization: preserves Chinese characters & alphanumeric chars,
-  // removes spaces, punctuation, and leading English articles.
   function normalizeWord(str) {
     return String(str || '')
       .toLowerCase()
@@ -82,17 +80,19 @@
         type: null, // 'ask' | 'guess'
         text: '',
         lockedIn: p.solved,
-        votes: {},
+        votes: {}, // { [responderId]: 'yes' | 'no' | 'unsure' | 'violation' | 'correct' | 'wrong' }
         resolved: false,
         guessCorrect: null,
         autoMatched: false,
+        followup: null, // populated if ≥50% 'unsure' after Phase 2
       };
     }
     return {
       number: turnNumber,
-      phase: 'phase1', // 'phase1' | 'phase2' | 'completed'
+      phase: 'phase1', // 'phase1' | 'phase2' | 'phase3_ask' | 'phase3_answer' | 'completed'
       entries,
       phase2Submitted: {},
+      phase3Submitted: {},
     };
   }
 
@@ -168,6 +168,32 @@
     return targets;
   }
 
+  function getTargetsForPhase3Answer(state, turn, responderId) {
+    const targets = [];
+    for (const p of state.players) {
+      if (p.id === responderId) continue;
+      const entry = turn.entries[p.id];
+      if (!entry || !entry.followup || entry.followup.skipped || !entry.followup.lockedIn) continue;
+      targets.push({ player: p, entry, followup: entry.followup });
+    }
+    return targets;
+  }
+
+  function getPhase3EligiblePlayers(state, turn) {
+    return state.players.filter((p) => {
+      const e = turn.entries[p.id];
+      return Boolean(e && e.followup && e.followup.eligible);
+    });
+  }
+
+  function qualifiesForFollowup(entry) {
+    if (!entry || entry.skippedSolved || entry.type !== 'ask') return false;
+    const vals = Object.values(entry.votes || {});
+    if (vals.length === 0) return false;
+    const unsureCount = vals.filter((v) => v === 'unsure').length;
+    return unsureCount * 2 >= vals.length;
+  }
+
   function submitPhase1(state, playerId, type, text) {
     const turn = getCurrentTurn(state);
     if (!turn || turn.phase !== 'phase1') return false;
@@ -177,7 +203,7 @@
     const clean = typeof text === 'string' ? text.trim() : text;
     if (!clean || (typeof clean === 'string' && !clean.length)) return false;
 
-    entry.type = type; // 'ask' | 'guess'
+    entry.type = type;
     entry.text = clean;
     entry.lockedIn = true;
 
@@ -228,7 +254,7 @@
     }
 
     if (!anyNeedsResponse) {
-      resolveTurn(state);
+      finishPhase2(state);
     }
     return true;
   }
@@ -258,12 +284,12 @@
 
     const allSubmitted = state.players.every((p) => turn.phase2Submitted[p.id]);
     if (allSubmitted) {
-      resolveTurn(state);
+      finishPhase2(state);
     }
     return true;
   }
 
-  function resolveTurn(state) {
+  function finishPhase2(state) {
     const turn = getCurrentTurn(state);
     if (!turn || turn.phase === 'completed') return;
 
@@ -301,24 +327,177 @@
       }
     }
 
-    turn.phase = 'completed';
-
+    // Check game end condition before Phase 3
     if (state.solvedCount >= state.winTarget || state.solvedCount >= state.players.length) {
+      turn.phase = 'completed';
       state.status = 'finished';
       state.lastEvent = {
         type: 'game_finished',
         newlySolvedIds: newlySolved.map((p) => p.id),
       };
-    } else {
-      const nextTurn = createTurn(turn.number + 1, state.players);
-      state.turns.push(nextTurn);
-      state.currentTurnIndex = state.turns.length - 1;
+      return;
+    }
+
+    // Check Phase 3 eligibility: ≥50% 'unsure' on Phase 1 question
+    const eligibleIds = [];
+    for (const p of state.players) {
+      const entry = turn.entries[p.id];
+      if (qualifiesForFollowup(entry)) {
+        entry.followup = {
+          eligible: true,
+          skipped: false,
+          text: '',
+          lockedIn: false,
+          votes: {},
+          resolved: false,
+        };
+        eligibleIds.push(p.id);
+      }
+    }
+
+    if (eligibleIds.length > 0) {
+      turn.phase = 'phase3_ask';
+      turn.phase3Submitted = {};
       state.lastEvent = {
-        type: 'turn_completed',
+        type: 'phase3_triggered',
         turnNumber: turn.number,
+        eligibleIds,
         newlySolvedIds: newlySolved.map((p) => p.id),
       };
+      return;
     }
+
+    completeTurnAndAdvance(state, newlySolved.map((p) => p.id));
+  }
+
+  function submitPhase3Ask(state, playerId, text, skip = false) {
+    const turn = getCurrentTurn(state);
+    if (!turn || turn.phase !== 'phase3_ask') return false;
+    const entry = turn.entries[playerId];
+    if (!entry || !entry.followup || !entry.followup.eligible) return false;
+
+    if (skip) {
+      entry.followup.skipped = true;
+      entry.followup.text = '';
+      entry.followup.lockedIn = true;
+    } else {
+      const clean = typeof text === 'string' ? text.trim() : text;
+      if (!clean || (typeof clean === 'string' && !clean.length)) return false;
+      entry.followup.skipped = false;
+      entry.followup.text = clean;
+      entry.followup.lockedIn = true;
+    }
+
+    maybeAdvanceFromPhase3Ask(state);
+    return true;
+  }
+
+  function unlockPhase3Ask(state, playerId) {
+    const turn = getCurrentTurn(state);
+    if (!turn || turn.phase !== 'phase3_ask') return false;
+    const entry = turn.entries[playerId];
+    if (!entry || !entry.followup || !entry.followup.eligible) return false;
+    entry.followup.lockedIn = false;
+    entry.followup.skipped = false;
+    return true;
+  }
+
+  function maybeAdvanceFromPhase3Ask(state) {
+    const turn = getCurrentTurn(state);
+    if (!turn || turn.phase !== 'phase3_ask') return false;
+    const eligible = getPhase3EligiblePlayers(state, turn);
+    const allLocked = eligible.every((p) => turn.entries[p.id].followup.lockedIn);
+    if (!allLocked) return false;
+
+    const activeFollowups = eligible.filter((p) => !turn.entries[p.id].followup.skipped);
+    if (activeFollowups.length === 0) {
+      completeTurnAndAdvance(state, []);
+      return true;
+    }
+
+    turn.phase = 'phase3_answer';
+    turn.phase3Submitted = {};
+    let anyNeeds = false;
+    for (const p of state.players) {
+      const targets = getTargetsForPhase3Answer(state, turn, p.id);
+      if (targets.length === 0) {
+        turn.phase3Submitted[p.id] = true;
+      } else {
+        anyNeeds = true;
+      }
+    }
+    if (!anyNeeds) {
+      finishPhase3Answer(state);
+    }
+    return true;
+  }
+
+  function setPhase3Vote(state, responderId, targetPlayerId, vote) {
+    const turn = getCurrentTurn(state);
+    if (!turn || turn.phase !== 'phase3_answer') return false;
+    if (responderId === targetPlayerId) return false;
+    const entry = turn.entries[targetPlayerId];
+    if (!entry || !entry.followup || entry.followup.skipped) return false;
+    entry.followup.votes[responderId] = vote;
+    return true;
+  }
+
+  function canSubmitPhase3Answer(state, responderId) {
+    const turn = getCurrentTurn(state);
+    if (!turn || turn.phase !== 'phase3_answer') return false;
+    const targets = getTargetsForPhase3Answer(state, turn, responderId);
+    return targets.every((t) => Boolean(t.followup.votes[responderId]));
+  }
+
+  function submitPhase3Answer(state, responderId) {
+    const turn = getCurrentTurn(state);
+    if (!turn || turn.phase !== 'phase3_answer') return false;
+    if (!canSubmitPhase3Answer(state, responderId)) return false;
+    turn.phase3Submitted[responderId] = true;
+
+    if (state.players.every((p) => turn.phase3Submitted[p.id])) {
+      finishPhase3Answer(state);
+    }
+    return true;
+  }
+
+  function finishPhase3Answer(state) {
+    const turn = getCurrentTurn(state);
+    if (!turn || turn.phase === 'completed') return;
+    for (const p of state.players) {
+      const e = turn.entries[p.id];
+      if (e && e.followup) e.followup.resolved = true;
+    }
+    completeTurnAndAdvance(state, []);
+  }
+
+  function completeTurnAndAdvance(state, newlySolvedIds) {
+    const turn = getCurrentTurn(state);
+    turn.phase = 'completed';
+    const nextTurn = createTurn(turn.number + 1, state.players);
+    state.turns.push(nextTurn);
+    state.currentTurnIndex = state.turns.length - 1;
+    state.lastEvent = {
+      type: 'turn_completed',
+      turnNumber: turn.number,
+      newlySolvedIds: newlySolvedIds || [],
+    };
+  }
+
+  function pickBotQuestion(state, player) {
+    const askedSet = new Set();
+    for (const t of state.turns) {
+      const prev = t.entries[player.id];
+      if (prev && prev.type === 'ask' && prev.text) {
+        askedSet.add(Blindspot.I18N.pickText(prev.text, 'en'));
+      }
+      if (prev && prev.followup && prev.followup.text) {
+        askedSet.add(Blindspot.I18N.pickText(prev.followup.text, 'en'));
+      }
+    }
+    const candidates = Blindspot.BOT_QUESTIONS.filter((q) => !askedSet.has(q.text.en));
+    const pool = candidates.length > 0 ? candidates : Blindspot.BOT_QUESTIONS;
+    return pool[Math.floor(Math.random() * pool.length)].text;
   }
 
   function runBotsForPhase1(state) {
@@ -330,14 +509,6 @@
       if (!p.isBot) continue;
       const entry = turn.entries[p.id];
       if (entry.skippedSolved || entry.lockedIn) continue;
-
-      const askedSet = new Set();
-      for (const t of state.turns) {
-        const prev = t.entries[p.id];
-        if (prev && prev.type === 'ask' && prev.text) {
-          askedSet.add(Blindspot.I18N.pickText(prev.text, 'en'));
-        }
-      }
 
       const botTurnsTaken = state.turns.length - 1;
       const shouldGuess =
@@ -356,10 +527,7 @@
         }
         submitPhase1(state, p.id, 'guess', guessVal);
       } else {
-        const candidates = Blindspot.BOT_QUESTIONS.filter((q) => !askedSet.has(q.text.en));
-        const pool = candidates.length > 0 ? candidates : Blindspot.BOT_QUESTIONS;
-        const pick = pool[Math.floor(Math.random() * pool.length)];
-        submitPhase1(state, p.id, 'ask', pick.text);
+        submitPhase1(state, p.id, 'ask', pickBotQuestion(state, p));
       }
       count++;
       if (getCurrentTurn(state).phase !== 'phase1') break;
@@ -394,6 +562,43 @@
     return count;
   }
 
+  function runBotsForPhase3Ask(state) {
+    const turn = getCurrentTurn(state);
+    if (!turn || turn.phase !== 'phase3_ask') return 0;
+    let count = 0;
+
+    for (const p of getPhase3EligiblePlayers(state, turn)) {
+      if (!p.isBot) continue;
+      const fu = turn.entries[p.id].followup;
+      if (fu.lockedIn) continue;
+      submitPhase3Ask(state, p.id, pickBotQuestion(state, p), false);
+      count++;
+      if (turn.phase !== 'phase3_ask') break;
+    }
+    return count;
+  }
+
+  function runBotsForPhase3Answer(state) {
+    const turn = getCurrentTurn(state);
+    if (!turn || turn.phase !== 'phase3_answer') return 0;
+    let count = 0;
+
+    for (const p of state.players) {
+      if (!p.isBot) continue;
+      if (turn.phase3Submitted[p.id]) continue;
+
+      const targets = getTargetsForPhase3Answer(state, turn, p.id);
+      for (const t of targets) {
+        const ans = Blindspot.inferBotAnswer(t.followup.text, t.player.wordObj);
+        setPhase3Vote(state, p.id, t.player.id, ans);
+      }
+      submitPhase3Answer(state, p.id);
+      count++;
+      if (turn.phase !== 'phase3_answer') break;
+    }
+    return count;
+  }
+
   function createSampleMidGame() {
     const words = [
       Blindspot.WORD_PACKS.animals.words[0], // Penguin / 企鹅
@@ -416,7 +621,7 @@
         solveRank: null,
         notes:
           lang === 'zh'
-            ? '活的生物、不会飞、生活在寒冷/冰雪地区…'
+            ? '活的生物、不会飞、生活在冰雪地区…'
             : 'Alive, animal, swims, cannot fly, cold climate...',
       },
       {
@@ -464,29 +669,30 @@
       number: 1,
       phase: 'completed',
       phase2Submitted: { p1: true, p2: true, p3: true, p4: true },
+      phase3Submitted: {},
       entries: {
         p1: {
           playerId: 'p1', skippedSolved: false, type: 'ask',
           text: { en: 'Is it a living creature?', zh: '它是活的生物吗？' },
-          lockedIn: true, resolved: true, guessCorrect: null, autoMatched: false,
+          lockedIn: true, resolved: true, guessCorrect: null, autoMatched: false, followup: null,
           votes: { p2: 'yes', p3: 'yes', p4: 'yes' },
         },
         p2: {
           playerId: 'p2', skippedSolved: false, type: 'ask',
           text: { en: 'Do people carry it in the rain?', zh: '人们下雨时会带着它吗？' },
-          lockedIn: true, resolved: true, guessCorrect: null, autoMatched: false,
+          lockedIn: true, resolved: true, guessCorrect: null, autoMatched: false, followup: null,
           votes: { p1: 'yes', p3: 'yes', p4: 'yes' },
         },
         p3: {
           playerId: 'p3', skippedSolved: false, type: 'ask',
           text: { en: 'Is it something you can eat?', zh: '它是可以吃的食物吗？' },
-          lockedIn: true, resolved: true, guessCorrect: null, autoMatched: false,
+          lockedIn: true, resolved: true, guessCorrect: null, autoMatched: false, followup: null,
           votes: { p1: 'yes', p2: 'yes', p4: 'yes' },
         },
         p4: {
           playerId: 'p4', skippedSolved: false, type: 'ask',
           text: { en: 'Is it smaller than a house?', zh: '它比一栋房子小吗？' },
-          lockedIn: true, resolved: true, guessCorrect: null, autoMatched: false,
+          lockedIn: true, resolved: true, guessCorrect: null, autoMatched: false, followup: null,
           votes: { p1: 'no', p2: 'no', p3: 'no' },
         },
       },
@@ -496,29 +702,30 @@
       number: 2,
       phase: 'completed',
       phase2Submitted: { p1: true, p2: true, p3: true, p4: true },
+      phase3Submitted: {},
       entries: {
         p1: {
           playerId: 'p1', skippedSolved: false, type: 'ask',
           text: { en: 'Can it fly in the sky?', zh: '它能在天空中飞吗？' },
-          lockedIn: true, resolved: true, guessCorrect: null, autoMatched: false,
+          lockedIn: true, resolved: true, guessCorrect: null, autoMatched: false, followup: null,
           votes: { p2: 'no', p3: 'no', p4: 'no' },
         },
         p2: {
           playerId: 'p2', skippedSolved: false, type: 'guess',
           text: { en: 'Umbrella', zh: '雨伞' },
-          lockedIn: true, resolved: true, guessCorrect: true, autoMatched: true,
+          lockedIn: true, resolved: true, guessCorrect: true, autoMatched: true, followup: null,
           votes: {},
         },
         p3: {
           playerId: 'p3', skippedSolved: false, type: 'guess',
           text: { en: 'Baguette', zh: '法棍面包' },
-          lockedIn: true, resolved: true, guessCorrect: false, autoMatched: false,
+          lockedIn: true, resolved: true, guessCorrect: false, autoMatched: false, followup: null,
           votes: { p1: 'wrong', p2: 'wrong', p4: 'wrong' },
         },
         p4: {
           playerId: 'p4', skippedSolved: false, type: 'ask',
           text: { en: 'Is it a famous landmark in Europe?', zh: '它是欧洲著名的地标吗？' },
-          lockedIn: true, resolved: true, guessCorrect: null, autoMatched: false,
+          lockedIn: true, resolved: true, guessCorrect: null, autoMatched: false, followup: null,
           votes: { p1: 'yes', p2: 'yes', p3: 'unsure' },
         },
       },
@@ -528,28 +735,29 @@
       number: 3,
       phase: 'phase2',
       phase2Submitted: { p2: true, p3: true, p4: true },
+      phase3Submitted: {},
       entries: {
         p1: {
           playerId: 'p1', skippedSolved: false, type: 'ask',
           text: { en: 'Does it live in icy places?', zh: '它生活在冰雪覆盖的地方吗？' },
-          lockedIn: true, resolved: false, guessCorrect: null, autoMatched: false,
+          lockedIn: true, resolved: false, guessCorrect: null, autoMatched: false, followup: null,
           votes: { p2: 'yes', p3: 'yes', p4: 'yes' },
         },
         p2: {
           playerId: 'p2', skippedSolved: true, type: null,
-          text: '', lockedIn: true, resolved: false, guessCorrect: null, autoMatched: false,
+          text: '', lockedIn: true, resolved: false, guessCorrect: null, autoMatched: false, followup: null,
           votes: {},
         },
         p3: {
           playerId: 'p3', skippedSolved: false, type: 'ask',
           text: { en: 'Is it flaky and usually eaten at breakfast?', zh: '它口感酥脆，常当早餐吃吗？' },
-          lockedIn: true, resolved: false, guessCorrect: null, autoMatched: false,
+          lockedIn: true, resolved: false, guessCorrect: null, autoMatched: false, followup: null,
           votes: { p2: 'yes', p4: 'yes' },
         },
         p4: {
           playerId: 'p4', skippedSolved: false, type: 'ask',
           text: { en: 'Is it made mostly of stone?', zh: '它主要是用石头建造的吗？' },
-          lockedIn: true, resolved: false, guessCorrect: null, autoMatched: false,
+          lockedIn: true, resolved: false, guessCorrect: null, autoMatched: false, followup: null,
           votes: { p2: 'no', p3: 'unsure' },
         },
       },
@@ -579,12 +787,21 @@
   Blindspot.getCurrentTurn = getCurrentTurn;
   Blindspot.getPlayer = getPlayer;
   Blindspot.getTargetsForPhase2 = getTargetsForPhase2;
+  Blindspot.getTargetsForPhase3Answer = getTargetsForPhase3Answer;
+  Blindspot.getPhase3EligiblePlayers = getPhase3EligiblePlayers;
   Blindspot.submitPhase1 = submitPhase1;
   Blindspot.unlockPhase1 = unlockPhase1;
   Blindspot.allPhase1Locked = allPhase1Locked;
   Blindspot.setPhase2Vote = setPhase2Vote;
   Blindspot.canSubmitPhase2 = canSubmitPhase2;
   Blindspot.submitPhase2 = submitPhase2;
+  Blindspot.submitPhase3Ask = submitPhase3Ask;
+  Blindspot.unlockPhase3Ask = unlockPhase3Ask;
+  Blindspot.setPhase3Vote = setPhase3Vote;
+  Blindspot.canSubmitPhase3Answer = canSubmitPhase3Answer;
+  Blindspot.submitPhase3Answer = submitPhase3Answer;
   Blindspot.runBotsForPhase1 = runBotsForPhase1;
   Blindspot.runBotsForPhase2 = runBotsForPhase2;
+  Blindspot.runBotsForPhase3Ask = runBotsForPhase3Ask;
+  Blindspot.runBotsForPhase3Answer = runBotsForPhase3Answer;
 })(window);

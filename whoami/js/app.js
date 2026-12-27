@@ -6,18 +6,13 @@
   const SESSION_KEY = 'blindspot_room_session';
   const NICKNAME_KEY = 'blindspot_nickname';
 
-  // Auto-select Serverless P2P (PeerJS) on GitHub Pages / file:// / ?transport=p2p,
-  // and Server REST+SSE when hosted on server.py.
   function shouldUseP2P() {
     const params = new URLSearchParams(global.location.search || '');
     const explicit = params.get('transport');
     if (explicit === 'p2p') return true;
     if (explicit === 'server') return false;
     const host = (global.location.hostname || '').toLowerCase();
-    return (
-      global.location.protocol === 'file:' ||
-      host.endsWith('.github.io')
-    );
+    return global.location.protocol === 'file:' || host.endsWith('.github.io');
   }
   const USE_P2P = shouldUseP2P();
 
@@ -26,12 +21,11 @@
   let session = null;   // { roomCode, playerId, token }
   let eventSource = null;
   let state = null;
-  let drafts = {};      // { [playerId]: { mode: 'ask' | 'guess', text: '' } }
-  let localNotesMap = {}; // { [key]: string }
+  let drafts = {};      // { [playerId]: { mode: 'ask' | 'guess', text: '', followupText: '' } }
+  let localNotesMap = {};
   let endModalDismissed = false;
   let toastTimer = null;
 
-  // Menu create-room settings
   let menuCreateConfig = {
     packId: 'mixed',
     winTarget: 2,
@@ -51,7 +45,6 @@
 
   // ---------- DOM References ----------
   const els = {
-    // Topbar
     brandBtn: document.getElementById('brandBtn'),
     brandTitle: document.getElementById('brandTitle'),
     brandSub: document.getElementById('brandSub'),
@@ -62,6 +55,8 @@
     stepPhase1Text: document.getElementById('stepPhase1Text'),
     stepPhase2: document.getElementById('stepPhase2'),
     stepPhase2Text: document.getElementById('stepPhase2Text'),
+    stepPhase3: document.getElementById('stepPhase3'),
+    stepPhase3Text: document.getElementById('stepPhase3Text'),
     goalTracker: document.getElementById('goalTracker'),
     goalLabel: document.getElementById('goalLabel'),
     goalDots: document.getElementById('goalDots'),
@@ -83,6 +78,8 @@
     // Menu elements
     rulesKicker: document.getElementById('rulesKicker'),
     rulesHeading: document.getElementById('rulesHeading'),
+    rulesIntro: document.getElementById('rulesIntro'),
+    rulesSubheading: document.getElementById('rulesSubheading'),
     rulesList: document.getElementById('rulesList'),
     menuHeroTitle: document.getElementById('menuHeroTitle'),
     nicknameLabel: document.getElementById('nicknameLabel'),
@@ -201,10 +198,7 @@
 
   function formatRoomCode(code) {
     const digits = String(code || '').replace(/\D/g, '').slice(0, 8);
-    if (digits.length > 4) {
-      return digits.slice(0, 4) + ' ' + digits.slice(4);
-    }
-    return digits;
+    return digits.length > 4 ? digits.slice(0, 4) + ' ' + digits.slice(4) : digits;
   }
 
   function parseRoomCode(raw) {
@@ -239,7 +233,7 @@
 
   function getDraft(playerId) {
     if (!drafts[playerId]) {
-      drafts[playerId] = { mode: 'ask', text: '' };
+      drafts[playerId] = { mode: 'ask', text: '', followupText: '' };
     }
     return drafts[playerId];
   }
@@ -265,21 +259,21 @@
     player.notes = val;
   }
 
-  function containsForbiddenOr(text) {
-    const trimmed = (text || '').trim();
-    if (!trimmed) return false;
-    return /\bor\b/i.test(trimmed) || /(还是|或者|或是|抑或|或(?!许))/.test(trimmed);
+  function getQuestionHintHtml(text) {
+    const v = B.detectQuestionViolation ? B.detectQuestionViolation(text) : null;
+    if (v === 'or') {
+      return `<span class="dock-hint" style="color:var(--violation-ink);font-weight:700;">⚠️ ${escapeHtml(t('noOrWarning'))}</span>`;
+    }
+    if (v === 'meta') {
+      return `<span class="dock-hint" style="color:var(--violation-ink);font-weight:700;">⚠️ ${escapeHtml(t('metaInfoWarning'))}</span>`;
+    }
+    if (v === 'non_binary') {
+      return `<span class="dock-hint" style="color:var(--unsure-ink);font-weight:600;">⚠️ ${escapeHtml(t('nonBinaryWarning'))}</span>`;
+    }
+    return null;
   }
 
-  function isLikelyNonBinaryQuestion(text) {
-    const trimmed = (text || '').trim();
-    if (trimmed.length < 2) return false;
-    if (/^(what|who|where|when|why|how\s+many|how\s+much|which)\b/i.test(trimmed)) return true;
-    if (/(什么|哪里|哪儿|哪个|哪位|多少|几个|怎么|为何|为什么|何时)/.test(trimmed)) return true;
-    return false;
-  }
-
-  function showToast(msg, duration = 3400) {
+  function showToast(msg, duration = 3600) {
     els.toastBar.textContent = msg;
     els.toastBar.classList.add('visible');
     if (toastTimer) clearTimeout(toastTimer);
@@ -310,11 +304,8 @@
   function saveSession(sess) {
     session = sess;
     try {
-      if (sess) {
-        global.sessionStorage.setItem(SESSION_KEY, JSON.stringify(sess));
-      } else {
-        global.sessionStorage.removeItem(SESSION_KEY);
-      }
+      if (sess) global.sessionStorage.setItem(SESSION_KEY, JSON.stringify(sess));
+      else global.sessionStorage.removeItem(SESSION_KEY);
     } catch (_) {}
   }
 
@@ -341,7 +332,7 @@
     }
   }
 
-  // ---------- Server API & SSE Client ----------
+  // ---------- Server API & P2P Transport ----------
   async function apiPost(url, payload) {
     const res = await fetch(url, {
       method: 'POST',
@@ -373,8 +364,7 @@
     const es = new EventSource(url);
     es.addEventListener('state', (evt) => {
       try {
-        const nextState = JSON.parse(evt.data);
-        applyIncomingOnlineState(nextState);
+        applyIncomingOnlineState(JSON.parse(evt.data));
       } catch (_) {}
     });
     eventSource = es;
@@ -392,7 +382,7 @@
     state = nextState;
     appMode = 'online';
 
-    // Handle notifications for state transitions
+    const sep = I18N.getLang() === 'zh' ? '、' : ' & ';
     if (prevStatus === 'lobby' && nextState.status === 'playing') {
       drafts = {};
       endModalDismissed = false;
@@ -401,15 +391,24 @@
       endModalDismissed = false;
       showToast(t('toastGameFinished'));
     } else if (prevTurn && nextTurn) {
-      if (prevTurn.number === nextTurn.number && prevTurn.phase === 'phase1' && nextTurn.phase === 'phase2') {
-        showToast(t('toastP2Started'));
-        scrollToBottomOfGrid();
+      if (prevTurn.number === nextTurn.number && prevTurn.phase !== nextTurn.phase) {
+        if (nextTurn.phase === 'phase2') {
+          showToast(t('toastP2Started'));
+          scrollToBottomOfGrid();
+        } else if (nextTurn.phase === 'phase3_ask') {
+          const names = B.getPhase3EligiblePlayers(state, nextTurn)
+            .map((p) => B.getPlayerName(p))
+            .join(sep);
+          showToast(t('toastP3AskStarted', names), 4500);
+          scrollToBottomOfGrid();
+        } else if (nextTurn.phase === 'phase3_answer') {
+          showToast(t('toastP3AnsStarted'), 4000);
+          scrollToBottomOfGrid();
+        }
       } else if (nextTurn.number > prevTurn.number) {
         const ids = (nextState.lastEvent && nextState.lastEvent.newlySolvedIds) || [];
         if (ids.length > 0) {
-          const names = ids
-            .map((id) => B.getPlayerName(B.getPlayer(state, id)))
-            .join(I18N.getLang() === 'zh' ? '、' : ' & ');
+          const names = ids.map((id) => B.getPlayerName(B.getPlayer(state, id))).join(sep);
           showToast(t('toastTurnSolved', names, nextTurn.number));
         } else {
           showToast(t('toastTurnDone', prevTurn.number, nextTurn.number));
@@ -492,7 +491,7 @@
     renderAll();
   }
 
-  // ---------- Rendering: Topbar & View Visibility ----------
+  // ---------- Rendering: Topbar & Views ----------
   function renderTopbarAndViews() {
     const lang = I18N.getLang();
     document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
@@ -502,6 +501,7 @@
     els.brandSub.textContent = t('brandSub');
     els.stepPhase1Text.textContent = t('phase1Step');
     els.stepPhase2Text.textContent = t('phase2Step');
+    els.stepPhase3Text.textContent = t('phase3Step');
     els.goalLabel.textContent = t('winGoal');
     els.povLabel.textContent = t('seatPov');
     els.notesBtnLabel.textContent = t('notesBtn');
@@ -525,7 +525,6 @@
     els.gameView.classList.toggle('hidden', !inGame);
     els.actionDock.classList.toggle('hidden', !inGame);
 
-    // Header context controls
     const showRoomPill = appMode === 'online' && state && state.roomCode;
     els.headerRoomPill.classList.toggle('hidden', !showRoomPill);
     if (showRoomPill) {
@@ -549,21 +548,26 @@
 
     els.stepPhase1.className = 'phase-step';
     els.stepPhase2.className = 'phase-step';
+    els.stepPhase3.className = 'phase-step';
 
     if (state.status === 'finished') {
       els.stepPhase1.classList.add('done');
       els.stepPhase2.classList.add('done');
+      els.stepPhase3.classList.add('done');
     } else if (turn.phase === 'phase1') {
       els.stepPhase1.classList.add('active');
     } else if (turn.phase === 'phase2') {
       els.stepPhase1.classList.add('done');
       els.stepPhase2.classList.add('active');
+    } else if (turn.phase === 'phase3_ask' || turn.phase === 'phase3_answer') {
+      els.stepPhase1.classList.add('done');
+      els.stepPhase2.classList.add('done');
+      els.stepPhase3.classList.add('active');
     }
 
     let dotsHtml = '';
     for (let i = 0; i < state.winTarget; i++) {
-      const filled = i < state.solvedCount;
-      dotsHtml += `<span class="goal-dot ${filled ? 'filled' : ''}"></span>`;
+      dotsHtml += `<span class="goal-dot ${i < state.solvedCount ? 'filled' : ''}"></span>`;
     }
     els.goalDots.innerHTML = dotsHtml;
     els.goalCount.textContent = t('goalCount', state.solvedCount, state.winTarget);
@@ -593,22 +597,28 @@
     if (appMode !== 'menu') return;
 
     els.rulesKicker.textContent = t('rulesKicker');
-    els.rulesHeading.textContent = t('rulesHeading');
     els.menuHeroTitle.textContent = t('menuHeroTitle');
-    const rules = t('rulesItems') || [];
-    els.rulesList.innerHTML = rules
+    els.rulesHeading.textContent = t('rulesHeading');
+    els.rulesIntro.textContent = t('rulesIntro');
+    els.rulesSubheading.textContent = t('rulesSubheading');
+
+    const phases = t('rulesPhases') || [];
+    els.rulesList.innerHTML = phases
       .map(
-        (r, i) => `
-          <li class="rule-item ${r.highlight ? 'rule-highlight' : ''}">
-            <span class="rule-num">${i + 1}</span>
-            <div class="rule-body">
-              <span class="rule-title">${escapeHtml(r.title)}</span>
-              <span class="rule-desc">${escapeHtml(r.desc)}</span>
+        (ph) => `
+          <div class="rule-phase-card">
+            <div class="rule-phase-head">
+              <span class="rule-phase-tag">${escapeHtml(ph.phase)}</span>
+              <span class="rule-phase-title">${escapeHtml(ph.title)}</span>
             </div>
-          </li>
+            <ul class="rule-bullets">
+              ${ph.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join('')}
+            </ul>
+          </div>
         `
       )
       .join('');
+
     els.nicknameLabel.textContent = t('nicknameLabel');
     els.nicknameInput.placeholder = t('nicknamePlaceholder');
 
@@ -757,6 +767,20 @@
         statusHtml = done
           ? `<span class="player-status-pill status-done">${escapeHtml(t('statusAnswered'))}</span>`
           : `<span class="player-status-pill status-thinking">${escapeHtml(t('statusAnswering'))}</span>`;
+      } else if (turn.phase === 'phase3_ask') {
+        const fu = turn.entries[p.id].followup;
+        if (fu && fu.eligible) {
+          statusHtml = fu.lockedIn
+            ? `<span class="player-status-pill status-locked">${escapeHtml(t('statusFollowupDone'))}</span>`
+            : `<span class="player-status-pill status-solved">${escapeHtml(t('statusFollowup'))}</span>`;
+        } else {
+          statusHtml = `<span class="player-status-pill status-done">${escapeHtml(t('phaseTagDone'))}</span>`;
+        }
+      } else if (turn.phase === 'phase3_answer') {
+        const done = Boolean((turn.phase3Submitted || {})[p.id]);
+        statusHtml = done
+          ? `<span class="player-status-pill status-done">${escapeHtml(t('statusAnswered'))}</span>`
+          : `<span class="player-status-pill status-thinking">${escapeHtml(t('statusAnswering'))}</span>`;
       }
 
       let wordCardHtml = '';
@@ -811,10 +835,10 @@
     els.gridHead.innerHTML = html;
   }
 
-  // ---------- Rendering: Vote Summary Pills ----------
-  function renderVoteSummary(entry) {
-    const groups = { yes: [], no: [], unsure: [] };
-    for (const [voterId, val] of Object.entries(entry.votes || {})) {
+  // ---------- Rendering: 4-Option Vote Summary Pills ----------
+  function renderVoteSummary(votesObj) {
+    const groups = { yes: [], no: [], unsure: [], violation: [] };
+    for (const [voterId, val] of Object.entries(votesObj || {})) {
       if (groups[val]) {
         const voter = B.getPlayer(state, voterId);
         if (voter) groups[val].push(voter);
@@ -825,6 +849,7 @@
       { key: 'yes', label: t('voteYes') },
       { key: 'no', label: t('voteNo') },
       { key: 'unsure', label: t('voteUnsure') },
+      { key: 'violation', label: t('voteViolation') },
     ];
 
     const pills = [];
@@ -852,6 +877,125 @@
       return `<div class="vote-prompt-hint">${escapeHtml(t('noVotes'))}</div>`;
     }
     return `<div class="vote-summary">${pills.join('')}</div>`;
+  }
+
+  function render4OptionVoteButtons(actionName, targetId, myVote, disabledAttr) {
+    return `
+      <div class="vote-controls">
+        <button type="button" class="vote-btn opt-yes ${myVote === 'yes' ? 'selected' : ''}"
+          data-action="${actionName}" data-target="${escapeHtml(targetId)}" data-vote="yes" ${disabledAttr}>${escapeHtml(t('voteYes'))}</button>
+        <button type="button" class="vote-btn opt-no ${myVote === 'no' ? 'selected' : ''}"
+          data-action="${actionName}" data-target="${escapeHtml(targetId)}" data-vote="no" ${disabledAttr}>${escapeHtml(t('voteNo'))}</button>
+        <button type="button" class="vote-btn opt-unsure ${myVote === 'unsure' ? 'selected' : ''}"
+          data-action="${actionName}" data-target="${escapeHtml(targetId)}" data-vote="unsure" ${disabledAttr}>${escapeHtml(t('voteUnsure'))}</button>
+        <button type="button" class="vote-btn opt-violation ${myVote === 'violation' ? 'selected' : ''}"
+          data-action="${actionName}" data-target="${escapeHtml(targetId)}" data-vote="violation" ${disabledAttr}>${escapeHtml(t('voteViolation'))}</button>
+      </div>
+    `;
+  }
+
+  // ---------- Rendering: Phase 3 Follow-Up Block inside Cell ----------
+  function renderFollowupBlock(turn, player, fu) {
+    if (!fu || !fu.eligible) return '';
+    const isViewerCol = player.id === state.viewerId;
+    const fuText = I18N.pickText(fu.text);
+    const playerWord = B.getPlayerWord(player);
+
+    if (turn.phase === 'phase3_ask') {
+      if (isViewerCol) {
+        if (fu.lockedIn) {
+          if (fu.skipped) {
+            return `
+              <div class="followup-divider">
+                <div class="placeholder-row">
+                  <span class="kind-badge kind-followup">${escapeHtml(t('kindFollowup'))}</span>
+                  <button class="btn btn-ghost btn-xs" data-action="unlock-phase3" type="button">${escapeHtml(t('editBtn'))}</button>
+                </div>
+                <span class="followup-skipped-note">${escapeHtml(t('followupSkipped'))}</span>
+              </div>
+            `;
+          }
+          return `
+            <div class="followup-divider">
+              <div class="placeholder-row">
+                <span class="kind-badge kind-followup">${escapeHtml(t('kindFollowup'))}</span>
+                <button class="btn btn-ghost btn-xs" data-action="unlock-phase3" type="button">${escapeHtml(t('editBtn'))}</button>
+              </div>
+              <p class="question-text">“${escapeHtml(fuText)}”</p>
+            </div>
+          `;
+        }
+        return `
+          <div class="followup-divider">
+            <span class="kind-badge kind-followup">${escapeHtml(t('followupBadgeTrigger'))}</span>
+            <div class="phase1-placeholder">
+              <div class="placeholder-row">
+                <span>${escapeHtml(t('statusFollowup'))}</span>
+                <span class="pulse-dot"></span>
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        return `
+          <div class="followup-divider">
+            <span class="kind-badge kind-followup">${escapeHtml(t('kindFollowup'))}</span>
+            <div class="phase1-placeholder ${fu.lockedIn ? 'locked' : ''}">
+              <div class="placeholder-row">
+                <span>${escapeHtml(fu.lockedIn ? t('lockedInTitle') : t('statusFollowup'))}</span>
+                ${fu.lockedIn ? '<span>✓</span>' : '<span class="pulse-dot"></span>'}
+              </div>
+              <span>${escapeHtml(fu.lockedIn ? t('revealsInP3Ans') : t('followupBadgeTrigger'))}</span>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    if (fu.skipped) {
+      return `
+        <div class="followup-divider">
+          <span class="followup-skipped-note">${escapeHtml(t('followupSkipped'))}</span>
+        </div>
+      `;
+    }
+
+    if (turn.phase === 'phase3_answer') {
+      const viewerSubmittedP3 = Boolean((turn.phase3Submitted || {})[state.viewerId]);
+      if (isViewerCol) {
+        const answeredCount =
+          typeof fu.answeredCount === 'number'
+            ? fu.answeredCount
+            : Object.keys(fu.votes || {}).length;
+        const totalOthers = state.players.length - 1;
+        return `
+          <div class="followup-divider">
+            <span class="kind-badge kind-followup">${escapeHtml(t('kindFollowup'))}</span>
+            <p class="question-text">“${escapeHtml(fuText)}”</p>
+            <div class="awaiting-answers-note">${escapeHtml(t('collectingAnswers', answeredCount, totalOthers))}</div>
+          </div>
+        `;
+      }
+      const myVote = (fu.votes || {})[state.viewerId] || null;
+      const disabledAttr = viewerSubmittedP3 ? 'disabled' : '';
+      return `
+        <div class="followup-divider">
+          <span class="kind-badge kind-followup">${escapeHtml(t('kindFollowup'))}</span>
+          <p class="question-text">“${escapeHtml(fuText)}”</p>
+          <div class="vote-prompt-hint">${t('answerForWord', escapeHtml(playerWord))}</div>
+          ${render4OptionVoteButtons('vote3', player.id, myVote, disabledAttr)}
+        </div>
+      `;
+    }
+
+    // Completed
+    return `
+      <div class="followup-divider">
+        <span class="kind-badge kind-followup">${escapeHtml(t('kindFollowup'))}</span>
+        <p class="question-text">“${escapeHtml(fuText)}”</p>
+        ${renderVoteSummary(fu.votes)}
+      </div>
+    `;
   }
 
   // ---------- Rendering: Single Cell ----------
@@ -941,14 +1085,7 @@
           const disabledAttr = viewerSubmittedP2 ? 'disabled' : '';
           bottomBlock = `
             <div class="vote-prompt-hint">${t('answerForWord', escapeHtml(playerWord))}</div>
-            <div class="vote-controls">
-              <button type="button" class="vote-btn opt-yes ${myVote === 'yes' ? 'selected' : ''}"
-                data-action="vote" data-target="${escapeHtml(player.id)}" data-vote="yes" ${disabledAttr}>${escapeHtml(t('voteYes'))}</button>
-              <button type="button" class="vote-btn opt-no ${myVote === 'no' ? 'selected' : ''}"
-                data-action="vote" data-target="${escapeHtml(player.id)}" data-vote="no" ${disabledAttr}>${escapeHtml(t('voteNo'))}</button>
-              <button type="button" class="vote-btn opt-unsure ${myVote === 'unsure' ? 'selected' : ''}"
-                data-action="vote" data-target="${escapeHtml(player.id)}" data-vote="unsure" ${disabledAttr}>${escapeHtml(t('voteUnsure'))}</button>
-            </div>
+            ${render4OptionVoteButtons('vote', player.id, myVote, disabledAttr)}
           `;
         }
 
@@ -1008,7 +1145,7 @@
       }
     }
 
-    // ---- COMPLETED ROW ----
+    // ---- PHASE 3 OR COMPLETED ROW ----
     if (entry.type === 'ask') {
       return `
         <div class="cell-card">
@@ -1016,7 +1153,8 @@
             <span class="kind-badge kind-ask">${escapeHtml(t('kindQuestion'))}</span>
           </div>
           <p class="question-text">“${escapeHtml(entryText)}”</p>
-          ${renderVoteSummary(entry)}
+          ${renderVoteSummary(entry.votes)}
+          ${renderFollowupBlock(turn, player, entry.followup)}
         </div>
       `;
     }
@@ -1052,6 +1190,10 @@
           ? t('phaseTag1')
           : turn.phase === 'phase2'
           ? t('phaseTag2')
+          : turn.phase === 'phase3_ask'
+          ? t('phaseTag3Ask')
+          : turn.phase === 'phase3_answer'
+          ? t('phaseTag3Ans')
           : t('phaseTagDone');
 
       html += `<tr class="turn-row ${isActive ? 'is-active-row' : ''}">`;
@@ -1088,6 +1230,21 @@
         (p) => !p.isBot && p.id !== state.viewerId && !turn.phase2Submitted[p.id]
       );
     }
+    if (turn.phase === 'phase3_ask') {
+      return state.players.find(
+        (p) =>
+          !p.isBot &&
+          p.id !== state.viewerId &&
+          turn.entries[p.id].followup &&
+          turn.entries[p.id].followup.eligible &&
+          !turn.entries[p.id].followup.lockedIn
+      );
+    }
+    if (turn.phase === 'phase3_answer') {
+      return state.players.find(
+        (p) => !p.isBot && p.id !== state.viewerId && !(turn.phase3Submitted || {})[p.id]
+      );
+    }
     return null;
   }
 
@@ -1099,6 +1256,18 @@
     if (turn.phase === 'phase2') {
       return state.players.some((p) => p.isBot && !turn.phase2Submitted[p.id]);
     }
+    if (turn.phase === 'phase3_ask') {
+      return state.players.some(
+        (p) =>
+          p.isBot &&
+          turn.entries[p.id].followup &&
+          turn.entries[p.id].followup.eligible &&
+          !turn.entries[p.id].followup.lockedIn
+      );
+    }
+    if (turn.phase === 'phase3_answer') {
+      return state.players.some((p) => p.isBot && !(turn.phase3Submitted || {})[p.id]);
+    }
     return false;
   }
 
@@ -1109,6 +1278,7 @@
     const viewerName = B.getPlayerName(viewer);
     const viewerWord = B.getPlayerWord(viewer);
     const isHost = appMode === 'online' ? state.viewerId === state.hostId : true;
+    const sep = I18N.getLang() === 'zh' ? '、' : ', ';
 
     // ---- GAME FINISHED ----
     if (state.status === 'finished') {
@@ -1116,7 +1286,7 @@
         .filter((p) => p.solved)
         .sort((a, b) => a.solveRank - b.solveRank)
         .map((p) => B.getPlayerName(p))
-        .join(I18N.getLang() === 'zh' ? '、' : ', ');
+        .join(sep);
 
       const primaryBtnHtml =
         appMode === 'online'
@@ -1186,7 +1356,7 @@
             <div class="dock-status-bar">
               <div class="dock-status-info">
                 <span class="dock-status-title">${escapeHtml(t('lockedDockTitle', viewerName, turn.number))}</span>
-                <span class="dock-status-sub">${escapeHtml(t('waitingFor', waitingNames.join(I18N.getLang() === 'zh' ? '、' : ', ')))}</span>
+                <span class="dock-status-sub">${escapeHtml(t('waitingFor', waitingNames.join(sep)))}</span>
               </div>
               <div class="dock-actions">
                 <button class="btn btn-ghost" data-action="unlock-phase1" type="button">${escapeHtml(t('editChoiceBtn'))}</button>
@@ -1209,12 +1379,9 @@
 
       const draft = getDraft(viewer.id);
       const isGuess = draft.mode === 'guess';
-      const hasForbiddenOr = !isGuess && containsForbiddenOr(draft.text);
-      const showBinaryWarning = !isGuess && !hasForbiddenOr && isLikelyNonBinaryQuestion(draft.text);
-      const canSubmitP1 = Boolean(draft.text.trim()) && !hasForbiddenOr;
+      const hintHtml = !isGuess ? getQuestionHintHtml(draft.text) : null;
       const quickQuestions = t('quickQuestions');
 
-      // Avoid clobbering active typing input when background SSE updates arrive
       const activeInput = document.getElementById('phase1Input');
       const preserveFocus = activeInput && document.activeElement === activeInput;
       const selStart = preserveFocus ? activeInput.selectionStart : null;
@@ -1232,7 +1399,7 @@
               </button>
             </div>
             <span class="dock-hint">
-              ${isGuess ? escapeHtml(t('hintGuess')) : t('hintAsk')}
+              ${isGuess ? escapeHtml(t('hintGuess')) : escapeHtml(t('hintAsk'))}
             </span>
           </div>
 
@@ -1246,17 +1413,15 @@
               value="${escapeHtml(draft.text)}"
               placeholder="${escapeHtml(isGuess ? t('placeholderGuess') : t('placeholderAsk'))}"
             />
-            <button class="btn btn-primary" id="phase1SubmitBtn" type="submit" ${canSubmitP1 ? '' : 'disabled'}>
+            <button class="btn btn-primary" id="phase1SubmitBtn" type="submit" ${draft.text.trim() ? '' : 'disabled'}>
               ${escapeHtml(isGuess ? t('lockGuessBtn') : t('lockQuestionBtn'))}
             </button>
           </form>
 
           <div class="dock-helper-row">
             ${
-              hasForbiddenOr
-                ? `<span class="dock-hint" style="color:var(--no-ink);font-weight:700;">⛔ ${escapeHtml(t('noOrWarning'))}</span>`
-                : showBinaryWarning
-                ? `<span class="dock-hint" style="color:var(--unsure-ink);font-weight:600;">${escapeHtml(t('nonBinaryWarning'))}</span>`
+              hintHtml
+                ? hintHtml
                 : !isGuess
                 ? `<div class="quick-chips">
                     <span class="dock-hint">${escapeHtml(t('quickIdeas'))}</span>
@@ -1302,7 +1467,7 @@
             <div class="dock-status-bar">
               <div class="dock-status-info">
                 <span class="dock-status-title">${escapeHtml(t('p2SubmittedTitle', viewerName))}</span>
-                <span class="dock-status-sub">${escapeHtml(t('waitingFor', waitingNames.join(I18N.getLang() === 'zh' ? '、' : ', ')))}</span>
+                <span class="dock-status-sub">${escapeHtml(t('waitingFor', waitingNames.join(sep)))}</span>
               </div>
               <div class="dock-actions">
                 ${
@@ -1332,6 +1497,164 @@
             </div>
             <div class="dock-actions">
               <button class="btn btn-primary" data-action="submit-phase2" type="button" ${ready ? '' : 'disabled'}>
+                ${escapeHtml(ready ? t('submitAnswersReady', answered, total) : t('submitAnswersWait', answered, total))}
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    // ---- PHASE 3: ASK FOLLOW-UP ----
+    if (turn.phase === 'phase3_ask') {
+      const fu = turn.entries[viewer.id].followup;
+      const isEligible = Boolean(fu && fu.eligible);
+
+      if (isEligible && !fu.lockedIn) {
+        const draft = getDraft(viewer.id);
+        const hintHtml = getQuestionHintHtml(draft.followupText);
+        const quickQuestions = t('quickQuestions');
+        const activeInput = document.getElementById('phase3Input');
+        const preserveFocus = activeInput && document.activeElement === activeInput;
+        const selStart = preserveFocus ? activeInput.selectionStart : null;
+        const selEnd = preserveFocus ? activeInput.selectionEnd : null;
+
+        els.actionDock.innerHTML = `
+          <div class="dock-inner">
+            <div class="dock-row">
+              <span class="dock-status-title">✨ ${escapeHtml(t('p3AskDockTitle', turn.number))}</span>
+              <span class="dock-hint">${escapeHtml(t('p3AskDockSub'))}</span>
+            </div>
+            <form class="dock-form" id="phase3Form">
+              <input
+                id="phase3Input"
+                class="dock-input"
+                type="text"
+                autocomplete="off"
+                maxlength="140"
+                value="${escapeHtml(draft.followupText || '')}"
+                placeholder="${escapeHtml(t('placeholderFollowup'))}"
+              />
+              <button class="btn btn-secondary" data-action="skip-phase3" type="button">
+                ${escapeHtml(t('skipFollowupBtn'))}
+              </button>
+              <button class="btn btn-primary" id="phase3SubmitBtn" type="submit" ${(draft.followupText || '').trim() ? '' : 'disabled'}>
+                ${escapeHtml(t('lockFollowupBtn'))}
+              </button>
+            </form>
+            <div class="dock-helper-row">
+              ${
+                hintHtml
+                  ? hintHtml
+                  : `<div class="quick-chips">
+                      <span class="dock-hint">${escapeHtml(t('quickIdeas'))}</span>
+                      ${quickQuestions
+                        .map(
+                          (q) =>
+                            `<button type="button" class="chip-btn" data-action="quick-q3" data-q="${escapeHtml(q)}">${escapeHtml(q)}</button>`
+                        )
+                        .join('')}
+                    </div>`
+              }
+            </div>
+          </div>
+        `;
+        if (preserveFocus) {
+          const newInput = document.getElementById('phase3Input');
+          if (newInput) {
+            newInput.focus();
+            if (selStart !== null) newInput.setSelectionRange(selStart, selEnd);
+          }
+        }
+        return;
+      }
+
+      const waitingNames = B.getPhase3EligiblePlayers(state, turn)
+        .filter((p) => !turn.entries[p.id].followup.lockedIn)
+        .map((p) => B.getPlayerName(p));
+      const nextHuman = findNextWaitingHuman(turn);
+      const botsPending = hasPendingBots(turn);
+
+      els.actionDock.innerHTML = `
+        <div class="dock-inner">
+          <div class="dock-status-bar">
+            <div class="dock-status-info">
+              <span class="dock-status-title">${escapeHtml(t('p3AskWaitTitle', turn.number))}</span>
+              <span class="dock-status-sub">${escapeHtml(t('p3AskWaitSub', waitingNames.join(sep)))}</span>
+            </div>
+            <div class="dock-actions">
+              ${
+                isEligible && fu.lockedIn
+                  ? `<button class="btn btn-ghost" data-action="unlock-phase3" type="button">${escapeHtml(t('editChoiceBtn'))}</button>`
+                  : ''
+              }
+              ${
+                nextHuman
+                  ? `<button class="btn btn-primary" data-action="switch-pov" data-player="${escapeHtml(nextHuman.id)}" type="button">${escapeHtml(t('switchSeatBtn', B.getPlayerName(nextHuman)))}</button>`
+                  : ''
+              }
+              ${
+                botsPending
+                  ? `<button class="btn btn-secondary" data-action="run-bots" type="button">${escapeHtml(t('simulateBotsBtn'))}</button>`
+                  : ''
+              }
+            </div>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    // ---- PHASE 3: ANSWER FOLLOW-UPS ----
+    if (turn.phase === 'phase3_answer') {
+      const targets = B.getTargetsForPhase3Answer(state, turn, viewer.id);
+      const answered = targets.filter((item) => Boolean((item.followup.votes || {})[viewer.id])).length;
+      const total = targets.length;
+      const submitted = Boolean((turn.phase3Submitted || {})[viewer.id]);
+
+      if (submitted) {
+        const waitingNames = state.players
+          .filter((p) => !(turn.phase3Submitted || {})[p.id])
+          .map((p) => B.getPlayerName(p));
+        const nextHuman = findNextWaitingHuman(turn);
+        const botsPending = hasPendingBots(turn);
+
+        els.actionDock.innerHTML = `
+          <div class="dock-inner">
+            <div class="dock-status-bar">
+              <div class="dock-status-info">
+                <span class="dock-status-title">${escapeHtml(t('p2SubmittedTitle', viewerName))}</span>
+                <span class="dock-status-sub">${escapeHtml(t('waitingFor', waitingNames.join(sep)))}</span>
+              </div>
+              <div class="dock-actions">
+                ${
+                  nextHuman
+                    ? `<button class="btn btn-primary" data-action="switch-pov" data-player="${escapeHtml(nextHuman.id)}" type="button">${escapeHtml(t('switchSeatBtn', B.getPlayerName(nextHuman)))}</button>`
+                    : ''
+                }
+                ${
+                  botsPending
+                    ? `<button class="btn btn-secondary" data-action="run-bots" type="button">${escapeHtml(t('simulateBotAnswersBtn'))}</button>`
+                    : ''
+                }
+              </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const ready = answered === total;
+      els.actionDock.innerHTML = `
+        <div class="dock-inner">
+          <div class="dock-status-bar">
+            <div class="dock-status-info">
+              <span class="dock-status-title">✨ ${escapeHtml(t('p3AnsDockTitle', turn.number))}</span>
+              <span class="dock-status-sub">${t('p3AnsDockSub', answered, total)}</span>
+            </div>
+            <div class="dock-actions">
+              <button class="btn btn-primary" data-action="submit-phase3-answer" type="button" ${ready ? '' : 'disabled'}>
                 ${escapeHtml(ready ? t('submitAnswersReady', answered, total) : t('submitAnswersWait', answered, total))}
               </button>
             </div>
@@ -1481,7 +1804,7 @@
 
   // ---------- Local Demo Bot Helpers ----------
   function maybeAutoRunBotsLocal() {
-    if (appMode !== 'local') return;
+    if (appMode !== 'local' || !state) return;
     const turn = B.getCurrentTurn(state);
     if (!turn || state.status !== 'playing') return;
 
@@ -1506,6 +1829,34 @@
         setTimeout(() => {
           const prevTurnNum = turn.number;
           B.runBotsForPhase2(state);
+          handlePostPhase2Local(prevTurnNum);
+          renderAll();
+          scrollToBottomOfGrid();
+        }, 320);
+      }
+    } else if (turn.phase === 'phase3_ask') {
+      const humansPending = B.getPhase3EligiblePlayers(state, turn).some(
+        (p) => !p.isBot && !turn.entries[p.id].followup.lockedIn
+      );
+      if (!humansPending && hasPendingBots(turn)) {
+        setTimeout(() => {
+          B.runBotsForPhase3Ask(state);
+          renderAll();
+          if (B.getCurrentTurn(state).phase === 'phase3_answer') {
+            showToast(t('toastP3AnsStarted'));
+            maybePrepopulateBotPhase3AnswerLocal();
+          }
+          scrollToBottomOfGrid();
+        }, 320);
+      }
+    } else if (turn.phase === 'phase3_answer') {
+      const humansPending = state.players.some(
+        (p) => !p.isBot && !(turn.phase3Submitted || {})[p.id]
+      );
+      if (!humansPending && hasPendingBots(turn)) {
+        setTimeout(() => {
+          const prevTurnNum = turn.number;
+          B.runBotsForPhase3Answer(state);
           handlePostTurnNotificationLocal(prevTurnNum);
           renderAll();
           scrollToBottomOfGrid();
@@ -1522,6 +1873,34 @@
     if (humansPending && hasPendingBots(turn)) {
       B.runBotsForPhase2(state);
       renderAll();
+    }
+  }
+
+  function maybePrepopulateBotPhase3AnswerLocal() {
+    if (appMode !== 'local') return;
+    const turn = B.getCurrentTurn(state);
+    if (!turn || turn.phase !== 'phase3_answer' || state.status !== 'playing') return;
+    const humansPending = state.players.some((p) => !p.isBot && !(turn.phase3Submitted || {})[p.id]);
+    if (humansPending && hasPendingBots(turn)) {
+      B.runBotsForPhase3Answer(state);
+      renderAll();
+    }
+  }
+
+  function handlePostPhase2Local(prevTurnNum) {
+    const curTurn = B.getCurrentTurn(state);
+    if (state.status === 'finished') {
+      endModalDismissed = false;
+      showToast(t('toastGameFinished'));
+    } else if (curTurn.phase === 'phase3_ask') {
+      const sep = I18N.getLang() === 'zh' ? '、' : ' & ';
+      const names = B.getPhase3EligiblePlayers(state, curTurn)
+        .map((p) => B.getPlayerName(p))
+        .join(sep);
+      showToast(t('toastP3AskStarted', names), 4500);
+      maybeAutoRunBotsLocal();
+    } else {
+      handlePostTurnNotificationLocal(prevTurnNum);
     }
   }
 
@@ -1543,7 +1922,6 @@
   }
 
   // ---------- Event Listeners: Menu & Room Create / Join ----------
-
   els.nicknameInput.addEventListener('input', () => {
     setMenuError('');
     saveNickname(els.nicknameInput.value.trim());
@@ -1565,8 +1943,7 @@
 
   els.joinCodeInput.addEventListener('input', (e) => {
     setMenuError('');
-    const formatted = formatRoomCode(e.target.value);
-    e.target.value = formatted;
+    e.target.value = formatRoomCode(e.target.value);
   });
 
   els.createRoomBtn.addEventListener('click', async () => {
@@ -1659,11 +2036,10 @@
     appMode = 'local';
     renderAll();
     scrollToBottomOfGrid();
-    showToast(t('toastDemoLoaded'), 4500);
+    showToast(t('toastDemoLoaded'), 5000);
   });
 
   // ---------- Event Listeners: Waiting Lobby ----------
-
   function copyCurrentRoomCode() {
     if (!state || !state.roomCode) return;
     copyToClipboard(state.roomCode, t('copiedCodeToast', formatRoomCode(state.roomCode)));
@@ -1753,7 +2129,6 @@
   els.leaveRoomHeaderBtn.addEventListener('click', leaveCurrentMode);
 
   // ---------- Event Listeners: Header, Notes, Language ----------
-
   els.langToggle.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-lang]');
     if (!btn) return;
@@ -1789,8 +2164,7 @@
     if (viewer) setPlayerNotes(viewer, e.target.value);
   });
 
-  // ---------- Event Listeners: Gameplay (Online & Local) ----------
-
+  // ---------- Event Listeners: Gameplay (Phase 1, Phase 2, Phase 3) ----------
   async function handleUnlockPhase1() {
     if (!state) return;
     const turn = B.getCurrentTurn(state);
@@ -1800,7 +2174,6 @@
       draft.mode = entry.type || 'ask';
       draft.text = B.getEntryText(entry);
     }
-
     if (appMode === 'online' && session) {
       try {
         const data = await sendOnlineAction('phase1/unlock');
@@ -1813,8 +2186,31 @@
       B.unlockPhase1(state, state.viewerId);
       renderAll();
     }
-
     const input = document.getElementById('phase1Input');
+    if (input) input.focus();
+  }
+
+  async function handleUnlockPhase3() {
+    if (!state) return;
+    const turn = B.getCurrentTurn(state);
+    const fu = turn && turn.entries[state.viewerId] && turn.entries[state.viewerId].followup;
+    if (fu && fu.text) {
+      const draft = getDraft(state.viewerId);
+      draft.followupText = I18N.pickText(fu.text);
+    }
+    if (appMode === 'online' && session) {
+      try {
+        const data = await sendOnlineAction('phase3/unlock');
+        if (data && data.state) {
+          state = data.state;
+          renderAll();
+        }
+      } catch (_) {}
+    } else {
+      B.unlockPhase3Ask(state, state.viewerId);
+      renderAll();
+    }
+    const input = document.getElementById('phase3Input');
     if (input) input.focus();
   }
 
@@ -1827,7 +2223,6 @@
       const targetId = btn.dataset.target;
       const voteVal = btn.dataset.vote;
       if (appMode === 'online' && session) {
-        // Optimistic update
         const turn = B.getCurrentTurn(state);
         if (turn && turn.entries[targetId]) {
           turn.entries[targetId].votes[state.viewerId] = voteVal;
@@ -1850,8 +2245,36 @@
         renderGridBody();
         renderActionDock();
       }
+    } else if (action === 'vote3') {
+      const targetId = btn.dataset.target;
+      const voteVal = btn.dataset.vote;
+      if (appMode === 'online' && session) {
+        const turn = B.getCurrentTurn(state);
+        if (turn && turn.entries[targetId] && turn.entries[targetId].followup) {
+          turn.entries[targetId].followup.votes[state.viewerId] = voteVal;
+          renderGridBody();
+          renderActionDock();
+        }
+        try {
+          const data = await sendOnlineAction('phase3/vote', {
+            targetPlayerId: targetId,
+            vote: voteVal,
+          });
+          if (data && data.state) {
+            state = data.state;
+            renderGridBody();
+            renderActionDock();
+          }
+        } catch (_) {}
+      } else {
+        B.setPhase3Vote(state, state.viewerId, targetId, voteVal);
+        renderGridBody();
+        renderActionDock();
+      }
     } else if (action === 'unlock-phase1') {
       await handleUnlockPhase1();
+    } else if (action === 'unlock-phase3') {
+      await handleUnlockPhase3();
     }
   });
 
@@ -1873,8 +2296,40 @@
       renderActionDock();
       const input = document.getElementById('phase1Input');
       if (input) input.focus();
+    } else if (action === 'quick-q3') {
+      const draft = getDraft(state.viewerId);
+      draft.followupText = btn.dataset.q;
+      renderActionDock();
+      const input = document.getElementById('phase3Input');
+      if (input) input.focus();
     } else if (action === 'unlock-phase1') {
       await handleUnlockPhase1();
+    } else if (action === 'unlock-phase3') {
+      await handleUnlockPhase3();
+    } else if (action === 'skip-phase3') {
+      if (appMode === 'online' && session) {
+        btn.disabled = true;
+        try {
+          const data = await sendOnlineAction('phase3/ask', { skip: true });
+          if (data && data.state) applyIncomingOnlineState(data.state);
+        } catch (_) {
+          btn.disabled = false;
+        }
+      } else {
+        const prevTurnNum = B.getCurrentTurn(state).number;
+        B.submitPhase3Ask(state, state.viewerId, '', true);
+        renderAll();
+        const cur = B.getCurrentTurn(state);
+        if (cur.number > prevTurnNum) {
+          handlePostTurnNotificationLocal(prevTurnNum);
+        } else if (cur.phase === 'phase3_answer') {
+          showToast(t('toastP3AnsStarted'));
+          maybePrepopulateBotPhase3AnswerLocal();
+        } else {
+          maybeAutoRunBotsLocal();
+        }
+        scrollToBottomOfGrid();
+      }
     } else if (action === 'switch-pov' && appMode === 'local') {
       state.viewerId = btn.dataset.player;
       renderAll();
@@ -1892,6 +2347,17 @@
         }
       } else if (turn.phase === 'phase2') {
         B.runBotsForPhase2(state);
+        handlePostPhase2Local(prevTurnNum);
+        renderAll();
+      } else if (turn.phase === 'phase3_ask') {
+        B.runBotsForPhase3Ask(state);
+        renderAll();
+        if (B.getCurrentTurn(state).phase === 'phase3_answer') {
+          showToast(t('toastP3AnsStarted'));
+          maybePrepopulateBotPhase3AnswerLocal();
+        }
+      } else if (turn.phase === 'phase3_answer') {
+        B.runBotsForPhase3Answer(state);
         handlePostTurnNotificationLocal(prevTurnNum);
         renderAll();
       }
@@ -1909,6 +2375,30 @@
         const turn = B.getCurrentTurn(state);
         const prevTurnNum = turn.number;
         const ok = B.submitPhase2(state, state.viewerId);
+        if (ok) {
+          if (turn.phase !== 'phase2') {
+            handlePostPhase2Local(prevTurnNum);
+            renderAll();
+            scrollToBottomOfGrid();
+          } else {
+            renderAll();
+            maybeAutoRunBotsLocal();
+          }
+        }
+      }
+    } else if (action === 'submit-phase3-answer') {
+      if (appMode === 'online' && session) {
+        btn.disabled = true;
+        try {
+          const data = await sendOnlineAction('phase3/submit');
+          if (data && data.state) applyIncomingOnlineState(data.state);
+        } catch (_) {
+          btn.disabled = false;
+        }
+      } else {
+        const turn = B.getCurrentTurn(state);
+        const prevTurnNum = turn.number;
+        const ok = B.submitPhase3Answer(state, state.viewerId);
         if (ok) {
           if (turn.phase === 'completed') {
             handlePostTurnNotificationLocal(prevTurnNum);
@@ -1934,20 +2424,18 @@
   });
 
   els.actionDock.addEventListener('input', (e) => {
-    if (e.target.id === 'phase1Input' && state) {
+    if (!state) return;
+    if (e.target.id === 'phase1Input') {
       const draft = getDraft(state.viewerId);
       draft.text = e.target.value;
-      const isAsk = draft.mode === 'ask';
-      const hasOr = isAsk && containsForbiddenOr(draft.text);
       const submitBtn = document.getElementById('phase1SubmitBtn');
-      if (submitBtn) submitBtn.disabled = !draft.text.trim() || hasOr;
+      if (submitBtn) submitBtn.disabled = !draft.text.trim();
 
       const helper = els.actionDock.querySelector('.dock-helper-row');
-      if (helper && isAsk) {
-        if (hasOr) {
-          helper.innerHTML = `<span class="dock-hint" style="color:var(--no-ink);font-weight:700;">⛔ ${escapeHtml(t('noOrWarning'))}</span>`;
-        } else if (isLikelyNonBinaryQuestion(draft.text)) {
-          helper.innerHTML = `<span class="dock-hint" style="color:var(--unsure-ink);font-weight:600;">${escapeHtml(t('nonBinaryWarning'))}</span>`;
+      if (helper && draft.mode === 'ask') {
+        const hintHtml = getQuestionHintHtml(draft.text);
+        if (hintHtml) {
+          helper.innerHTML = hintHtml;
         } else {
           const quickQuestions = t('quickQuestions');
           helper.innerHTML = `<div class="quick-chips">
@@ -1960,46 +2448,98 @@
           </div>`;
         }
       }
+    } else if (e.target.id === 'phase3Input') {
+      const draft = getDraft(state.viewerId);
+      draft.followupText = e.target.value;
+      const submitBtn = document.getElementById('phase3SubmitBtn');
+      if (submitBtn) submitBtn.disabled = !draft.followupText.trim();
+
+      const helper = els.actionDock.querySelector('.dock-helper-row');
+      if (helper) {
+        const hintHtml = getQuestionHintHtml(draft.followupText);
+        if (hintHtml) {
+          helper.innerHTML = hintHtml;
+        } else {
+          const quickQuestions = t('quickQuestions');
+          helper.innerHTML = `<div class="quick-chips">
+            <span class="dock-hint">${escapeHtml(t('quickIdeas'))}</span>
+            ${quickQuestions
+              .map(
+                (q) => `<button type="button" class="chip-btn" data-action="quick-q3" data-q="${escapeHtml(q)}">${escapeHtml(q)}</button>`
+              )
+              .join('')}
+          </div>`;
+        }
+      }
     }
   });
 
   els.actionDock.addEventListener('submit', async (e) => {
-    if (e.target.id !== 'phase1Form' || !state) return;
-    e.preventDefault();
-    const draft = getDraft(state.viewerId);
-    const text = draft.text.trim();
-    if (!text) return;
-    if (draft.mode === 'ask' && containsForbiddenOr(text)) {
-      showToast(t('noOrWarning'), 4000);
-      return;
-    }
+    if (!state) return;
+    if (e.target.id === 'phase1Form') {
+      e.preventDefault();
+      const draft = getDraft(state.viewerId);
+      const text = draft.text.trim();
+      if (!text) return;
 
-    if (appMode === 'online' && session) {
-      const submitBtn = document.getElementById('phase1SubmitBtn');
-      if (submitBtn) submitBtn.disabled = true;
-      try {
-        const data = await sendOnlineAction('phase1', {
-          type: draft.mode,
-          text,
-        });
-        draft.text = '';
-        draft.mode = 'ask';
-        if (data && data.state) applyIncomingOnlineState(data.state);
-      } catch (_) {
-        if (submitBtn) submitBtn.disabled = false;
+      if (appMode === 'online' && session) {
+        const submitBtn = document.getElementById('phase1SubmitBtn');
+        if (submitBtn) submitBtn.disabled = true;
+        try {
+          const data = await sendOnlineAction('phase1', { type: draft.mode, text });
+          draft.text = '';
+          draft.mode = 'ask';
+          if (data && data.state) applyIncomingOnlineState(data.state);
+        } catch (_) {
+          if (submitBtn) submitBtn.disabled = false;
+        }
+      } else {
+        const prevPhase = B.getCurrentTurn(state).phase;
+        const ok = B.submitPhase1(state, state.viewerId, draft.mode, text);
+        if (ok) {
+          draft.text = '';
+          draft.mode = 'ask';
+          renderAll();
+          if (prevPhase === 'phase1' && B.getCurrentTurn(state).phase === 'phase2') {
+            showToast(t('toastAllLocked'));
+            maybePrepopulateBotPhase2Local();
+          } else {
+            maybeAutoRunBotsLocal();
+          }
+        }
       }
-    } else {
-      const prevPhase = B.getCurrentTurn(state).phase;
-      const ok = B.submitPhase1(state, state.viewerId, draft.mode, text);
-      if (ok) {
-        draft.text = '';
-        draft.mode = 'ask';
-        renderAll();
-        if (prevPhase === 'phase1' && B.getCurrentTurn(state).phase === 'phase2') {
-          showToast(t('toastAllLocked'));
-          maybePrepopulateBotPhase2Local();
-        } else {
-          maybeAutoRunBotsLocal();
+    } else if (e.target.id === 'phase3Form') {
+      e.preventDefault();
+      const draft = getDraft(state.viewerId);
+      const text = (draft.followupText || '').trim();
+      if (!text) return;
+
+      if (appMode === 'online' && session) {
+        const submitBtn = document.getElementById('phase3SubmitBtn');
+        if (submitBtn) submitBtn.disabled = true;
+        try {
+          const data = await sendOnlineAction('phase3/ask', { text, skip: false });
+          draft.followupText = '';
+          if (data && data.state) applyIncomingOnlineState(data.state);
+        } catch (_) {
+          if (submitBtn) submitBtn.disabled = false;
+        }
+      } else {
+        const prevTurnNum = B.getCurrentTurn(state).number;
+        const ok = B.submitPhase3Ask(state, state.viewerId, text, false);
+        if (ok) {
+          draft.followupText = '';
+          renderAll();
+          const cur = B.getCurrentTurn(state);
+          if (cur.number > prevTurnNum) {
+            handlePostTurnNotificationLocal(prevTurnNum);
+          } else if (cur.phase === 'phase3_answer') {
+            showToast(t('toastP3AnsStarted'));
+            maybePrepopulateBotPhase3AnswerLocal();
+          } else {
+            maybeAutoRunBotsLocal();
+          }
+          scrollToBottomOfGrid();
         }
       }
     }
@@ -2101,7 +2641,7 @@
     closeSetupModal();
     renderAll();
     scrollToBottomOfGrid();
-    showToast(t('toastDemoLoaded'));
+    showToast(t('toastDemoLoaded'), 5000);
   });
 
   // End Modal Events
@@ -2125,14 +2665,12 @@
   async function init() {
     els.nicknameInput.value = loadNickname();
 
-    // Pre-fill room code from ?room=XXXXXXXX invite link
     const params = new URLSearchParams(window.location.search);
     const inviteCode = parseRoomCode(params.get('room') || '');
     if (inviteCode.length === 8) {
       els.joinCodeInput.value = formatRoomCode(inviteCode);
     }
 
-    // Attempt auto-reconnect in Server mode if this tab has an active room session
     const saved = loadSession();
     if (!USE_P2P && saved && saved.roomCode && saved.playerId && saved.token && (!inviteCode || inviteCode === saved.roomCode)) {
       try {

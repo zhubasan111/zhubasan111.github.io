@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>我是谁 — 多人推理猜词游戏</title>
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="styles.css?v=8" />
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -22,14 +22,18 @@
         <button class="room-code-pill hidden" id="headerRoomPill" type="button" title="Copy Room Code"></button>
 
         <div class="phase-stepper hidden" id="phaseStepper" aria-label="Current turn and phase">
-          <span class="turn-pill" id="turnBadge">第 1 回合</span>
+          <span class="turn-pill" id="turnBadge">第 1 轮</span>
           <div class="phase-pills">
             <span class="phase-step" id="stepPhase1">
-              <span class="step-num">1</span> <span id="stepPhase1Text">提问或猜词</span>
+              <span class="step-num">1</span> <span id="stepPhase1Text">提问或猜测</span>
             </span>
             <span class="phase-arrow" aria-hidden="true">→</span>
             <span class="phase-step" id="stepPhase2">
               <span class="step-num">2</span> <span id="stepPhase2Text">回答他人</span>
+            </span>
+            <span class="phase-arrow" aria-hidden="true">→</span>
+            <span class="phase-step" id="stepPhase3">
+              <span class="step-num">3</span> <span id="stepPhase3Text">追加提问</span>
             </span>
           </div>
         </div>
@@ -84,7 +88,9 @@
 
           <div class="rules-list-wrap">
             <h2 class="rules-heading" id="rulesHeading"></h2>
-            <ol class="rules-list" id="rulesList"></ol>
+            <p class="rules-intro" id="rulesIntro"></p>
+            <div class="rules-subheading" id="rulesSubheading"></div>
+            <div class="rules-phases" id="rulesList"></div>
           </div>
 
           <div class="menu-footer-demo">
@@ -327,10 +333,10 @@
   </div>
 
   <script defer src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
-  <script defer src="js/i18n.js?v=7"></script>
-  <script defer src="js/words.js?v=7"></script>
-  <script defer src="js/state.js?v=7"></script>
-  <script defer src="js/p2p.js?v=7"></script>
-  <script defer src="js/app.js?v=7"></script>
+  <script defer src="js/i18n.js?v=8"></script>
+  <script defer src="js/words.js?v=8"></script>
+  <script defer src="js/state.js?v=8"></script>
+  <script defer src="js/p2p.js?v=8"></script>
+  <script defer src="js/app.js?v=8"></script>
 </body>
 </html>

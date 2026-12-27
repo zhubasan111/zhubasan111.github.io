@@ -66,6 +66,7 @@
         resolved: false,
         guessCorrect: null,
         autoMatched: false,
+        followup: null,
       };
     }
     return {
@@ -73,6 +74,7 @@
       phase: 'phase1',
       entries,
       phase2Submitted: {},
+      phase3Submitted: {},
     };
   }
 
@@ -167,6 +169,124 @@
     }
   }
 
+  function getTargetsForPhase3Answer(room, turn, responderId) {
+    const targets = [];
+    for (const p of room.players) {
+      if (p.id === responderId) continue;
+      const entry = turn.entries[p.id];
+      if (!entry || !entry.followup || entry.followup.skipped || !entry.followup.lockedIn) continue;
+      targets.push({ player: p, entry, followup: entry.followup });
+    }
+    return targets;
+  }
+
+  function qualifiesForFollowup(entry) {
+    if (!entry || entry.skippedSolved || entry.type !== 'ask') return false;
+    const vals = Object.values(entry.votes || {});
+    if (!vals.length) return false;
+    return vals.filter((v) => v === 'unsure').length * 2 >= vals.length;
+  }
+
+  function pickBotQuestion(room, player) {
+    const asked = new Set();
+    for (const prevT of room.turns) {
+      const pe = prevT.entries[player.id];
+      if (pe && pe.type === 'ask' && pe.text) asked.add(B.I18N.pickText(pe.text, 'en'));
+      if (pe && pe.followup && pe.followup.text) asked.add(B.I18N.pickText(pe.followup.text, 'en'));
+    }
+    const candidates = B.BOT_QUESTIONS.filter((q) => !asked.has(q.text.en));
+    const pool = candidates.length ? candidates : B.BOT_QUESTIONS;
+    return pool[Math.floor(Math.random() * pool.length)].text;
+  }
+
+  function runBotsPhase3Ask(room) {
+    const turn = getCurrentTurn(room);
+    if (!turn || turn.phase !== 'phase3_ask') return;
+    for (const p of room.players) {
+      if (!p.isBot) continue;
+      const fu = turn.entries[p.id].followup;
+      if (!fu || !fu.eligible || fu.lockedIn) continue;
+      fu.skipped = false;
+      fu.text = pickBotQuestion(room, p);
+      fu.lockedIn = true;
+    }
+  }
+
+  function runBotsPhase3Answer(room) {
+    const turn = getCurrentTurn(room);
+    if (!turn || turn.phase !== 'phase3_answer') return;
+    for (const p of room.players) {
+      if (!p.isBot || turn.phase3Submitted[p.id]) continue;
+      for (const t of getTargetsForPhase3Answer(room, turn, p.id)) {
+        t.followup.votes[p.id] = B.inferBotAnswer(t.followup.text, t.player.wordObj);
+      }
+      turn.phase3Submitted[p.id] = true;
+    }
+  }
+
+  function completeTurnAndAdvance(room, newlySolvedIds) {
+    const turn = getCurrentTurn(room);
+    turn.phase = 'completed';
+    room.turns.push(createTurn(turn.number + 1, room.players));
+    room.currentTurnIndex = room.turns.length - 1;
+    room.lastEvent = {
+      type: 'turn_completed',
+      turnNumber: turn.number,
+      newlySolvedIds: newlySolvedIds || [],
+    };
+    maybeAdvanceFromPhase1(room);
+  }
+
+  function maybeAdvanceFromPhase3Ask(room) {
+    const turn = getCurrentTurn(room);
+    if (!turn || turn.phase !== 'phase3_ask') return;
+
+    const humansPending = room.players.some(
+      (p) => !p.isBot && turn.entries[p.id].followup && turn.entries[p.id].followup.eligible && !turn.entries[p.id].followup.lockedIn
+    );
+    if (!humansPending) runBotsPhase3Ask(room);
+
+    const eligible = room.players.filter((p) => turn.entries[p.id].followup && turn.entries[p.id].followup.eligible);
+    if (!eligible.every((p) => turn.entries[p.id].followup.lockedIn)) return;
+
+    const active = eligible.filter((p) => !turn.entries[p.id].followup.skipped);
+    if (!active.length) {
+      completeTurnAndAdvance(room, []);
+      return;
+    }
+
+    turn.phase = 'phase3_answer';
+    turn.phase3Submitted = {};
+    let anyNeeds = false;
+    for (const p of room.players) {
+      const targets = getTargetsForPhase3Answer(room, turn, p.id);
+      if (!targets.length) {
+        turn.phase3Submitted[p.id] = true;
+      } else {
+        anyNeeds = true;
+      }
+    }
+
+    if (!anyNeeds) {
+      finishPhase3Answer(room);
+    } else {
+      runBotsPhase3Answer(room);
+      if (room.players.every((p) => turn.phase3Submitted[p.id])) {
+        finishPhase3Answer(room);
+      }
+    }
+  }
+
+  function finishPhase3Answer(room) {
+    const turn = getCurrentTurn(room);
+    if (!turn || turn.phase === 'completed') return;
+    for (const p of room.players) {
+      const fu = turn.entries[p.id].followup;
+      if (fu) fu.resolved = true;
+    }
+    completeTurnAndAdvance(room, []);
+  }
+
   function resolveTurn(room) {
     const turn = getCurrentTurn(room);
     if (!turn || turn.phase === 'completed') return;
@@ -202,24 +322,46 @@
       }
     }
 
-    turn.phase = 'completed';
-
     if (room.solvedCount >= room.winTarget || room.solvedCount >= room.players.length) {
+      turn.phase = 'completed';
       room.status = 'finished';
       room.lastEvent = {
         type: 'game_finished',
         newlySolvedIds: newlySolved.map((p) => p.id),
       };
-    } else {
-      room.turns.push(createTurn(turn.number + 1, room.players));
-      room.currentTurnIndex = room.turns.length - 1;
+      return;
+    }
+
+    const eligibleIds = [];
+    for (const p of room.players) {
+      const entry = turn.entries[p.id];
+      if (qualifiesForFollowup(entry)) {
+        entry.followup = {
+          eligible: true,
+          skipped: false,
+          text: '',
+          lockedIn: false,
+          votes: {},
+          resolved: false,
+        };
+        eligibleIds.push(p.id);
+      }
+    }
+
+    if (eligibleIds.length) {
+      turn.phase = 'phase3_ask';
+      turn.phase3Submitted = {};
       room.lastEvent = {
-        type: 'turn_completed',
+        type: 'phase3_triggered',
         turnNumber: turn.number,
+        eligibleIds,
         newlySolvedIds: newlySolved.map((p) => p.id),
       };
-      maybeAdvanceFromPhase1(room);
+      maybeAdvanceFromPhase3Ask(room);
+      return;
     }
+
+    completeTurnAndAdvance(room, newlySolved.map((p) => p.id));
   }
 
   function maybeAdvanceFromPhase1(room) {
@@ -286,6 +428,65 @@
       const entriesOut = {};
       for (const [pid, entry] of Object.entries(turn.entries)) {
         const isViewerEntry = pid === viewerId;
+        let followupOut = null;
+        if (entry.followup) {
+          const fu = entry.followup;
+          if (turn.phase === 'phase3_ask') {
+            followupOut = isViewerEntry
+              ? {
+                  eligible: fu.eligible,
+                  skipped: fu.skipped,
+                  text: fu.text,
+                  lockedIn: fu.lockedIn,
+                  votes: {},
+                  answeredCount: 0,
+                  resolved: false,
+                }
+              : {
+                  eligible: fu.eligible,
+                  skipped: fu.skipped,
+                  text: '',
+                  lockedIn: fu.lockedIn,
+                  votes: {},
+                  answeredCount: 0,
+                  resolved: false,
+                };
+          } else if (turn.phase === 'phase3_answer') {
+            if (isViewerEntry) {
+              followupOut = {
+                eligible: fu.eligible,
+                skipped: fu.skipped,
+                text: fu.text,
+                lockedIn: fu.lockedIn,
+                votes: {},
+                answeredCount: Object.keys(fu.votes || {}).length,
+                resolved: false,
+              };
+            } else {
+              const myFuVote = (fu.votes || {})[viewerId];
+              followupOut = {
+                eligible: fu.eligible,
+                skipped: fu.skipped,
+                text: fu.text,
+                lockedIn: fu.lockedIn,
+                votes: myFuVote ? { [viewerId]: myFuVote } : {},
+                answeredCount: Object.keys(fu.votes || {}).length,
+                resolved: false,
+              };
+            }
+          } else {
+            followupOut = {
+              eligible: fu.eligible,
+              skipped: fu.skipped,
+              text: fu.text,
+              lockedIn: fu.lockedIn,
+              votes: Object.assign({}, fu.votes),
+              answeredCount: Object.keys(fu.votes || {}).length,
+              resolved: true,
+            };
+          }
+        }
+
         if (turn.phase === 'phase1') {
           entriesOut[pid] = isViewerEntry
             ? {
@@ -299,6 +500,7 @@
                 resolved: false,
                 guessCorrect: null,
                 autoMatched: false,
+                followup: null,
               }
             : {
                 playerId: pid,
@@ -311,6 +513,7 @@
                 resolved: false,
                 guessCorrect: null,
                 autoMatched: false,
+                followup: null,
               };
         } else if (turn.phase === 'phase2') {
           if (isViewerEntry) {
@@ -325,6 +528,7 @@
               resolved: false,
               guessCorrect: null,
               autoMatched: false,
+              followup: null,
             };
           } else {
             const myVote = entry.votes[viewerId];
@@ -339,9 +543,11 @@
               resolved: false,
               guessCorrect: null,
               autoMatched: entry.autoMatched,
+              followup: null,
             };
           }
         } else {
+          // phase3_ask, phase3_answer, or completed: Phase 1 & Phase 2 are finalized
           entriesOut[pid] = {
             playerId: pid,
             skippedSolved: entry.skippedSolved,
@@ -353,6 +559,7 @@
             resolved: true,
             guessCorrect: entry.guessCorrect,
             autoMatched: entry.autoMatched,
+            followup: followupOut,
           };
         }
       }
@@ -361,6 +568,7 @@
         phase: turn.phase,
         entries: entriesOut,
         phase2Submitted: Object.assign({}, turn.phase2Submitted),
+        phase3Submitted: Object.assign({}, turn.phase3Submitted || {}),
       };
     });
 
@@ -457,9 +665,6 @@
       if (!entry || entry.skippedSolved) return { error: 'already_solved' };
       const clean = String(payload.text || '').trim().slice(0, 140);
       if (!clean || (payload.type !== 'ask' && payload.type !== 'guess')) return { error: 'invalid_input' };
-      if (payload.type === 'ask' && (/\bor\b/i.test(clean) || /(还是|或者|或是|抑或|或(?!许))/.test(clean))) {
-        return { error: 'or_not_allowed' };
-      }
       entry.type = payload.type;
       entry.text = clean;
       entry.lockedIn = true;
@@ -484,7 +689,7 @@
       const targetId = String(payload.targetPlayerId || '');
       const vote = String(payload.vote || '');
       if (targetId === player.id || !turn.entries[targetId]) return { error: 'invalid_target' };
-      if (!['yes', 'no', 'unsure', 'correct', 'wrong'].includes(vote)) return { error: 'invalid_vote' };
+      if (!['yes', 'no', 'unsure', 'violation', 'correct', 'wrong'].includes(vote)) return { error: 'invalid_vote' };
       const entry = turn.entries[targetId];
       if (entry.skippedSolved) return { error: 'target_solved' };
       entry.votes[player.id] = vote;
@@ -502,6 +707,66 @@
       runBotsPhase2(room);
       if (room.players.every((pl) => turn.phase2Submitted[pl.id])) {
         resolveTurn(room);
+      }
+      return { ok: true };
+    }
+
+    if (action === 'phase3/ask') {
+      const turn = getCurrentTurn(room);
+      if (room.status !== 'playing' || !turn || turn.phase !== 'phase3_ask') return { error: 'not_phase3_ask' };
+      const entry = turn.entries[player.id];
+      if (!entry || !entry.followup || !entry.followup.eligible) return { error: 'not_eligible' };
+      if (payload.skip) {
+        entry.followup.skipped = true;
+        entry.followup.text = '';
+        entry.followup.lockedIn = true;
+      } else {
+        const clean = String(payload.text || '').trim().slice(0, 140);
+        if (!clean) return { error: 'invalid_input' };
+        entry.followup.skipped = false;
+        entry.followup.text = clean;
+        entry.followup.lockedIn = true;
+      }
+      maybeAdvanceFromPhase3Ask(room);
+      return { ok: true };
+    }
+
+    if (action === 'phase3/unlock') {
+      const turn = getCurrentTurn(room);
+      if (room.status !== 'playing' || !turn || turn.phase !== 'phase3_ask') return { error: 'not_phase3_ask' };
+      const entry = turn.entries[player.id];
+      if (entry && entry.followup && entry.followup.eligible) {
+        entry.followup.lockedIn = false;
+        entry.followup.skipped = false;
+      }
+      return { ok: true };
+    }
+
+    if (action === 'phase3/vote') {
+      const turn = getCurrentTurn(room);
+      if (room.status !== 'playing' || !turn || turn.phase !== 'phase3_answer') return { error: 'not_phase3_answer' };
+      if (turn.phase3Submitted[player.id]) return { error: 'already_submitted' };
+      const targetId = String(payload.targetPlayerId || '');
+      const vote = String(payload.vote || '');
+      if (targetId === player.id || !turn.entries[targetId]) return { error: 'invalid_target' };
+      if (!['yes', 'no', 'unsure', 'violation'].includes(vote)) return { error: 'invalid_vote' };
+      const fu = turn.entries[targetId].followup;
+      if (!fu || fu.skipped) return { error: 'no_followup' };
+      fu.votes[player.id] = vote;
+      return { ok: true };
+    }
+
+    if (action === 'phase3/submit') {
+      const turn = getCurrentTurn(room);
+      if (room.status !== 'playing' || !turn || turn.phase !== 'phase3_answer') return { error: 'not_phase3_answer' };
+      const targets = getTargetsForPhase3Answer(room, turn, player.id);
+      if (!targets.every((t) => Boolean(t.followup.votes[player.id]))) {
+        return { error: 'incomplete_votes' };
+      }
+      turn.phase3Submitted[player.id] = true;
+      runBotsPhase3Answer(room);
+      if (room.players.every((pl) => turn.phase3Submitted[pl.id])) {
+        finishPhase3Answer(room);
       }
       return { ok: true };
     }

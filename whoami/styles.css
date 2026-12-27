@@ -29,6 +29,11 @@
   --unsure-border: #fde68a;
   --unsure-solid: #d97706;
 
+  --violation-ink: #6d28d9;
+  --violation-bg: #f5f3ff;
+  --violation-border: #ddd6fe;
+  --violation-solid: #7c3aed;
+
   --gold-ink: #92400e;
   --gold-bg: #fef3c7;
   --gold-border: #fcd34d;
@@ -494,6 +499,70 @@ body {
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.06em;
+  color: var(--ink-secondary);
+}
+
+.rules-intro {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.rules-subheading {
+  font-size: 13px;
+  font-weight: 750;
+  color: var(--ink);
+  margin-top: 2px;
+}
+
+.rules-phases {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rule-phase-card {
+  padding: 11px 13px;
+  border-radius: var(--radius-md);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rule-phase-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.rule-phase-tag {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #fff;
+  background: var(--ink);
+  padding: 2px 8px;
+  border-radius: 999px;
+  flex: 0 0 auto;
+}
+
+.rule-phase-title {
+  font-size: 13.5px;
+  font-weight: 750;
+  color: var(--ink);
+}
+
+.rule-bullets {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12.5px;
+  line-height: 1.5;
   color: var(--ink-secondary);
 }
 
@@ -1379,6 +1448,34 @@ body {
   border-color: var(--unsure-border);
 }
 
+.vote-pill.violation {
+  background: var(--violation-bg);
+  color: var(--violation-ink);
+  border-color: var(--violation-border);
+}
+
+/* Follow-up (Phase 3) sub-card inside a turn cell */
+.followup-divider {
+  border-top: 1px dashed var(--border-strong);
+  margin-top: 4px;
+  padding-top: 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.kind-followup {
+  background: var(--unsure-bg);
+  color: var(--unsure-ink);
+  border: 1px solid var(--unsure-border);
+}
+
+.followup-skipped-note {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  font-style: italic;
+}
+
 .voter-dots {
   display: inline-flex;
   align-items: center;
@@ -1461,10 +1558,10 @@ body {
   font-weight: 600;
 }
 
-/* ---------- Phase 2 Inline Voting Controls ---------- */
+/* ---------- Phase 2 & Phase 3 Inline Voting Controls ---------- */
 .vote-controls {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 5px;
   margin-top: 2px;
 }
@@ -1510,6 +1607,13 @@ body {
 .vote-btn.opt-unsure.selected {
   background: var(--unsure-solid);
   border-color: var(--unsure-solid);
+  color: #fff;
+}
+
+.vote-btn.opt-violation:hover:not(:disabled),
+.vote-btn.opt-violation.selected {
+  background: var(--violation-solid);
+  border-color: var(--violation-solid);
   color: #fff;
 }
 

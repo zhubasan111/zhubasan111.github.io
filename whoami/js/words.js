@@ -127,8 +127,35 @@
     { text: { en: 'Is it a mammal?', zh: '它是哺乳动物吗？' }, trait: 'mammal' },
   ];
 
+  function detectQuestionViolation(questionText) {
+    const raw = (typeof questionText === 'string'
+      ? questionText
+      : Blindspot.I18N.pickText(questionText)
+    ).trim();
+    if (raw.length < 2) return null;
+    if (/\bor\b/i.test(raw) || /(还是|或者|或是|抑或|或(?!许))/.test(raw)) {
+      return 'or';
+    }
+    if (
+      /字数|几个字|多少字|笔画|偏旁|部首|拼音|声调|包含.{0,4}字|带有.{0,4}字|有.{0,2}这个字|第[一二三四五六七八九1-9]个字|字母|首字母/i.test(raw) ||
+      /\b(letters?|syllables?|starts?\s+with|ends?\s+with|spelled|spelling|word\s+length|how\s+many\s+characters?)\b/i.test(raw)
+    ) {
+      return 'meta';
+    }
+    if (
+      /^(what|who|where|when|why|how\s+many|how\s+much|which)\b/i.test(raw) ||
+      /(什么|哪里|哪儿|哪个|哪位|多少|几个|怎么|为何|为什么|何时)/.test(raw)
+    ) {
+      return 'non_binary';
+    }
+    return null;
+  }
+
   // Bilingual keyword heuristics so bots answer both English and Chinese questions sensibly
   function inferBotAnswer(questionText, wordObj) {
+    if (detectQuestionViolation(questionText)) {
+      return 'violation';
+    }
     const q = (typeof questionText === 'string'
       ? questionText
       : Blindspot.I18N.pickText(questionText)
@@ -178,5 +205,6 @@
   Blindspot.BOT_QUESTIONS = BOT_QUESTIONS;
   Blindspot.getPackWords = getPackWords;
   Blindspot.getWordLabel = getWordLabel;
+  Blindspot.detectQuestionViolation = detectQuestionViolation;
   Blindspot.inferBotAnswer = inferBotAnswer;
 })(window);
