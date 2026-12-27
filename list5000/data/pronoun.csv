@@ -1,0 +1,51 @@
+rank,word,definition,part_of_speech,origin,level,example
+9,it,the thing already mentioned,pronoun,,A1,It is raining again.
+14,this,pointing to a thing close by,"determiner, pronoun",,A1,This is my house.
+16,he,the male person already mentioned,pronoun,,A1,He works in a bank.
+17,i,the person speaking,pronoun,,A1,I live near the river.
+25,you,the person spoken to,pronoun,,A1,You are early today.
+28,they,the people already mentioned,pronoun,,A1,They live next door.
+31,all,every one of them,"determiner, pronoun",,A1,All the seats were taken.
+33,one,a single thing; the number 1,"numeral, pronoun",,A1,One of them is missing.
+36,we,the speaker and others,pronoun,,A1,We are ready to go.
+40,who,which person,pronoun,,A1,Who is at the door?
+41,her,"belonging to, or naming, the female mentioned","determiner, pronoun",she,A1,Her sister is a teacher.
+44,what,which thing,"pronoun, determiner",,A1,What is your name?
+49,she,the female person already mentioned,pronoun,,A1,She plays the piano.
+57,which,what particular one,"determiner, pronoun",,A1,Which one do you want?
+59,him,"the male person, as object",pronoun,he,A1,I saw him yesterday.
+67,them,"the people mentioned, as object",pronoun,they,A1,I called them twice.
+77,these,"the things close by, more than one","determiner, pronoun",this,A1,These shoes are mine.
+84,me,"the speaker, as object",pronoun,i,A1,Give it to me.
+102,us,"the speaker and others, as object",pronoun,we,A1,She gave us the keys.
+116,those,"the things further off, more than one","determiner, pronoun",that,A1,Those books are mine.
+129,both,the two together,"determiner, pronoun",,A1,Both windows are open.
+188,something,an unnamed thing,pronoun,,A1,I heard something outside.
+289,nothing,not a single thing,pronoun,,A1,There is nothing in the fridge.
+321,others,the remaining people or things,pronoun,other,A2,The others are waiting outside.
+340,everything,all the things,pronoun,,A1,Everything is ready.
+342,anything,any thing at all,pronoun,,A1,Is there anything to eat?
+389,himself,"the male person, as the object of his own action",pronoun,he,A2,He built it himself.
+407,someone,a person not named,pronoun,,A1,Someone left a message.
+504,everyone,all people; each person,pronoun,,A1,Everyone was very kind.
+516,anyone,any person at all,pronoun,,A1,Did anyone call?
+601,themselves,"those people, as objects of their own action",pronoun,they,A2,They painted it themselves.
+641,itself,"that thing, as the object of its own action",pronoun,it,A2,The door closed itself.
+787,ones,"particular examples, more than one",pronoun,one,A2,The red ones are cheaper.
+865,whatever,anything at all that,pronoun,,B1,Take whatever you need.
+972,myself,"the speaker, as the object of their own action",pronoun,i,A2,I made it myself.
+1055,none,"not one, or not any",pronoun,,A2,None of my friends came.
+1105,whom,"which person, as object",pronoun,,B2,To whom did you give the letter?
+1187,yourself,"the person spoken to, as the object of their own action",pronoun,you,A2,Did you make it yourself?
+1193,mine,"belonging to the speaker, used without a noun",pronoun,i,A1,That bag is mine.
+1199,neither,not one and not the other of two,"determiner, pronoun",,B1,Neither answer is correct.
+1346,herself,"the female person, as the object of her own action",pronoun,she,A2,She made the dress herself.
+1434,everybody,all people; each person,pronoun,,A1,Everybody likes her.
+1545,nobody,not a single person,pronoun,,A2,Nobody answered the phone.
+1992,somebody,a person not named or known,pronoun,,A2,Somebody left the door open.
+2239,plenty,more than enough,pronoun,,A2,There is plenty of food for everyone.
+2360,anybody,any person at all,pronoun,,A2,Did anybody see what happened?
+2481,ourselves,"the speaker and others, as the object of their own action",pronoun,we,A2,We built the shed ourselves.
+3548,yours,belonging to the person spoken to,pronoun,you,A1,Is this coat yours?
+3704,whoever,any person at all who,pronoun,,B1,Whoever wins will get a prize.
+4978,ours,the one belonging to the speaker and others,pronoun,we,A2,That car is ours.

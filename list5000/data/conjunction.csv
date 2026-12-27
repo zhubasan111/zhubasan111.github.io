@@ -1,0 +1,28 @@
+rank,word,definition,part_of_speech,origin,level,example
+3,and,"joining two words, phrases or clauses",conjunction,,A1,"Bread and butter, please."
+7,that,pointing to a thing further off; introducing a clause,"conjunction, determiner",,A1,He said that he was tired.
+19,as,in the role of; while something else happens,"conjunction, preposition",,A1,She works as a nurse.
+24,but,introducing a contrast,conjunction,,A1,It is small but comfortable.
+32,or,offering an alternative,conjunction,,A1,Tea or coffee?
+42,so,to that degree; therefore,"adverb, conjunction",,A1,It was so cold last night.
+48,when,at the time that,"conjunction, adverb",,A1,When did you arrive?
+50,if,on condition that,conjunction,,A1,"If it rains, we stay at home."
+61,after,later than,"preposition, conjunction",,A1,We left after lunch.
+78,than,used when comparing,conjunction,,A1,He is taller than me.
+79,where,in which place,"adverb, conjunction",,A1,Where do you live?
+86,because,for the reason that,conjunction,,A1,We stayed in because it rained.
+98,before,earlier than,"preposition, conjunction",,A1,Call me before you leave.
+108,while,during the time that,conjunction,,A1,He read while I cooked.
+132,since,from a past time until now; because,"preposition, conjunction",,A2,We have lived here since May.
+179,until,up to the time that,"preposition, conjunction",,A2,We waited until midnight.
+234,though,"despite that, often added at the end",conjunction,,A2,"He came, though he was tired."
+339,either,one or the other of two,"determiner, conjunction",,A2,Either day suits me.
+414,although,in spite of the fact that,conjunction,,B1,"Although it rained, we walked."
+453,whether,introducing a choice between possibilities,conjunction,,B1,I do not know whether she came.
+1197,unless,except if,conjunction,,B1,We will go unless it rains.
+1256,nor,"and not, after neither",conjunction,,B2,He can neither read nor write.
+1968,till,up to the time of,"preposition, conjunction",,A2,The shop is open till six.
+2434,whenever,"at any time that, or every time that",conjunction,,B1,Call me whenever you need help.
+3170,whereas,while on the other hand,conjunction,,B2,"He likes tea, whereas I prefer coffee."
+3661,wherever,in any place at all,"conjunction, adverb",,B1,Sit wherever you like.
+3744,whilst,"during the time that; or although, mainly British",conjunction,,B2,He read a book whilst he waited.

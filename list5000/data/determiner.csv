@@ -1,0 +1,36 @@
+rank,word,definition,part_of_speech,origin,level,example
+7,that,pointing to a thing further off; introducing a clause,"conjunction, determiner",,A1,He said that he was tired.
+14,this,pointing to a thing close by,"determiner, pronoun",,A1,This is my house.
+27,his,belonging to him,determiner,he,A1,His car is new.
+31,all,every one of them,"determiner, pronoun",,A1,All the seats were taken.
+41,her,"belonging to, or naming, the female mentioned","determiner, pronoun",she,A1,Her sister is a teacher.
+44,what,which thing,"pronoun, determiner",,A1,What is your name?
+46,no,none at all,"determiner, adverb",,A1,There is no milk left.
+47,their,belonging to them,determiner,they,A1,Their house is the blue one.
+51,more,a greater amount,"determiner, adverb",,A1,I need more time.
+56,some,an unspecified amount,determiner,,A1,Some people were still waiting.
+57,which,what particular one,"determiner, pronoun",,A1,Which one do you want?
+72,my,belonging to the speaker,determiner,i,A1,My name is Ana.
+77,these,"the things close by, more than one","determiner, pronoun",this,A1,These shoes are mine.
+82,its,belonging to the thing mentioned,determiner,it,A1,The dog wagged its tail.
+85,your,belonging to the person spoken to,determiner,you,A1,Your bag is over here.
+91,any,"one or some, no matter which",determiner,,A1,Do you have any questions?
+95,most,the greatest amount,"determiner, adverb",,A1,Most of them agreed.
+97,many,a large number of,determiner,,A1,Many years have passed.
+99,our,belonging to us,determiner,we,A1,Our train leaves at six.
+110,much,a large amount,"determiner, adverb",,A1,There is not much time.
+116,those,"the things further off, more than one","determiner, pronoun",that,A1,Those books are mine.
+121,such,of that kind,determiner,,A2,It was such a long day.
+129,both,the two together,"determiner, pronoun",,A1,Both windows are open.
+135,another,"one more, or a different one",determiner,,A1,Would you like another cup?
+149,each,"every one, taken separately",determiner,,A1,Each room has a window.
+159,every,"all of them, one by one",determiner,,A1,I run every morning.
+193,few,not many,determiner,,A1,A few people were waiting.
+241,enough,as much as is needed,"determiner, adverb",,A1,We have enough chairs.
+292,less,a smaller amount,"determiner, adverb",,A2,I have less time this week.
+311,several,more than two but not many,determiner,,B1,Several people complained.
+325,half,one of two equal parts,"noun, determiner",,A1,Half the class was absent.
+339,either,one or the other of two,"determiner, conjunction",,A2,Either day suits me.
+710,whose,belonging to which person,determiner,,B1,Whose coat is this?
+1199,neither,not one and not the other of two,"determiner, pronoun",,B1,Neither answer is correct.
+3227,fewer,comparative of few,determiner,few,B1,Fewer people came this year.

@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>English 5000 — Vocabulary Tables by Part of Speech</title>
+  <link rel="icon" type="image/x-icon" href="../Images/miku-icon.ico" />
+  <style>
+    :root {
+      --bg: #f7f6f2;
+      --surface: #ffffff;
+      --surface-subtle: #faf9f6;
+      --surface-muted: #f0ede6;
+      --border: #e5e0d5;
+      --border-strong: #d4cdc0;
+      --ink: #18181b;
+      --ink-secondary: #57534e;
+      --ink-muted: #8a8378;
+      --primary: #4f46e5;
+      --primary-soft: #eef2ff;
+      --primary-border: #c7d2fe;
+
+      --a1-bg: #ecfdf5; --a1-ink: #047857; --a1-bd: #a7f3d0;
+      --a2-bg: #f0fdfa; --a2-ink: #0f766e; --a2-bd: #99f6e4;
+      --b1-bg: #eff6ff; --b1-ink: #1d4ed8; --b1-bd: #bfdbfe;
+      --b2-bg: #eef2ff; --b2-ink: #4338ca; --b2-bd: #c7d2fe;
+      --c1-bg: #faf5ff; --c1-ink: #7e22ce; --c1-bd: #e9d5ff;
+      --c2-bg: #fff7ed; --c2-ink: #c2410c; --c2-bd: #fed7aa;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 2px rgba(24, 24, 27, 0.05);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-wrap {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 20px 20px 56px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .title-block h1 {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 850;
+      letter-spacing: -0.025em;
+    }
+
+    .title-block p {
+      margin: 4px 0 0;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 650;
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-subtle);
+      border-color: var(--ink-muted);
+    }
+
+    .btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* POS Tabs */
+    .pos-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+
+    .pos-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 650;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .pos-tab:hover {
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+
+    .pos-tab.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #fff;
+    }
+
+    .pos-count {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pos-tab.active .pos-count {
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+    }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .search-wrap {
+      flex: 1 1 260px;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 14px;
+      padding: 8px 34px 8px 34px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface-subtle);
+      color: var(--ink);
+      outline: none;
+      transition: all 0.14s ease;
+    }
+
+    .search-input:focus {
+      background: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+    }
+
+    .clear-search {
+      position: absolute;
+      right: 8px;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      cursor: pointer;
+      font-size: 14px;
+      padding: 2px 5px;
+      display: none;
+    }
+    .clear-search.visible { display: block; }
+
+    .level-filters {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .level-btn {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 750;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .level-btn:hover { border-color: var(--border-strong); color: var(--ink); }
+    .level-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* Meta bar */
+    .meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    .page-size-select {
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    /* Table */
+    .table-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 780px;
+    }
+
+    thead th {
+      text-align: left;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      background: var(--surface-subtle);
+      border-bottom: 1px solid var(--border);
+      padding: 11px 14px;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    thead th.sortable {
+      cursor: pointer;
+      transition: color 0.12s ease;
+    }
+    thead th.sortable:hover { color: var(--ink); }
+    thead th.sorted { color: var(--primary); }
+
+    tbody tr {
+      border-bottom: 1px solid var(--border);
+      transition: background 0.12s ease;
+    }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: #fbfaf7; }
+
+    tbody td {
+      padding: 11px 14px;
+      font-size: 13.5px;
+      line-height: 1.48;
+      vertical-align: top;
+    }
+
+    .col-rank {
+      width: 76px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .col-word {
+      width: 175px;
+    }
+
+    .word-cell {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .word-text {
+      font-size: 15px;
+      font-weight: 750;
+      color: var(--ink);
+    }
+
+    .speak-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      cursor: pointer;
+      padding: 3px;
+      border-radius: 6px;
+      display: inline-grid;
+      place-items: center;
+      opacity: 0.7;
+      transition: all 0.12s ease;
+    }
+    .speak-btn:hover {
+      opacity: 1;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .origin-tag {
+      display: inline-block;
+      margin-top: 3px;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+
+    .origin-tag strong {
+      color: var(--ink-secondary);
+      font-weight: 650;
+    }
+
+    .col-level {
+      width: 74px;
+    }
+
+    .level-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+
+    .lvl-A1 { background: var(--a1-bg); color: var(--a1-ink); border-color: var(--a1-bd); }
+    .lvl-A2 { background: var(--a2-bg); color: var(--a2-ink); border-color: var(--a2-bd); }
+    .lvl-B1 { background: var(--b1-bg); color: var(--b1-ink); border-color: var(--b1-bd); }
+    .lvl-B2 { background: var(--b2-bg); color: var(--b2-ink); border-color: var(--b2-bd); }
+    .lvl-C1 { background: var(--c1-bg); color: var(--c1-ink); border-color: var(--c1-bd); }
+    .lvl-C2 { background: var(--c2-bg); color: var(--c2-ink); border-color: var(--c2-bd); }
+
+    .col-pos {
+      width: 145px;
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+
+    .pos-chip {
+      display: inline-block;
+      background: var(--surface-muted);
+      color: var(--ink-secondary);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 6px;
+      margin: 0 3px 3px 0;
+    }
+
+    .col-def {
+      color: var(--ink);
+    }
+
+    .col-ex {
+      color: var(--ink-secondary);
+      font-style: italic;
+    }
+
+    /* Study Mode (Blur definitions & examples until hover or click) */
+    body.study-mode .col-def,
+    body.study-mode .col-ex {
+      filter: blur(6px);
+      user-select: none;
+      cursor: pointer;
+      transition: filter 0.18s ease;
+    }
+
+    body.study-mode tbody tr:hover .col-def,
+    body.study-mode tbody tr:hover .col-ex,
+    body.study-mode tbody tr.revealed .col-def,
+    body.study-mode tbody tr.revealed .col-ex {
+      filter: none;
+      user-select: text;
+    }
+
+    .empty-state, .loading-state {
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--ink-muted);
+      font-size: 14px;
+    }
+
+    /* Pagination */
+    .pagination {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-subtle);
+      flex-wrap: wrap;
+    }
+
+    .page-info {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .page-buttons {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    @media (max-width: 720px) {
+      .page-wrap { padding: 14px 12px 44px; }
+      .title-block h1 { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="header">
+      <div class="title-block">
+        <h1>English 5000 by Part of Speech</h1>
+        <p id="headerSub">10 vocabulary tables — search, filter by CEFR level, sort, or toggle Study Mode.</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn" id="studyToggleBtn" type="button" title="Blur definitions & examples until hovered or tapped">
+          Hide Definitions
+        </button>
+        <a class="btn" id="downloadCsvBtn" href="./data/noun.csv" download>
+          Download CSV
+        </a>
+      </div>
+    </header>
+
+    <nav class="pos-tabs" id="posTabs" aria-label="Part of speech tables"></nav>
+
+    <section class="toolbar" aria-label="Search and filter">
+      <div class="search-wrap">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="searchInput" class="search-input" type="text" placeholder="Search word, definition, origin, or example..." autocomplete="off" />
+        <button id="clearSearchBtn" class="clear-search" type="button" aria-label="Clear search">✕</button>
+      </div>
+
+      <div class="level-filters" id="levelFilters" role="group" aria-label="Filter by CEFR level">
+        <button class="level-btn active" data-level="ALL" type="button">All Levels</button>
+        <button class="level-btn" data-level="A1" type="button">A1</button>
+        <button class="level-btn" data-level="A2" type="button">A2</button>
+        <button class="level-btn" data-level="B1" type="button">B1</button>
+        <button class="level-btn" data-level="B2" type="button">B2</button>
+        <button class="level-btn" data-level="C1" type="button">C1</button>
+        <button class="level-btn" data-level="C2" type="button">C2</button>
+      </div>
+    </section>
+
+    <div class="meta-bar">
+      <span id="resultSummary">Loading tables…</span>
+      <label>
+        Rows per page:
+        <select id="pageSizeSelect" class="page-size-select">
+          <option value="50">50</option>
+          <option value="100" selected>100</option>
+          <option value="250">250</option>
+          <option value="99999">All</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="table-card">
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th class="sortable sorted" data-sort="rank">Rank ▲</th>
+              <th class="sortable" data-sort="word">Word</th>
+              <th class="sortable" data-sort="level">Level</th>
+              <th>Part of Speech</th>
+              <th>Definition</th>
+              <th>Example</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+            <tr><td colspan="6" class="loading-state">Loading vocabulary tables…</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pagination" id="paginationBar">
+        <span class="page-info" id="pageInfo"></span>
+        <div class="page-buttons">
+          <button class="btn" id="prevPageBtn" type="button">← Prev</button>
+          <button class="btn" id="nextPageBtn" type="button">Next →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const TABLES = [
+        { id: 'noun', label: 'Noun', file: 'noun.csv' },
+        { id: 'verb', label: 'Verb', file: 'verb.csv' },
+        { id: 'adjective', label: 'Adjective', file: 'adjective.csv' },
+        { id: 'adverb', label: 'Adverb', file: 'adverb.csv' },
+        { id: 'preposition', label: 'Preposition', file: 'preposition.csv' },
+        { id: 'pronoun', label: 'Pronoun', file: 'pronoun.csv' },
+        { id: 'determiner', label: 'Determiner', file: 'determiner.csv' },
+        { id: 'conjunction', label: 'Conjunction', file: 'conjunction.csv' },
+        { id: 'numeral', label: 'Numeral', file: 'numeral.csv' },
+        { id: 'interjection', label: 'Interjection', file: 'interjection.csv' },
+      ];
+
+      const LEVEL_ORDER = { A1: 1, A2: 2, B1: 3, B2: 4, C1: 5, C2: 6 };
+
+      const dataByTable = {};
+      let allRowsCache = null;
+
+      let activeTab = 'noun';
+      let searchQuery = '';
+      let activeLevel = 'ALL';
+      let sortCol = 'rank';
+      let sortDir = 'asc';
+      let page = 1;
+      let pageSize = 100;
+      let studyMode = false;
+
+      const els = {
+        posTabs: document.getElementById('posTabs'),
+        searchInput: document.getElementById('searchInput'),
+        clearSearchBtn: document.getElementById('clearSearchBtn'),
+        levelFilters: document.getElementById('levelFilters'),
+        resultSummary: document.getElementById('resultSummary'),
+        pageSizeSelect: document.getElementById('pageSizeSelect'),
+        tableBody: document.getElementById('tableBody'),
+        pageInfo: document.getElementById('pageInfo'),
+        prevPageBtn: document.getElementById('prevPageBtn'),
+        nextPageBtn: document.getElementById('nextPageBtn'),
+        studyToggleBtn: document.getElementById('studyToggleBtn'),
+        downloadCsvBtn: document.getElementById('downloadCsvBtn'),
+        sortHeaders: document.querySelectorAll('thead th.sortable'),
+      };
+
+      // RFC-4180 compliant CSV parser
+      function parseCSV(text) {
+        const rows = [];
+        let row = [];
+        let field = '';
+        let inQuotes = false;
+
+        for (let i = 0; i < text.length; i++) {
+          const ch = text[i];
+          if (inQuotes) {
+            if (ch === '"') {
+              if (text[i + 1] === '"') {
+                field += '"';
+                i++;
+              } else {
+                inQuotes = false;
+              }
+            } else {
+              field += ch;
+            }
+          } else {
+            if (ch === '"') {
+              inQuotes = true;
+            } else if (ch === ',') {
+              row.push(field);
+              field = '';
+            } else if (ch === '\r') {
+              // ignore CR
+            } else if (ch === '\n') {
+              row.push(field);
+              rows.push(row);
+              row = [];
+              field = '';
+            } else {
+              field += ch;
+            }
+          }
+        }
+        if (field.length > 0 || row.length > 0) {
+          row.push(field);
+          rows.push(row);
+        }
+        if (rows.length < 2) return [];
+        const headers = rows[0].map((h) => h.trim());
+        const out = [];
+        for (let r = 1; r < rows.length; r++) {
+          const cols = rows[r];
+          if (cols.length === 1 && cols[0].trim() === '') continue;
+          const obj = {};
+          for (let c = 0; c < headers.length; c++) {
+            obj[headers[c]] = (cols[c] || '').trim();
+          }
+          obj.rankNum = Number(obj.rank) || 0;
+          obj._search = `${obj.word} ${obj.definition} ${obj.origin} ${obj.example} ${obj.part_of_speech}`.toLowerCase();
+          out.push(obj);
+        }
+        return out;
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function speakWord(word) {
+        if (!('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(word);
+        u.lang = 'en-US';
+        u.rate = 0.95;
+        window.speechSynthesis.speak(u);
+      }
+
+      function getAllRows() {
+        if (allRowsCache) return allRowsCache;
+        const seen = new Set();
+        const merged = [];
+        for (const tbl of TABLES) {
+          const list = dataByTable[tbl.id] || [];
+          for (const item of list) {
+            const key = `${item.rank}|${item.word}`;
+            if (!seen.has(key)) {
+              seen.add(key);
+              merged.push(item);
+            }
+          }
+        }
+        merged.sort((a, b) => a.rankNum - b.rankNum);
+        allRowsCache = merged;
+        return merged;
+      }
+
+      function getActiveRows() {
+        if (activeTab === 'all') return getAllRows();
+        return dataByTable[activeTab] || [];
+      }
+
+      function getFilteredSortedRows() {
+        const source = getActiveRows();
+        const q = searchQuery.trim().toLowerCase();
+        const filtered = source.filter((item) => {
+          if (activeLevel !== 'ALL' && item.level.toUpperCase() !== activeLevel) return false;
+          if (q && !item._search.includes(q)) return false;
+          return true;
+        });
+
+        const dir = sortDir === 'asc' ? 1 : -1;
+        filtered.sort((a, b) => {
+          if (sortCol === 'rank') return (a.rankNum - b.rankNum) * dir;
+          if (sortCol === 'word') return a.word.localeCompare(b.word) * dir;
+          if (sortCol === 'level') {
+            const la = LEVEL_ORDER[a.level.toUpperCase()] || 99;
+            const lb = LEVEL_ORDER[b.level.toUpperCase()] || 99;
+            return la !== lb ? (la - lb) * dir : (a.rankNum - b.rankNum);
+          }
+          return 0;
+        });
+        return filtered;
+      }
+
+      function renderTabs() {
+        const allCount = allRowsCache ? allRowsCache.length : getAllRows().length;
+        const buttons = TABLES.map((tbl) => {
+          const cnt = (dataByTable[tbl.id] || []).length;
+          return `
+            <button type="button" class="pos-tab ${activeTab === tbl.id ? 'active' : ''}" data-tab="${tbl.id}">
+              ${tbl.label}
+              <span class="pos-count">${cnt.toLocaleString()}</span>
+            </button>
+          `;
+        });
+        buttons.push(`
+          <button type="button" class="pos-tab ${activeTab === 'all' ? 'active' : ''}" data-tab="all">
+            All Combined
+            <span class="pos-count">${allCount.toLocaleString()}</span>
+          </button>
+        `);
+        els.posTabs.innerHTML = buttons.join('');
+
+        // Download CSV button
+        const currentMeta = TABLES.find((t) => t.id === activeTab);
+        if (currentMeta) {
+          els.downloadCsvBtn.href = `./data/${currentMeta.file}`;
+          els.downloadCsvBtn.download = currentMeta.file;
+          els.downloadCsvBtn.textContent = `Download ${currentMeta.file}`;
+          els.downloadCsvBtn.style.display = 'inline-flex';
+        } else {
+          els.downloadCsvBtn.style.display = 'none';
+        }
+      }
+
+      function renderSortHeaders() {
+        const labels = { rank: 'Rank', word: 'Word', level: 'Level' };
+        els.sortHeaders.forEach((th) => {
+          const col = th.dataset.sort;
+          const isSorted = col === sortCol;
+          th.classList.toggle('sorted', isSorted);
+          th.textContent = isSorted
+            ? `${labels[col]} ${sortDir === 'asc' ? '▲' : '▼'}`
+            : labels[col];
+        });
+      }
+
+      function renderTable() {
+        const rows = getFilteredSortedRows();
+        const total = rows.length;
+        const totalPages = Math.max(1, Math.ceil(total / pageSize));
+        if (page > totalPages) page = totalPages;
+
+        const startIdx = (page - 1) * pageSize;
+        const slice = rows.slice(startIdx, startIdx + pageSize);
+
+        const activeLabel =
+          activeTab === 'all'
+            ? 'All Combined'
+            : (TABLES.find((t) => t.id === activeTab) || {}).label || activeTab;
+
+        els.resultSummary.textContent = `Showing ${slice.length.toLocaleString()} of ${total.toLocaleString()} matching words in ${activeLabel}`;
+
+        if (slice.length === 0) {
+          els.tableBody.innerHTML = `<tr><td colspan="6" class="empty-state">No words match your filter.</td></tr>`;
+        } else {
+          els.tableBody.innerHTML = slice
+            .map((item) => {
+              const lvl = (item.level || '').toUpperCase();
+              const posChips = (item.part_of_speech || '')
+                .split(',')
+                .map((s) => s.trim())
+                .filter(Boolean)
+                .map((p) => `<span class="pos-chip">${escapeHtml(p)}</span>`)
+                .join('');
+              const originHtml = item.origin
+                ? `<div class="origin-tag">from <strong>${escapeHtml(item.origin)}</strong></div>`
+                : '';
+              return `
+                <tr>
+                  <td class="col-rank">#${escapeHtml(item.rank)}</td>
+                  <td class="col-word">
+                    <div class="word-cell">
+                      <span class="word-text">${escapeHtml(item.word)}</span>
+                      <button class="speak-btn" type="button" data-speak="${escapeHtml(item.word)}" title="Pronounce">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                      </button>
+                    </div>
+                    ${originHtml}
+                  </td>
+                  <td class="col-level">
+                    ${lvl ? `<span class="level-pill lvl-${escapeHtml(lvl)}">${escapeHtml(lvl)}</span>` : ''}
+                  </td>
+                  <td class="col-pos">${posChips}</td>
+                  <td class="col-def">${escapeHtml(item.definition)}</td>
+                  <td class="col-ex">${escapeHtml(item.example)}</td>
+                </tr>
+              `;
+            })
+            .join('');
+        }
+
+        els.pageInfo.textContent = `Page ${page} of ${totalPages}`;
+        els.prevPageBtn.disabled = page <= 1;
+        els.nextPageBtn.disabled = page >= totalPages;
+      }
+
+      function switchTab(tabId, updateHash = true) {
+        activeTab = tabId;
+        page = 1;
+        if (updateHash) {
+          try { window.history.replaceState(null, '', '#' + tabId); } catch (_) {}
+        }
+        renderTabs();
+        renderTable();
+      }
+
+      // Event bindings
+      els.posTabs.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-tab]');
+        if (!btn) return;
+        switchTab(btn.dataset.tab);
+      });
+
+      els.searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        els.clearSearchBtn.classList.toggle('visible', Boolean(searchQuery));
+        page = 1;
+        renderTable();
+      });
+
+      els.clearSearchBtn.addEventListener('click', () => {
+        searchQuery = '';
+        els.searchInput.value = '';
+        els.clearSearchBtn.classList.remove('visible');
+        page = 1;
+        renderTable();
+        els.searchInput.focus();
+      });
+
+      els.levelFilters.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-level]');
+        if (!btn) return;
+        activeLevel = btn.dataset.level;
+        els.levelFilters.querySelectorAll('.level-btn').forEach((b) => {
+          b.classList.toggle('active', b === btn);
+        });
+        page = 1;
+        renderTable();
+      });
+
+      els.sortHeaders.forEach((th) => {
+        th.addEventListener('click', () => {
+          const col = th.dataset.sort;
+          if (sortCol === col) {
+            sortDir = sortDir === 'asc' ? 'desc' : 'asc';
+          } else {
+            sortCol = col;
+            sortDir = 'asc';
+          }
+          page = 1;
+          renderSortHeaders();
+          renderTable();
+        });
+      });
+
+      els.pageSizeSelect.addEventListener('change', (e) => {
+        pageSize = Number(e.target.value) || 100;
+        page = 1;
+        renderTable();
+      });
+
+      els.prevPageBtn.addEventListener('click', () => {
+        if (page > 1) {
+          page--;
+          renderTable();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+
+      els.nextPageBtn.addEventListener('click', () => {
+        page++;
+        renderTable();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      els.studyToggleBtn.addEventListener('click', () => {
+        studyMode = !studyMode;
+        document.body.classList.toggle('study-mode', studyMode);
+        els.studyToggleBtn.classList.toggle('active', studyMode);
+        els.studyToggleBtn.textContent = studyMode ? 'Show Definitions' : 'Hide Definitions';
+      });
+
+      els.tableBody.addEventListener('click', (e) => {
+        const speakBtn = e.target.closest('[data-speak]');
+        if (speakBtn) {
+          e.stopPropagation();
+          speakWord(speakBtn.dataset.speak);
+          return;
+        }
+        if (studyMode) {
+          const tr = e.target.closest('tr');
+          if (tr) tr.classList.toggle('revealed');
+        }
+      });
+
+      // Load all 10 CSV files in parallel
+      async function init() {
+        const initialHash = (window.location.hash || '').replace(/^#/, '').toLowerCase();
+        if (initialHash === 'all' || TABLES.some((t) => t.id === initialHash)) {
+          activeTab = initialHash;
+        }
+
+        try {
+          await Promise.all(
+            TABLES.map(async (tbl) => {
+              const res = await fetch(`./data/${tbl.file}`);
+              if (!res.ok) throw new Error(`Failed to load ${tbl.file}`);
+              const text = await res.text();
+              dataByTable[tbl.id] = parseCSV(text);
+            })
+          );
+          allRowsCache = null;
+          renderTabs();
+          renderSortHeaders();
+          renderTable();
+        } catch (err) {
+          els.tableBody.innerHTML = `<tr><td colspan="6" class="empty-state">Failed to load CSV tables (${escapeHtml(err.message)}).</td></tr>`;
+        }
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>

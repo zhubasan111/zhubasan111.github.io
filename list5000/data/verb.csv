@@ -1,0 +1,1490 @@
+rank,word,definition,part_of_speech,origin,level,example
+8,is,"present of be, for he, she or it",verb,be,A1,She is a doctor.
+12,was,"past of be, for I, he, she or it",verb,be,A1,I was at home yesterday.
+15,are,"present of be, for you, we or they",verb,be,A1,They are late again.
+18,be,"to exist, or to have some quality",verb,,A1,Try to be patient.
+20,have,"to own, or to hold",verb,,A1,I have two brothers.
+30,can,to be able to,verb,,A1,I can swim.
+34,has,"present of have, for he, she or it",verb,have,A1,She has a new job.
+35,were,"past of be, for you, we or they",verb,be,A1,We were very tired.
+38,had,past of have,verb,have,A1,They had dinner early.
+39,will,marking future time,verb,,A1,I will call you tomorrow.
+43,been,past participle of be,verb,be,A1,I have been here before.
+55,would,"marking a hypothetical, or a polite request",verb,,A1,I would like a coffee.
+58,do,to carry out an action,verb,,A1,Do your homework first.
+60,like,similar to; or to find pleasant,"preposition, verb",,A1,She looks like her mother.
+70,said,past of say,verb,say,A1,She said nothing at all.
+81,could,past of can; or marking possibility,verb,can,A1,Could you help me?
+87,did,past of do,verb,do,A1,Did you call her?
+89,see,to take in with the eyes,verb,,A1,I can see the sea from here.
+92,get,to obtain or receive,verb,,A1,I get up at seven.
+93,may,to be allowed; or marking possibility,verb,,A2,May I come in?
+101,make,to create or produce,verb,,A1,Let me make some tea.
+104,work,to do a job; or paid effort,"verb, noun",,A1,I work in a hospital.
+105,being,present participle of be,verb,be,A2,He hates being late.
+106,take,"to reach out and hold, or carry off",verb,,A1,Take an umbrella with you.
+107,made,past of make,verb,make,A1,She made a cake for us.
+111,know,"to have information about, or be acquainted with",verb,,A1,I know the answer.
+112,go,to move away from here,verb,,A1,Let us go home now.
+120,come,to move toward the speaker,verb,,A1,Come with us tonight.
+123,should,marking duty or expectation,verb,,A1,You should rest.
+128,used,past of use; or accustomed to,verb,use,A2,This car is used every day.
+133,need,to require something,verb,,A1,I need a new coat.
+136,use,to put to a purpose,"verb, noun",,A1,May I use your phone?
+137,going,present participle of go,verb,go,A1,We are going to the cinema.
+142,think,to hold an idea in the mind,verb,,A1,I think you are right.
+147,own,belonging to oneself,"adjective, verb",,A2,She has her own car.
+150,want,to wish for,verb,,A1,I want to learn Italian.
+151,found,past of find,verb,find,A1,I found my keys at last.
+153,help,to make things easier for someone,"verb, noun",,A1,Can you help me?
+154,must,marking obligation,verb,,A1,You must be tired.
+155,got,past of get,verb,get,A1,I got your letter.
+156,say,to speak words,verb,,A1,What did you say?
+157,called,past of call; or named,verb,call,A1,She called me twice.
+161,left,past of leave; or the side opposite right,verb,leave,A1,They left an hour ago.
+163,does,"present of do, for he, she or it",verb,do,A1,She does the shopping on Friday.
+167,end,the final part; to finish,"noun, verb",,A1,We sat at the end of the row.
+173,show,to let something be seen,"verb, noun",,A1,Show me the photo.
+174,look,to direct the eyes,verb,,A1,Look at the sky.
+175,love,deep affection; to feel it,"verb, noun",,A1,I love this song.
+177,set,to place; or a group belonging together,"verb, noun",,A2,She set the plates on the table.
+186,give,to hand over freely,verb,,A1,Give me a minute.
+191,put,to move into a position,verb,,A1,Put the bags in the car.
+192,came,past of come,verb,come,A1,They came by train.
+194,find,to discover after searching,verb,,A1,I cannot find my glasses.
+195,took,past of take,verb,take,A1,She took my umbrella.
+199,told,past of tell,verb,tell,A1,He told me the truth.
+206,might,marking a slight possibility,verb,,A2,It might rain later.
+207,play,to take part in a game; to act a part,verb,,A1,The children play outside.
+208,seen,past participle of see,verb,see,A1,I have seen that film.
+216,thought,past of think; or an idea,verb,think,A1,I thought you were asleep.
+219,having,present participle of have,verb,have,A1,We are having lunch.
+220,went,past of go,verb,go,A1,She went to the market.
+224,let,to allow,verb,,A1,Let me try.
+225,keep,to go on having,verb,,A1,Keep the change.
+233,known,past participle of know; or familiar to many,verb,know,A2,She is known for her cooking.
+238,call,"to shout, or to telephone","verb, noun",,A1,Call me tonight.
+239,making,present participle of make,verb,make,A1,She is making dinner.
+242,open,not shut; to make so,"verb, adjective",,A1,The shop is open.
+243,done,past participle of do; finished,verb,do,A1,The work is done.
+247,run,to move fast on foot,verb,,A1,I run before breakfast.
+248,change,to make or become different,"verb, noun",,A1,I want to change my ticket.
+251,live,"to be alive, or to dwell",verb,,A1,They live in Lisbon.
+252,become,to grow to be,verb,,A2,She wants to become a doctor.
+253,am,"present of be, for the speaker",verb,be,A1,I am ready.
+257,doing,present participle of do,verb,do,A1,What are you doing?
+260,order,a command; or an arrangement,"noun, verb",,A2,The books are in order.
+267,working,present participle of work,verb,work,A1,He is working late tonight.
+268,move,to change position,verb,,A1,We move house in June.
+269,start,to begin,"verb, noun",,A1,Let us start again.
+274,says,"present of say, for he, she or it",verb,say,A1,He says he is busy.
+277,mean,to signify; or unkind,verb,,A1,What does this word mean?
+278,given,past participle of give,verb,give,A2,She has given me her number.
+283,saw,past of see,verb,see,A1,I saw him at the market.
+284,lost,past of lose; no longer found,verb,lose,A1,I have lost my ticket.
+285,support,"to hold up, or to back","verb, noun",,B1,They support the local school.
+287,wanted,past of want,verb,want,A1,She wanted to stay longer.
+291,means,present of mean; or a method,verb,mean,A1,This sign means stop.
+294,care,to be concerned; attention given,"noun, verb",,A2,Take care on the road.
+296,using,present participle of use,verb,use,A1,She is using my computer.
+297,believe,to accept as true,verb,,A2,I believe you.
+305,stop,to cease moving or doing,"verb, noun",,A1,Stop at the corner.
+307,started,past of start,verb,start,A1,The rain started at noon.
+313,leave,to go away from,verb,,A1,We leave on Monday.
+315,coming,present participle of come,verb,come,A1,Are you coming with us?
+317,tell,to inform in words,verb,,A1,Tell me what happened.
+319,close,to shut; or near,"verb, adjective",,A1,Please close the window.
+320,gave,past of give,verb,give,A1,He gave me his address.
+326,taken,past participle of take,verb,take,A1,Someone has taken my seat.
+328,control,to direct or restrain,"noun, verb",,B1,She lost control of the car.
+343,taking,present participle of take,verb,take,A1,She is taking the early train.
+344,feel,to sense by touch or emotion,verb,,A1,I feel much better.
+353,died,past of die,verb,die,A2,Her grandfather died last winter.
+355,hold,to keep in the hand,verb,,A2,Hold this for a moment.
+363,asked,past of ask,verb,ask,A1,She asked for the bill.
+364,makes,"present of make, for he, she or it",verb,make,A1,He makes his own bread.
+367,looking,present participle of look,verb,look,A1,I am looking for my keys.
+369,became,past of become,verb,become,A2,She became a teacher.
+373,killed,past of kill,verb,kill,B1,The frost killed the plants.
+376,hit,to strike,verb,,A2,The ball hit the window.
+378,matter,a subject; or physical substance,"noun, verb",,B1,It does not matter.
+379,report,an account given of something,"noun, verb",,B1,She wrote a short report.
+380,won,past of win,verb,win,A1,Our team won again.
+381,turn,"to move round, or to change direction","verb, noun",,A1,Turn left at the lights.
+384,comes,"present of come, for he, she or it",verb,come,A1,The bus comes every ten minutes.
+390,return,to come or give back,"verb, noun",,A2,We return on Sunday.
+402,saying,present participle of say,verb,say,A1,What are you saying?
+403,pay,to give money for something,verb,,A1,I will pay by card.
+404,plan,a worked-out intention,"noun, verb",,A2,We have a plan for Saturday.
+406,bring,to carry toward the speaker,verb,,A1,Bring a jacket with you.
+408,living,present participle of live; earning a livelihood,"verb, noun",live,A2,She is living in Porto.
+409,getting,present participle of get,verb,get,A1,It is getting dark.
+413,trying,present participle of try,verb,try,A1,I am trying to call him.
+415,brought,past of bring,verb,bring,A2,She brought her own lunch.
+419,deal,an agreement; to hand out,"noun, verb",,B1,They made a good deal.
+423,land,"solid ground, not sea","noun, verb",,A2,They bought some land.
+426,meet,to come together with,verb,,A1,Let us meet at six.
+427,works,"present of work, for he, she or it",verb,work,A1,My brother works at home.
+428,try,to make an attempt,verb,,A1,Try the other key.
+430,win,to come first in a contest,verb,,A1,I hope we win.
+431,clear,easy to see through or understand,"adjective, verb",,A2,The sky is clear today.
+432,playing,present participle of play,verb,play,A1,She is playing the piano.
+434,stay,to remain in a place,verb,,A1,We stay until Friday.
+438,mind,the part of a person that thinks,"noun, verb",,A2,I changed my mind.
+439,act,to do something; a deed,"verb, noun",,B1,We must act quickly.
+440,form,the shape of something; to shape it,"noun, verb",,A2,Please fill in this form.
+443,force,physical strength used on something,"noun, verb",,B1,The force of the wind broke it.
+447,lead,to go in front and guide,verb,,B1,This path will lead you home.
+448,cause,what makes something happen,"noun, verb",,B1,Nobody knows the cause.
+457,rest,what remains; to stop and relax,"noun, verb",,A2,You need a rest.
+459,sent,past of send,verb,send,A2,She sent me a photo.
+465,cut,to divide with a blade,"verb, noun",,A1,I cut my finger.
+466,understand,to grasp the meaning of,verb,,A1,I do not understand this word.
+469,talk,to speak with someone,"verb, noun",,A1,Can we talk later?
+471,record,an account kept; to set one down,"noun, verb",,B1,She broke the world record.
+476,cannot,to be unable to,verb,can,A1,I cannot hear you.
+477,held,past of hold,verb,hold,A2,She held the door open.
+483,read,to take meaning from writing,verb,,A1,I read before sleeping.
+484,heard,past of hear,verb,hear,A1,I heard a noise outside.
+485,met,past of meet,verb,meet,A1,We met at university.
+487,shot,a firing of a gun; an attempt,"noun, verb",,B1,The shot missed the goal.
+489,moving,present participle of move,verb,move,A2,They are moving to Madrid.
+490,running,present participle of run,verb,run,A1,She is running late.
+491,began,past of begin,verb,begin,A2,The concert began at nine.
+492,based,having its foundation somewhere,verb,base,B1,The film is based on a novel.
+493,needs,"present of need, for he, she or it",verb,need,A1,The plant needs water.
+495,wrote,past of write,verb,write,A1,She wrote me a letter.
+498,happened,past of happen,verb,happen,A1,What happened last night?
+503,hope,to wish and expect,"verb, noun",,A1,I hope you feel better.
+508,needed,past of need,verb,need,A1,We needed more chairs.
+512,played,past of play,verb,play,A1,We played cards all evening.
+513,continue,to keep on,verb,,A2,Please continue.
+515,attack,violent action against someone,"noun, verb",,B1,The attack lasted an hour.
+521,worked,past of work,verb,work,A1,He worked here for years.
+522,fight,to struggle against someone,"verb, noun",,A2,They fight about money.
+532,share,to divide and give a part,"verb, noun",,A2,We share an office.
+538,knew,past of know,verb,know,A1,I knew the answer.
+539,takes,"present of take, for he, she or it",verb,take,A1,The journey takes an hour.
+541,led,past of lead,verb,lead,B1,The path led us to the river.
+548,lives,"present of live, for he, she or it",verb,live,A1,She lives near the park.
+562,break,to come apart in pieces,"verb, noun",,A1,Let us take a break.
+567,tried,past of try,verb,try,A1,I tried to call you.
+569,fall,to drop toward the ground,"verb, noun",,A2,Be careful not to fall.
+570,seems,"present of seem, for he, she or it",verb,seem,A2,It seems very quiet today.
+573,felt,past of feel,verb,feel,A1,I felt tired all day.
+574,sound,what the ears pick up,"noun, verb",,A1,I heard a strange sound.
+575,received,past of receive,verb,receive,B1,She received the letter yesterday.
+579,decided,past of decide,verb,decide,A2,We decided to stay.
+584,leaving,present participle of leave,verb,leave,A1,We are leaving at six.
+585,drive,to steer a vehicle,"verb, noun",,A1,I drive to work.
+586,cost,the money needed to buy,"noun, verb",,A2,The cost was too high.
+592,sold,past of sell,verb,sell,A2,They sold the house.
+597,turned,past of turn,verb,turn,A1,He turned and walked away.
+602,goes,"present of go, for he, she or it",verb,go,A1,This train goes to Lisbon.
+603,ask,to put a question,verb,,A1,Ask the man at the desk.
+605,allowed,past of allow,verb,allow,B1,Dogs are not allowed inside.
+606,changed,past of change,verb,change,A1,She changed her mind.
+611,press,to push steadily; the newspapers,"noun, verb",,B1,Press the green button.
+615,moved,past of move,verb,move,A1,They moved to Berlin.
+619,wait,to stay until something happens,verb,,A1,Wait for me here.
+620,watch,to look at for a while,"verb, noun",,A1,We watch the news at eight.
+626,gone,past participle of go,verb,go,A1,The train has gone.
+627,built,past of build,verb,build,A2,They built the house themselves.
+629,shows,"present of show, for he, she or it",verb,show,A1,This photo shows the garden.
+634,giving,present participle of give,verb,give,A1,She is giving a talk.
+636,offer,to hold out for acceptance,"verb, noun",,A2,They offer free coffee.
+637,named,past of name,verb,name,B1,The street is named after her.
+638,kill,to cause to die,verb,,B1,The frost will kill the flowers.
+639,buy,to get by paying,verb,,A1,I want to buy a ticket.
+640,test,a trial to find out what is so,"noun, verb",,A1,The test was short.
+643,allow,to let happen,verb,,B1,They do not allow smoking.
+644,study,to learn about carefully,"verb, noun",,A1,I study in the evening.
+649,hear,to take in through the ears,verb,,A1,I can hear the sea.
+650,released,past of release,verb,release,B1,The film was released in May.
+657,created,past of create,verb,create,B1,She created the whole design.
+664,provide,to supply what is needed,verb,,B1,They provide breakfast.
+671,stand,to be upright on the feet,verb,,A1,Please stand over there.
+679,create,to bring into being,verb,,B1,We want to create something new.
+688,release,"to set free, or to make public","verb, noun",,B1,They will release the film in June.
+689,sign,a mark that stands for something,"noun, verb",,A1,The sign says no entry.
+690,risk,the chance of something bad,"noun, verb",,B1,There is a small risk.
+691,trust,to believe in someone,"verb, noun",,B1,I trust her completely.
+693,remember,to keep or call back in mind,verb,,A1,I cannot remember his name.
+697,complete,having every part,"adjective, verb",,A2,The work is complete.
+698,lower,nearer the ground than another,"adjective, verb",low,A2,Prices are lower in winter.
+699,expected,past of expect,verb,expect,B1,We expected more people.
+702,step,one movement of the foot; a stage,"noun, verb",,A2,Mind the step.
+703,follow,to go after,verb,,A1,"Follow me, please."
+706,pass,"to go by, or to hand over",verb,,A2,Could you pass the salt?
+707,born,brought into life,verb,bear,A1,She was born in Lisbon.
+709,added,past of add,verb,add,A2,She added more salt.
+713,starting,present participle of start,verb,start,A1,We are starting now.
+714,paid,past of pay,verb,pay,A1,I paid by card.
+717,mark,a visible spot or line left on something,"noun, verb",,B1,There is a mark on the wall.
+719,looks,"present of look, for he, she or it",verb,look,A1,She looks tired.
+723,save,"to rescue, or to keep for later",verb,,A1,We save a little every month.
+726,kept,past of keep,verb,keep,A2,He kept the receipt.
+730,written,past participle of write,verb,write,A2,The letter is written in French.
+731,speak,to say words aloud,verb,,A1,I speak a little Italian.
+735,charge,a price asked; an accusation,"noun, verb",,B1,There is no charge for children.
+737,note,a short written record,"noun, verb",,A2,She left a note on the table.
+746,trade,buying and selling between people,"noun, verb",,B1,Trade between the towns grew.
+748,thinking,present participle of think,verb,think,A1,I am thinking about it.
+749,followed,past of follow,verb,follow,A2,The dog followed us home.
+754,considered,past of consider; thought over carefully,verb,consider,B1,We considered moving house.
+758,talking,present participle of talk,verb,talk,A1,They are talking in the garden.
+759,spent,past of spend,verb,spend,A2,We spent the day walking.
+761,wants,"present of want, for he, she or it",verb,want,A1,She wants a coffee.
+767,check,to look at and make sure,"verb, noun",,A2,"Check the time, please."
+777,match,a contest; a thing that pairs with another,"noun, verb",,A1,The match starts at three.
+778,visit,to go and spend time somewhere,"verb, noun",,A1,We visit my parents on Sunday.
+779,passed,past of pass,verb,pass,A2,She passed the exam.
+786,remain,"to stay behind, or be left",verb,,B1,Two seats remain free.
+789,reach,"to arrive at, or stretch out to",verb,,A2,We reach the coast by noon.
+796,writing,present participle of write; words set down,"verb, noun",write,A1,She is writing a letter.
+800,happen,to take place,verb,,A1,What will happen next?
+804,gets,"present of get, for he, she or it",verb,get,A1,She gets up at six.
+806,cover,to lay something over,"verb, noun",,A2,Cover the pot for ten minutes.
+813,die,to stop living,verb,,A2,These plants die in winter.
+814,practice,repeated doing to get better,"noun, verb",,A2,She needs more practice.
+818,speaking,present participle of speak,verb,speak,A1,She is speaking to the manager.
+819,reported,past of report,verb,report,B1,They reported the theft.
+821,walk,to travel on foot,"verb, noun",,A1,We walk to school.
+824,learn,to come to know or be able to do,verb,,A1,I want to learn Greek.
+825,build,to put up by joining parts,verb,,A2,They will build a bridge.
+826,protect,to keep from harm,verb,,B1,Protect the plants from frost.
+828,meant,past of mean,verb,mean,A2,I meant to call you.
+840,design,to plan how a thing will look and work,"noun, verb",,B1,The design is very simple.
+842,helped,past of help,verb,help,A1,My neighbour helped me.
+843,include,to take in as part of,verb,,B1,Does the price include breakfast?
+844,increase,"to grow, or make greater","verb, noun",,B1,Prices increase every year.
+846,dance,to move in time to music,"verb, noun",,A1,We dance every Friday.
+850,closed,"shut, or no longer open","adjective, verb",close,A1,The shop is closed.
+852,remains,present of remain; what is left,verb,remain,B1,One question remains.
+853,contact,"touching, or getting in touch","noun, verb",,B1,Please contact the office.
+858,answer,a reply to a question,"noun, verb",,A1,Nobody could answer him.
+859,fell,past of fall,verb,fall,A2,The glass fell and broke.
+860,continues,"present of continue, for he, she or it",verb,continue,A2,The road continues for a mile.
+862,base,the bottom part; a headquarters,"noun, verb",,B1,The base of the lamp is heavy.
+866,returned,past of return,verb,return,A2,They returned on Sunday.
+867,miss,to fail to hit or catch,verb,,A1,Do not miss the last bus.
+868,write,to set words down,verb,,A1,Write your name here.
+869,showed,past of show,verb,show,A1,He showed me the photos.
+871,caused,past of cause,verb,cause,B1,The storm caused the delay.
+872,focus,to bring to a single point of attention,"verb, noun",,B1,Focus on one thing.
+875,thank,to say you are grateful,verb,,A1,I want to thank you.
+876,finished,past of finish; brought to an end,verb,finish,A1,The film finished late.
+879,post,a job; the mail; an upright timber,"noun, verb",,A2,The post arrives at nine.
+882,send,to cause to go elsewhere,verb,,A1,Send me the address.
+883,ended,past of end,verb,end,A2,The concert ended at eleven.
+893,seem,to give the impression of being,verb,,A2,They seem happy here.
+896,gives,"present of give, for he, she or it",verb,give,A1,She gives lessons on Tuesday.
+897,travel,to go from place to place,"verb, noun",,A1,We travel by train.
+899,seeing,present participle of see,verb,see,A1,I am seeing her tomorrow.
+905,fighting,present participle of fight,verb,fight,A2,The boys were fighting again.
+909,calls,present of call; or telephone conversations,verb,call,A1,She calls her mother daily.
+910,vote,to choose formally in an election,"verb, noun",,B1,We vote on Sunday.
+914,search,to look carefully for,"noun, verb",,B1,The search lasted three days.
+915,sleep,to rest with the eyes shut and mind off,"verb, noun",,A1,I sleep badly in summer.
+917,believed,past of believe,verb,believe,B1,Nobody believed the story.
+918,opened,past of open,verb,open,A1,She opened the window.
+919,calling,present participle of call,verb,call,A1,Someone is calling you.
+921,sort,a kind or type; to put in order,"noun, verb",,A2,What sort of car is it?
+931,continued,past of continue,verb,continue,A2,The rain continued all day.
+934,raised,past of raise; lifted up,verb,raise,B1,They raised the price.
+935,forced,past of force; made to happen,verb,force,B1,The storm forced us inside.
+939,join,"to put together, or to become a member",verb,,A2,Will you join us?
+940,lose,"to be unable to find, or to be beaten",verb,,A2,Do not lose the key.
+957,growing,present participle of grow,verb,grow,A2,The town is growing quickly.
+959,opening,a gap; the first part,"noun, verb",open,A2,The opening is at seven.
+961,waiting,present participle of wait,verb,wait,A1,She is waiting outside.
+964,sell,to hand over for money,verb,,A1,They sell fresh bread.
+965,looked,past of look,verb,look,A1,He looked at the map.
+967,carry,to take from one place to another,verb,,A2,Can you carry this bag?
+968,ran,past of run,verb,run,A1,She ran to the station.
+969,knows,"present of know, for he, she or it",verb,know,A1,Nobody knows the answer.
+970,eat,to take food into the mouth,verb,,A1,We eat at eight.
+971,agreed,past of agree,verb,agree,A2,Everyone agreed with her.
+975,lived,past of live,verb,live,A1,They lived here for years.
+980,serve,to do work for; to hand food out,verb,,B1,They serve lunch until three.
+982,wish,to want something unlikely,"verb, noun",,A2,I wish you luck.
+983,bought,past of buy,verb,buy,A1,She bought a new coat.
+990,failed,past of fail,verb,fail,B1,The engine failed twice.
+991,begin,to make a start,verb,,A2,Let us begin.
+993,double,twice as much,"adjective, verb",,A2,We booked a double room.
+997,consider,to think over carefully,verb,,B1,We consider it a good price.
+1000,judge,someone who decides in court,"noun, verb",,B1,The judge asked for silence.
+1004,fish,an animal that lives and swims in water,"noun, verb",,A1,We had fish for dinner.
+1006,grow,to get bigger over time,verb,,A1,Tomatoes grow well in the sun.
+1007,reached,past of reach,verb,reach,A2,We reached the top at noon.
+1009,drop,to let something fall,"verb, noun",,A2,Do not drop the glass.
+1014,heat,"high temperature, or warmth","noun, verb",,B1,I cannot stand this heat.
+1016,ring,a circle of metal worn on a finger,"noun, verb",,A2,She wore a gold ring.
+1018,beat,to defeat in a game; or to hit again and again,"verb, noun",,B1,Spain beat Italy two to one.
+1023,arrived,past of arrive,verb,arrive,A1,The train arrived late.
+1025,sit,to rest on a chair or seat,verb,,A1,Please sit down.
+1027,broke,past of break; or having no money,verb,break,A2,He broke his leg skiing.
+1035,pick,to choose; or to pull off a fruit or flower,verb,,A2,"Pick a card, any card."
+1036,respect,admiration felt for someone and their qualities,"noun, verb",,B1,You should show respect to your teachers.
+1037,approach,a way of dealing with something; or to come near,"noun, verb",,B1,We need a new approach to the problem.
+1041,drink,to take liquid into the mouth and swallow,"verb, noun",,A1,I drink tea every morning.
+1042,exchange,giving one thing and receiving another,"noun, verb",,B1,She went to Paris on a student exchange.
+1046,holding,present participle of hold,verb,hold,A2,She is holding a baby.
+1048,damage,harm done to something,"noun, verb",,B1,The storm caused a lot of damage.
+1050,appear,to come into view; or to seem,verb,,B1,Stars appear in the sky at night.
+1051,reading,looking at and understanding written words; present participle of read,"noun, verb",read,A2,Reading is my favourite hobby.
+1056,required,past of require; or needed by rule,verb,require,B1,A passport is required to travel.
+1057,supposed,past of suppose; or expected to do something,verb,suppose,B1,You were supposed to call me.
+1061,served,past of serve,verb,serve,B1,Dinner was served at eight.
+1068,grew,past of grow,verb,grow,A2,The village grew into a town.
+1070,sounds,"present of sound, for he, she or it; or noises, more than one","verb, noun",sound,A2,That sounds like a good plan.
+1071,increased,past of increase,verb,increase,B1,Prices increased last year.
+1075,caught,past of catch,verb,catch,A2,He caught the ball.
+1077,provided,past of provide,verb,provide,B1,The hotel provided towels.
+1078,rise,to go up or increase,"verb, noun",,B1,Prices continue to rise.
+1080,plays,"present of play, for he, she or it","verb, noun",play,A1,She plays tennis on Sundays.
+1083,shares,"parts of a company owned by investors, more than one","noun, verb",share,B2,She bought shares in the company.
+1085,cross,to go from one side to the other,"verb, noun",,A2,Look both ways before you cross.
+1088,signed,past of sign,verb,sign,B1,She signed the contract.
+1090,listen,to pay attention to sounds or speech,verb,,A1,Listen to me carefully.
+1091,driving,present participle of drive,verb,drive,A2,He was driving too fast.
+1093,fear,the feeling of being afraid,"noun, verb",,B1,She has a fear of spiders.
+1095,tour,a trip visiting several places,"noun, verb",,A2,We went on a tour of the city.
+1096,designed,past of design,verb,design,B1,The house was designed by her father.
+1101,compared,past of compare,verb,compare,B1,"Compared with last year, sales are up."
+1106,developed,past of develop,verb,develop,B1,They developed a new drug.
+1111,lack,the state of not having enough,"noun, verb",,B2,The plants died from lack of water.
+1112,offered,past of offer,verb,offer,A2,She offered me a drink.
+1116,gonna,"going to, in casual speech",verb,,B1,I am gonna call her later.
+1117,asking,present participle of ask,verb,ask,A1,She is asking for help.
+1118,loved,past of love,verb,love,A1,She loved the film.
+1119,standing,present participle of stand,verb,stand,A2,He was standing by the door.
+1123,included,past of include,verb,include,B1,Breakfast is included in the price.
+1134,master,a person in control; or to learn something fully,"noun, verb",,B2,The dog obeyed its master.
+1141,expect,to think something will happen,verb,,A2,I expect he will be late.
+1144,runs,"present of run, for he, she or it",verb,run,A1,She runs every morning.
+1145,avoid,to keep away from something,verb,,B1,Try to avoid the city centre.
+1148,arrested,past of arrest,verb,arrest,B1,The police arrested two men.
+1150,described,past of describe,verb,describe,B1,She described the man to the police.
+1151,receive,to get something that is sent or given,verb,,B1,Did you receive my letter?
+1154,shall,"used to offer or suggest, or for the future",verb,,B1,Shall I open the window?
+1156,coach,a person who trains a sports team; or a long-distance bus,"noun, verb",,B1,The coach shouted at the players.
+1157,telling,present participle of tell,verb,tell,A2,She is telling the truth.
+1164,shut,to close,verb,,A2,Please shut the door.
+1169,direct,"going straight, without stopping or turning","adjective, verb",,B1,Is there a direct flight to Rome?
+1170,choose,to decide which one you want,verb,,A2,Choose the colour you like.
+1173,limited,small in amount; or past of limit,"adjective, verb",limit,B1,We have limited time.
+1175,guard,a person who watches and protects a place,"noun, verb",,B1,A guard stood at the gate.
+1176,finish,to come or bring to an end,"verb, noun",,A1,Did you finish your homework?
+1178,dream,images and events in the mind during sleep,"noun, verb",,A2,I had a strange dream last night.
+1181,rose,past of rise; or a sweet-smelling flower,verb,rise,B1,The sun rose at six.
+1186,published,past of publish,verb,publish,B1,Her first book was published in 2010.
+1188,happens,"present of happen, for he, she or it",verb,happen,A2,It happens every year.
+1192,becoming,present participle of become,verb,become,B1,It is becoming colder.
+1194,wear,to have clothes on your body,verb,,A1,She likes to wear red.
+1200,clean,free from dirt,"adjective, verb",,A1,The kitchen is clean.
+1201,appears,"present of appear, for he, she or it",verb,appear,B1,He appears to be asleep.
+1203,stopped,past of stop,verb,stop,A1,The rain stopped at last.
+1206,supply,an amount provided; or to provide something needed,"noun, verb",,B2,The water supply was cut off.
+1207,broken,damaged and not working; past participle of break,"adjective, verb",break,A2,The window is broken.
+1209,announced,past of announce,verb,announce,B1,They announced their wedding.
+1216,count,to say numbers in order; or to find the total,verb,,A2,Count to ten slowly.
+1217,enjoy,to like doing or having something,verb,,A1,I really enjoy swimming.
+1219,learned,past of learn,verb,learn,A2,She learned to swim at five.
+1221,shown,past participle of show,verb,show,B1,She has shown me the photos.
+1224,dropped,past of drop,verb,drop,B1,She dropped her phone.
+1225,separate,not joined; apart from each other,"adjective, verb",,B1,They sleep in separate rooms.
+1230,challenge,a difficult task that tests your ability,"noun, verb",,B1,The new job is a real challenge.
+1232,costs,"amounts of money paid, more than one; or present of cost","noun, verb",cost,B1,The costs keep going up.
+1233,explain,to make something clear,verb,,A2,Can you explain the rules?
+1234,showing,present participle of show,verb,show,B1,She is showing us her garden.
+1235,discovered,past of discover,verb,discover,B1,They discovered a new planet.
+1236,welcome,a greeting to someone arriving; or to receive gladly,"interjection, verb",,A1,Welcome to our home!
+1237,touch,to put your hand on something,"verb, noun",,A2,Do not touch the paint.
+1239,appeared,past of appear,verb,appear,B1,A man appeared at the door.
+1241,spot,a particular place; or a small mark,"noun, verb",,B1,This is a nice spot for a picnic.
+1242,fit,to be the right size; or healthy and strong,"verb, adjective",,A2,These shoes do not fit.
+1243,spend,to pay out money; or to pass time,verb,,A2,How much did you spend?
+1247,spread,to move out over a wider area,"verb, noun",,B2,The fire spread quickly.
+1249,demand,the need or desire for something; or to ask firmly,"noun, verb",,B2,There is great demand for new homes.
+1252,plant,a living thing that grows in soil,"noun, verb",,A1,This plant needs a lot of sun.
+1257,interview,a formal meeting where someone is asked questions,"noun, verb",,B1,I have a job interview tomorrow.
+1258,accept,to take something offered; or to agree to it,verb,,B1,Please accept our thanks.
+1260,wearing,present participle of wear,verb,wear,A2,She is wearing a blue dress.
+1264,claim,to say something is true without proof,"verb, noun",,B2,They claim the money was stolen.
+1265,add,to put one thing with another,verb,,A1,Add some salt to the soup.
+1270,attempt,a try at doing something difficult,"noun, verb",,B1,He made an attempt to escape.
+1271,block,"a large building of flats, or a solid piece; or to stop something passing","noun, verb",,B1,She lives in a block of flats.
+1272,killing,present participle of kill,verb,kill,B1,The heat is killing the plants.
+1275,winning,present participle of win,verb,win,B1,Our team is winning.
+1277,file,a stored set of data on a computer; or a folder of papers,"noun, verb",,B1,Save the file before you close it.
+1281,uses,"present of use, for he, she or it","verb, noun",use,A2,She uses her phone for everything.
+1285,planned,past of plan,verb,plan,B1,We planned the trip for months.
+1286,keeping,present participle of keep,verb,keep,B1,She is keeping the money safe.
+1287,raise,"to lift up, or to increase",verb,,B1,Raise your hand if you know.
+1290,cast,the actors in a play or film; or to throw,"noun, verb",,B2,The whole cast came on stage.
+1291,hearing,a court session to listen to a case; or the sense that picks up sounds,"noun, verb",hear,B2,The court hearing is next week.
+1294,carried,past of carry,verb,carry,A2,He carried the box upstairs.
+1298,joined,past of join,verb,join,B1,She joined the club last year.
+1301,strike,a refusal to work as a protest; or to hit,"noun, verb",,B2,The workers are on strike.
+1308,acting,performing in plays or films; present participle of act,"noun, verb",act,B2,She studied acting in London.
+1317,becomes,"present of become, for he, she or it",verb,become,B1,The road becomes narrow here.
+1321,ordered,past of order,verb,order,B1,We ordered pizza.
+1323,catch,to take hold of something moving,verb,,A2,Catch the ball!
+1324,shooting,an attack with a gun; present participle of shoot,"noun, verb",shoot,B2,There was a shooting in the city last night.
+1325,losing,present participle of lose,verb,lose,B1,We are losing the game.
+1328,learning,gaining knowledge or skill; present participle of learn,"noun, verb",learn,B1,Learning a language takes time.
+1333,shared,past of share,verb,share,B1,They shared the cake.
+1334,produce,to make or grow something,verb,,B1,These farms produce milk and cheese.
+1338,located,past participle of locate; in a particular place,verb,locate,B1,The hotel is located near the sea.
+1342,leaves,"present of leave, for he, she or it; or parts of a plant, more than one","verb, noun",leave,A2,The train leaves at noon.
+1352,camp,a place where people stay in tents or huts,"noun, verb",,A2,The children went to summer camp.
+1357,command,an order; or control over others,"noun, verb",,B2,The officer gave a command.
+1359,produced,past of produce,verb,produce,B1,The factory produced many cars.
+1361,agree,to have the same opinion,verb,,A2,I agree with you.
+1362,honor,great respect; or a privilege,"noun, verb",,B2,It is an honor to meet you.
+1366,influence,the power to change how others think or act,"noun, verb",,B2,Her mother had a big influence on her.
+1377,finding,present participle of find; or a fact discovered by study,"verb, noun",find,B2,I am having trouble finding the address.
+1382,placed,past of place,verb,place,B1,She placed the vase on the table.
+1383,covered,past of cover,verb,cover,B1,Snow covered the hills.
+1386,seemed,past of seem,verb,seem,B1,She seemed tired.
+1387,text,written words; or a message sent by phone,"noun, verb",,A2,Read the text carefully.
+1388,prepared,ready for something; or past of prepare,"adjective, verb",prepare,B1,Are you prepared for the exam?
+1391,score,the number of points in a game,"noun, verb",,A2,What was the final score?
+1392,handle,to deal with something; or the part you hold,"verb, noun",,B1,She can handle the pressure.
+1393,introduced,past of introduce,verb,introduce,B1,She introduced me to her parents.
+1396,claims,"present of claim, for he, she or it","verb, noun",claim,B2,He claims to know the mayor.
+1399,award,a prize given for an achievement,"noun, verb",,B1,She won an award for her book.
+1400,managed,past of manage,verb,manage,B1,He managed to finish on time.
+1401,exist,to be real; to be present in the world,verb,,B1,Do ghosts really exist?
+1402,selling,present participle of sell,verb,sell,B1,They are selling their house.
+1408,walking,present participle of walk,verb,walk,A1,We are walking to school.
+1412,putting,present participle of put,verb,put,A2,She is putting the books away.
+1413,recorded,past of record,verb,record,B1,The band recorded a new album.
+1418,bringing,present participle of bring,verb,bring,B1,She is bringing a cake.
+1421,escape,to get away from a place or danger,"verb, noun",,B1,The prisoner tried to escape.
+1425,enter,to go into a place; or to type information in,verb,,A2,Please enter the room quietly.
+1426,prove,to show something is true,verb,,B1,Can you prove it?
+1428,bear,a large heavy wild animal with thick fur; or to put up with,"noun, verb",,B1,We saw a bear in the forest.
+1435,studies,"pieces of research, more than one; or present of study","noun, verb",study,B1,Studies show that sleep is important.
+1437,mentioned,past of mention,verb,mention,B1,She mentioned your name.
+1438,established,past of establish,verb,establish,B2,The company was established in 1990.
+1443,prevent,to stop something from happening,verb,,B1,Wash your hands to prevent illness.
+1448,sitting,present participle of sit,verb,sit,A2,She is sitting by the window.
+1450,shop,a place where things are sold,"noun, verb",,A1,The shop opens at nine.
+1452,rain,water falling from clouds,"noun, verb",,A1,The rain stopped at noon.
+1456,host,a person who receives guests; or presents a TV show,"noun, verb",,B1,The host welcomed the guests.
+1457,surprise,something unexpected,"noun, verb",,A2,What a lovely surprise!
+1459,promise,to say you will certainly do something,"verb, noun",,A2,I promise to call you.
+1463,spoke,past of speak,verb,speak,A2,She spoke to the manager.
+1468,tells,"present of tell, for he, she or it",verb,tell,A1,She tells great stories.
+1469,starts,"present of start, for he, she or it",verb,start,A1,The film starts at eight.
+1477,push,to press against something to move it away,"verb, noun",,A2,Push the door to open it.
+1480,ends,"present of end, for he, she or it","verb, noun",end,A2,The film ends at ten.
+1481,helping,present participle of help,verb,help,A2,She is helping her mother.
+1482,lie,to say something false; or to rest flat,"verb, noun",,B1,Do not lie to me.
+1485,arrest,to take someone away by police order,"verb, noun",,B1,The police will arrest him.
+1490,completed,past of complete,verb,complete,B1,She completed the course.
+1499,committed,past of commit; or loyal and dedicated,verb,commit,B2,He committed a serious crime.
+1503,includes,"present of include, for he, she or it",verb,include,A2,The price includes breakfast.
+1504,review,"a published opinion of a book, film or show","noun, verb",,B1,The film got a good review.
+1506,dry,without water or wetness,"adjective, verb",,A1,The towels are dry now.
+1508,turns,"present of turn, for he, she or it",verb,turn,A2,The road turns left after the bridge.
+1511,shape,the outline or form of something,"noun, verb",,A2,The table is round in shape.
+1513,pull,to move something toward you with force,"verb, noun",,A2,Pull the door to open it.
+1514,suit,a matching jacket and trousers or skirt,"noun, verb",,A2,He wore a dark suit to work.
+1515,removed,past of remove,verb,remove,B1,The old sign was removed.
+1516,request,an act of politely asking for something,"noun, verb",,B1,We received your request yesterday.
+1518,claimed,past of claim,verb,claim,B1,He claimed he was innocent.
+1523,fired,past of fire; dismissed from a job,verb,fire,B1,He was fired from his job.
+1525,hurt,to cause pain or injury,"verb, adjective",,A2,Did you hurt your leg?
+1527,watching,present participle of watch,verb,watch,A1,We are watching a film.
+1528,split,to divide into parts or share out,"verb, noun",,B1,We decided to split the bill.
+1531,changing,present participle of change,verb,change,A2,The weather is changing fast.
+1532,confirmed,past of confirm,verb,confirm,B1,The hotel confirmed our booking.
+1533,ride,to sit on and control a bike or horse,"verb, noun",,A1,Can you ride a bike?
+1536,destroyed,past of destroy,verb,destroy,B1,The fire destroyed the house.
+1541,connected,past of connect; or joined to something,verb,connect,B1,Is the printer connected?
+1542,draw,to make a picture with a pencil or pen,verb,,A1,She likes to draw animals.
+1548,correct,"right, with no mistakes","adjective, verb",,A1,That answer is correct.
+1552,waste,careless use of something valuable,"noun, verb",,B1,This meeting is a waste of time.
+1555,missed,past of miss,verb,miss,A2,I missed the bus this morning.
+1559,operating,present participle of operate,verb,operate,B2,The machine is operating normally.
+1562,perform,"to act, sing or play for an audience",verb,,B1,The band will perform tonight.
+1564,throw,to send something into the air using your arm,verb,,A2,Throw me the ball.
+1567,fixed,past of fix; or not changing,"verb, adjective",fix,B1,He fixed my bike in ten minutes.
+1574,doubt,a feeling of not being sure,"noun, verb",,B1,There is no doubt she is right.
+1575,fly,to move through the air,"verb, noun",,A1,Birds fly south in winter.
+1576,feels,"present of feel, for he, she or it",verb,feel,A1,She feels tired today.
+1582,guess,to give an answer without being sure,"verb, noun",,A2,Can you guess my age?
+1583,allows,"present of allow, for he, she or it",verb,allow,B1,The law allows this.
+1584,concern,a feeling of worry about something,"noun, verb",,B1,There is growing concern about prices.
+1589,snow,soft white frozen flakes that fall from the sky,"noun, verb",,A1,The snow lasted all week.
+1590,launch,to start or introduce something new,"verb, noun",,B2,They will launch a new phone next month.
+1592,creating,present participle of create,verb,create,B1,We are creating a new website.
+1593,flow,"a steady, continuous movement of liquid or traffic","noun, verb",,B2,The flow of traffic was slow.
+1595,bet,to risk money on what will happen; or to feel sure,"verb, noun",,B1,I bet you cannot do it.
+1602,ensure,to make certain that something happens,verb,,B2,Please ensure the door is locked.
+1603,signal,"a sound, light or radio wave that carries information","noun, verb",,B1,There is no phone signal here.
+1604,turning,present participle of turn,verb,turn,A2,The leaves are turning brown.
+1605,grant,money given by an organisation for a purpose,"noun, verb",,B2,She got a grant to study abroad.
+1609,transport,ways of carrying people or goods from place to place,"noun, verb",,B1,Public transport here is very good.
+1610,charged,past of charge; formally accused of a crime,verb,charge,B1,He was charged with theft.
+1612,flying,present participle of fly,verb,fly,A2,The birds are flying south.
+1620,refused,past of refuse,verb,refuse,B1,She refused to answer.
+1625,remained,past of remain,verb,remain,B1,She remained calm during the storm.
+1626,matters,"present of matter, for he, she or it; or affairs","verb, noun",matter,B1,It matters to me what you think.
+1630,dress,"a single garment of top and skirt joined, worn by women","noun, verb",,A1,She wore a red dress.
+1631,roll,to move along by turning over and over,"verb, noun",,B1,The ball began to roll down the hill.
+1634,accepted,past of accept,verb,accept,B1,She accepted the job offer.
+1639,occurred,past of occur,verb,occur,B2,The accident occurred at noon.
+1641,decide,to make a choice after thinking,verb,,A2,I cannot decide what to wear.
+1644,accused,said to have done something wrong or illegal,verb,,B2,He was accused of stealing.
+1645,hate,to dislike someone or something very much,"verb, noun",,A1,I hate waiting in queues.
+1649,revealed,past of reveal,verb,reveal,B2,The report revealed serious problems.
+1651,require,"to need something, often because of a rule",verb,,B2,Most jobs require some experience.
+1656,owned,past of own,verb,own,B1,The house is owned by my aunt.
+1657,suffered,past of suffer,verb,suffer,B1,He suffered a serious injury.
+1659,transfer,to move someone or something from one place to another,"verb, noun",,B1,I will transfer the money tomorrow.
+1660,balance,the ability to stay steady without falling,"noun, verb",,B1,She lost her balance and fell.
+1666,shoot,to fire a gun; or to film,verb,,B1,The soldier was ordered to shoot.
+1671,gain,"to get something useful, or more of something","verb, noun",,B2,He hopes to gain more experience.
+1678,benefit,a good result or advantage you get,"noun, verb",,B1,One benefit of the job is the long holiday.
+1679,spending,"money paid out, especially by a government","noun, verb",spend,B2,Government spending has risen.
+1680,function,the job or purpose something has,"noun, verb",,B2,What is the function of this button?
+1681,passing,present participle of pass,verb,pass,B1,Cars were passing the house all night.
+1683,issued,past of issue,verb,issue,B2,The police issued a warning.
+1686,aid,help such as food or money given to people in need,"noun, verb",,B2,The country needs food aid.
+1689,improve,to make or become better,verb,,A2,I want to improve my English.
+1690,suggest,to mention an idea or possible plan to others,verb,,A2,I suggest we leave early.
+1691,equal,"the same in amount, size or value","adjective, verb",,B1,All people are equal before the law.
+1692,remaining,still left after the rest have gone,"adjective, verb",remain,B1,The remaining guests left at midnight.
+1693,proposed,formally put forward a plan or idea,verb,,B2,She proposed a new plan at the meeting.
+1696,determined,having firmly decided to do something,"adjective, verb",determine,B1,She is determined to win.
+1699,entered,past of enter,verb,enter,B1,She entered the room quietly.
+1701,suggested,past of suggest,verb,suggest,B1,She suggested a walk after lunch.
+1705,secure,safe and protected from danger or harm,"adjective, verb",,B2,Keep your passwords in a secure place.
+1706,explained,past of explain,verb,explain,A2,The teacher explained the rules.
+1707,feature,an important or interesting part of something,"noun, verb",,B1,The phone has a useful new feature.
+1712,promised,past of promise,verb,promise,A2,He promised to call me.
+1713,saved,past of save,verb,save,A2,She saved money for a new car.
+1717,forget,to fail to remember something,verb,,A1,Do not forget your keys.
+1719,filled,past of fill,verb,fill,A2,She filled the glass with water.
+1721,treated,past of treat,verb,treat,B1,She treated me like a child.
+1722,develop,"to grow, or make something grow and improve",verb,,B1,The company plans to develop new products.
+1726,understood,past of understand,verb,understand,A2,I understood every word.
+1727,pop,modern popular music with a catchy tune,"noun, verb",,A2,She loves pop music.
+1728,invited,past of invite,verb,invite,A2,We invited them to dinner.
+1732,notice,to see or become aware of something,"verb, noun",,B1,Did you notice anything strange?
+1735,limit,the greatest amount allowed or possible,"noun, verb",,B1,The speed limit here is thirty.
+1736,grown,past participle of grow,verb,grow,B1,The children have grown so much.
+1743,noted,past of note; remarked or pointed out,verb,note,B2,She noted that prices had risen.
+1746,falling,present participle of fall,verb,fall,A2,Snow was falling all night.
+1747,fund,an amount of money collected for a purpose,"noun, verb",,B2,We started a fund for the school.
+1752,jump,to push yourself off the ground into the air,"verb, noun",,A1,The cat can jump onto the table.
+1753,wave,a raised line of water moving across the sea,"noun, verb",,B1,A big wave hit the boat.
+1754,taught,past of teach,verb,teach,A2,My mother taught me to cook.
+1757,happening,present participle of happen,verb,happen,A2,What is happening outside?
+1758,guide,a person who shows visitors around a place,"noun, verb",,A2,Our guide showed us the old town.
+1761,worry,to keep thinking about problems and feel uneasy,"verb, noun",,A2,Do not worry about me.
+1764,eating,present participle of eat,verb,eat,A1,We are eating lunch now.
+1766,leads,"present of lead, for he, she or it",verb,lead,B1,This road leads to the beach.
+1768,picked,past of pick,verb,pick,A2,She picked the red dress.
+1770,identified,past of identify,verb,identify,B2,The police identified the man.
+1772,offering,present participle of offer,verb,offer,B1,They are offering free coffee.
+1773,offers,"present of offer, for he, she or it","verb, noun",offer,B1,The hotel offers free breakfast.
+1779,breaking,present participle of break,verb,break,B1,The ice is breaking.
+1785,shift,a set period of work; or a change in position,"noun, verb",,B2,She works the night shift.
+1788,remove,to take something away from a place,verb,,B1,Please remove your shoes.
+1792,experienced,having skill from doing something for a long time,"adjective, verb",experience,B1,She is an experienced teacher.
+1793,maintain,to keep something in good condition or at the same level,verb,,B2,It is hard to maintain an old house.
+1795,moves,"present of move, for he, she or it",verb,move,A2,The train moves slowly.
+1796,discuss,to talk about something with others,verb,,A2,We need to discuss the plan.
+1800,affected,past of affect,verb,affect,B1,The storm affected thousands of homes.
+1802,reduced,past of reduce,verb,reduce,B1,Prices were reduced by half.
+1804,survive,to continue to live despite danger or difficulty,verb,,B1,Plants cannot survive without water.
+1806,favor,a kind act done to help someone,"noun, verb",,B1,Can you do me a favor?
+1807,wake,"to stop sleeping, or make someone stop sleeping",verb,,A2,Please wake me at seven.
+1808,empty,with nothing inside,"adjective, verb",,A2,The fridge is empty.
+1811,begins,"present of begin, for he, she or it",verb,begin,A2,The film begins at eight.
+1815,carrying,present participle of carry,verb,carry,A2,She was carrying a heavy bag.
+1819,pulled,past of pull,verb,pull,A2,He pulled the door open.
+1826,stated,past of state; said formally,verb,state,B2,The report stated that the bridge was safe.
+1829,reduce,to make something smaller or less,verb,,B1,We must reduce our costs.
+1830,treat,"to deal with someone in a certain way, or give medical care","verb, noun",,B1,Doctors must treat every patient with care.
+1831,associated,past of associate; linked or connected,verb,associate,B2,Smoking is associated with heart disease.
+1832,elected,chosen by people voting,verb,,B1,She was elected mayor last year.
+1838,lies,"things said that are not true, more than one","noun, verb",lie,B1,Stop telling me lies.
+1839,requires,"present of require, for he, she or it",verb,require,B2,The job requires a driving licence.
+1840,advance,progress or forward movement; or ahead of time,"noun, verb",,B2,Book your tickets in advance.
+1841,chosen,past participle of choose,verb,choose,B1,Have you chosen a dish yet?
+1842,display,an arrangement of things for people to look at,"noun, verb",,B1,The paintings are on display.
+1843,seek,to try to find or get something,verb,,B2,He decided to seek advice.
+1844,stands,"present of stand, for he, she or it",verb,stand,B1,The castle stands on a hill.
+1848,rescue,to save someone from danger,"verb, noun",,B1,They came to rescue us.
+1852,mention,to speak or write about something briefly,"verb, noun",,B1,Did she mention her plans?
+1854,buying,present participle of buy,verb,buy,A2,We are buying a new car.
+1858,falls,"present of fall, for he, she or it",verb,fall,A2,Snow falls here every winter.
+1859,drinking,present participle of drink,verb,drink,A2,She is drinking tea.
+1863,crash,a violent accident when a vehicle hits something,"noun, verb",,B1,He was hurt in a car crash.
+1864,performed,past of perform,verb,perform,B1,The band performed three songs.
+1867,dating,present participle of date; going out romantically,verb,date,B2,They have been dating for a year.
+1871,singing,present participle of sing,verb,sing,A2,She was singing in the shower.
+1872,sees,"present of see, for he, she or it",verb,see,A1,He sees his parents every week.
+1879,deliver,to take goods or letters to a place,verb,,B1,They will deliver the sofa on Monday.
+1885,taste,the flavour something has in the mouth,"noun, verb",,A2,I do not like the taste of coffee.
+1889,intended,past of intend; planned or meant,verb,intend,B2,I intended to call you.
+1892,achieve,to succeed in doing something through effort,verb,,B1,You can achieve anything if you try.
+1893,causing,present participle of cause,verb,cause,B1,The rain is causing problems.
+1897,helps,"present of help, for he, she or it",verb,help,A1,She helps her mother every day.
+1901,provides,"present of provide, for he, she or it",verb,provide,B1,The hotel provides free towels.
+1907,delivered,past of deliver,verb,deliver,B1,The letter was delivered this morning.
+1908,focused,past of focus,"verb, adjective",focus,B2,She focused on her studies.
+1912,iron,a strong hard grey metal,"noun, verb",,B1,The gate is made of iron.
+1915,stick,to fix one thing to another with glue,"verb, noun",,B1,Stick the stamp on the envelope.
+1919,formed,past of form,verb,form,B1,They formed a band at school.
+1922,stood,past of stand,verb,stand,A2,He stood by the window.
+1925,testing,present participle of test,verb,test,B1,They are testing a new drug.
+1926,defeat,"a loss in a game, battle or contest","noun, verb",,B2,The team suffered a heavy defeat.
+1929,paying,present participle of pay,verb,pay,A2,Who is paying for dinner?
+1934,knowing,present participle of know,verb,know,B1,"Knowing her, she will be late."
+1937,replaced,past of replace,verb,replace,B1,They replaced the old windows.
+1938,allowing,present participle of allow,verb,allow,B1,They are allowing dogs in the park now.
+1939,returning,present participle of return,verb,return,B1,She is returning home tomorrow.
+1942,finds,"present of find, for he, she or it",verb,find,A2,She always finds a way.
+1943,suffering,great pain or unhappiness,"noun, verb",suffer,B2,The war caused great suffering.
+1944,teaching,the job of giving lessons,"noun, verb",teach,B1,She has worked in teaching for years.
+1947,represent,to act or speak for someone else,verb,,B2,She will represent our school.
+1950,fill,to make something full,verb,,A2,Fill the bottle with water.
+1955,blow,"to move air, as wind does or from the mouth","verb, noun",,B1,The wind began to blow hard.
+1959,switch,to turn a machine on or off; or to change,"verb, noun",,B1,"Switch off the light, please."
+1961,apply,"to ask formally for a job or place, usually in writing",verb,,B1,I want to apply for the job.
+1963,owns,"present of own, for he, she or it",verb,own,A2,She owns two cars.
+1964,smoke,the grey cloud given off by something burning,"noun, verb",,A2,Smoke came out of the chimney.
+1967,prepare,"to get ready, or make something ready",verb,,A2,I need to prepare for the exam.
+1976,measure,"to find the size, length or amount of something","verb, noun",,B1,Measure the room before buying a carpet.
+1978,manage,to succeed in doing something difficult; or to run a business,verb,,B1,Did you manage to finish the work?
+1985,supported,past of support,verb,support,B1,My family supported my decision.
+1986,proved,past of prove,verb,prove,B2,The test proved he was right.
+1987,granted,past of grant,verb,grant,B2,She was granted a visa.
+1988,presented,past of present,verb,present,B1,She presented her report to the board.
+1989,desire,a strong feeling of wanting something,"noun, verb",,B2,He had a strong desire to travel.
+1991,attacked,past of attack,verb,attack,B1,The dog attacked a child.
+1993,suspect,"to think something is probably true, often something bad","verb, noun",,B2,I suspect she knows the truth.
+1995,identify,to recognise and say who or what someone is,verb,,B2,Can you identify the man in the photo?
+1997,teach,to help someone learn something,verb,,A1,Can you teach me to swim?
+1998,launched,past of launch,verb,launch,B2,The company launched a new app.
+2000,sentence,a group of words that makes a statement; or a punishment from a court,"noun, verb",,A2,Write a sentence using this word.
+2006,hoping,present participle of hope,verb,hope,A2,We are hoping for good weather.
+2007,kick,to hit with the foot,"verb, noun",,A2,He tried to kick the ball.
+2008,earned,past of earn,verb,earn,B1,She earned a lot last year.
+2009,imagine,to form a picture in the mind,verb,,A2,Imagine a world without cars.
+2011,holds,"present of hold, for he, she or it",verb,hold,A2,She holds the baby gently.
+2012,increasing,present participle of increase,verb,increase,B1,Prices are increasing every month.
+2014,brings,"present of bring, for he, she or it",verb,bring,A2,She always brings cake on Fridays.
+2015,link,a connection between two things or web pages,"noun, verb",,B1,Click on the link below.
+2017,appeal,an urgent public request; or a request to change a court decision,"noun, verb",,B2,The charity made an appeal for help.
+2020,adding,present participle of add,verb,add,A2,She is adding salt to the soup.
+2021,lay,"to put something down flat, carefully",verb,,B1,Lay the baby on the bed.
+2027,express,to show a thought or feeling in words or actions,verb,,B1,It is hard to express my feelings.
+2028,serving,present participle of serve,verb,serve,B1,They are serving lunch now.
+2032,facing,present participle of face,verb,face,B1,The house is facing the sea.
+2039,chose,past of choose,verb,choose,B1,She chose the red dress.
+2041,wonder,to want to know something,verb,,B1,I wonder why she left.
+2044,cook,to prepare food using heat,"verb, noun",,A1,I cook dinner every night.
+2051,destroy,to damage something so badly it no longer exists,verb,,B1,The fire could destroy the whole forest.
+2055,providing,present participle of provide,verb,provide,B1,The hotel is providing free breakfast.
+2059,recognize,to know someone or something seen before,verb,,B1,I did not recognize her at first.
+2061,rising,present participle of rise,verb,rise,B1,Prices are rising fast.
+2070,sending,present participle of send,verb,send,A2,I am sending you the photos now.
+2072,stayed,past of stay,verb,stay,A2,We stayed at a small hotel.
+2073,believes,"present of believe, for he, she or it",verb,believe,A2,She believes in ghosts.
+2077,feed,to give food to a person or animal,verb,,A2,Did you feed the cat?
+2080,laid,past of lay,verb,lay,B1,She laid the book on the table.
+2085,celebrate,to do something enjoyable for a special occasion,verb,,A2,Let us celebrate your birthday.
+2086,determine,to find out or decide exactly,verb,,B2,Tests will determine the cause.
+2087,applied,past of apply,verb,apply,B1,She applied for the job last week.
+2092,struggle,to try very hard to deal with a difficulty,"verb, noun",,B1,Many families struggle to pay the rent.
+2112,depends,"present of depend, for he, she or it",verb,depend,B1,It depends on the weather.
+2115,captured,past of capture,verb,capture,B2,The soldiers captured the town.
+2119,tend,to usually behave in a particular way,verb,,B1,Prices tend to rise in summer.
+2120,considering,present participle of consider,verb,consider,B1,We are considering a move to Spain.
+2121,attend,to be present at an event,verb,,B1,Over a hundred people will attend the meeting.
+2122,copy,a thing made to be the same as another,"noun, verb",,A2,Can I have a copy of the letter?
+2123,visited,past of visit,verb,visit,A1,We visited my grandmother on Sunday.
+2125,tied,past of tie,verb,tie,B1,He tied the boat to a tree.
+2127,dancing,present participle of dance,verb,dance,A1,They were dancing all night.
+2132,dying,present participle of die,verb,die,B1,The plants are dying from lack of water.
+2133,enjoyed,past of enjoy,verb,enjoy,A1,We enjoyed the film.
+2139,harm,injury or damage,"noun, verb",,B2,A little rain will do no harm.
+2142,convert,to change something into a different form,verb,,B2,We plan to convert the garage into an office.
+2147,inspired,gave someone the idea or wish to do something,verb,,B2,The book inspired a famous film.
+2148,realized,past of realize,verb,realize,B1,I realized I had lost my keys.
+2151,walked,past of walk,verb,walk,A1,We walked to school.
+2157,hidden,past participle of hide; or kept out of sight,verb,hide,B1,The money was hidden under the bed.
+2161,struck,past of strike,verb,strike,B2,The tree was struck by lightning.
+2162,fix,to repair something that is broken,verb,,A2,Can you fix my bike?
+2172,replace,to put something new in the place of another,verb,,B1,We need to replace the old windows.
+2178,wins,"present of win, for he, she or it",verb,win,A2,She always wins at chess.
+2179,directed,past of direct,verb,direct,B1,The film was directed by his sister.
+2181,combined,past of combine; or added together,verb,combine,B2,Their combined income is quite high.
+2183,pushed,past of push,verb,push,A2,He pushed the door open.
+2184,talked,past of talk,verb,talk,A1,We talked for hours.
+2185,follows,"present of follow, for he, she or it",verb,follow,A2,The dog follows her everywhere.
+2188,lying,present participle of lie,verb,lie,B1,She was lying on the sofa.
+2189,operate,to make a machine work; or to do surgery,verb,,B2,Can you operate this machine?
+2192,adopted,past of adopt,verb,adopt,B2,They adopted a baby girl.
+2194,spoken,past participle of speak,verb,speak,B1,Spanish is spoken here.
+2208,dealing,present participle of deal,verb,deal,B1,She is good at dealing with difficult customers.
+2214,attempted,past of attempt,verb,attempt,B2,He attempted to climb the wall.
+2215,returns,"present of return, for he, she or it",verb,return,B1,She returns home next week.
+2216,describe,to say what someone or something is like,verb,,A2,Can you describe the man you saw?
+2224,thinks,"present of think, for he, she or it",verb,think,A1,She thinks it will rain.
+2225,marked,past of mark,verb,mark,B1,The teacher marked our tests.
+2229,sing,to make music with the voice,verb,,A1,She loves to sing in the shower.
+2230,fought,past of fight,verb,fight,B1,They fought over the money.
+2231,faced,past of face,verb,face,B1,She faced many problems at work.
+2233,realize,to suddenly understand or become aware,verb,,B1,I did not realize it was so late.
+2240,aim,the result you are trying to achieve,"noun, verb",,B1,Our aim is to finish by Friday.
+2242,drew,past of draw,verb,draw,B1,She drew a picture of her dog.
+2246,affect,"to have an effect on, or change",verb,,B1,The weather can affect your mood.
+2247,declared,past of declare,verb,declare,B2,The government declared a state of emergency.
+2250,mix,to put different things together and stir them,"verb, noun",,B1,Mix the flour and the eggs.
+2252,keeps,"present of keep, for he, she or it",verb,keep,A2,She keeps her keys in her bag.
+2255,extended,past of extend,verb,extend,B2,They extended the deadline by a week.
+2261,approved,past of approve,verb,approve,B2,The council approved the plan.
+2269,lift,to raise something to a higher position,"verb, noun",,B1,Can you help me lift this box?
+2276,receiving,present participle of receive,verb,receive,B1,We are receiving lots of emails.
+2279,stolen,past participle of steal,verb,steal,B1,My bike was stolen last night.
+2281,driven,past participle of drive,verb,drive,B1,Have you ever driven a truck?
+2285,marry,to become the husband or wife of someone,verb,,A2,Will you marry me?
+2289,headed,past of head,verb,head,B1,We headed home after the film.
+2291,represents,"present of represent, for he, she or it",verb,represent,B2,She represents the company abroad.
+2292,supporting,present participle of support,verb,support,B1,Thank you for supporting us.
+2293,admitted,past of admit,verb,admit,B2,He admitted that he was wrong.
+2298,appointed,chose someone officially for a job,verb,,B2,She was appointed head of the team.
+2306,seeking,present participle of seek,verb,seek,B2,They are seeking a new manager.
+2311,loves,"present of love, for he, she or it",verb,love,A1,She loves chocolate.
+2314,depending,present participle of depend,verb,depend,B2,"We may go, depending on the weather."
+2317,developing,present participle of develop,verb,develop,B1,The city is developing quickly.
+2320,contains,"present of contain, for he, she or it",verb,contain,B1,This drink contains a lot of sugar.
+2323,hide,to put something where no one can find it,verb,,B1,Where did you hide the money?
+2324,hired,past of hire,verb,hire,B2,They hired a new teacher.
+2328,stuck,past of stick; or unable to move,verb,stick,B1,The car got stuck in the mud.
+2330,burn,to damage or destroy with fire or heat,verb,,B1,Be careful not to burn the toast.
+2333,comment,a remark giving an opinion,"noun, verb",,B1,She made a rude comment about my hair.
+2334,abandoned,past of abandon,verb,abandon,B2,They abandoned the car in the snow.
+2337,defend,to protect against attack or criticism,verb,,B1,He tried to defend his family.
+2341,referred,past of refer,verb,refer,B2,She referred to the problem in her speech.
+2346,closing,present participle of close,verb,close,B1,The shop is closing early today.
+2350,occur,to happen,verb,,B2,Most accidents occur near the home.
+2354,fallen,past participle of fall,verb,fall,B1,Prices have fallen this year.
+2355,capture,to catch and hold a person or animal,verb,,B2,The police tried to capture the thief.
+2359,trained,past of train,verb,train,B1,She trained as a nurse.
+2362,conduct,to organise and carry out an activity,verb,,B2,They will conduct a survey next month.
+2363,listening,present participle of listen,verb,listen,A1,Are you listening to me?
+2368,hunt,to chase and kill wild animals,verb,,B1,Lions hunt at night.
+2377,estimated,past participle of estimate,verb,estimate,B2,The cost is estimated at two million.
+2379,recognized,past of recognize,verb,recognize,B1,I recognized her voice at once.
+2384,staying,present participle of stay,verb,stay,A2,We are staying at a hotel.
+2385,improved,past of improve,verb,improve,B1,His English has improved a lot.
+2386,prefer,to like one thing more than another,verb,,A2,I prefer tea to coffee.
+2394,noticed,past of notice,verb,notice,B1,I noticed a strange smell.
+2397,threatened,said that he or she would do something harmful,verb,,B2,He threatened to call the police.
+2398,liked,past of like,verb,like,A1,She liked the film.
+2401,afford,to have enough money to pay for,verb,,B1,We cannot afford a new car.
+2402,scored,past of score,verb,score,B1,She scored the winning goal.
+2403,paint,a coloured liquid put on walls or pictures,"noun, verb",,A2,The paint is still wet.
+2404,expressed,past of express,verb,express,B2,She expressed her thanks to everyone.
+2405,threw,past of throw,verb,throw,A2,He threw the ball to me.
+2411,buried,put something under the ground,verb,,B2,The dog buried a bone in the garden.
+2413,tie,to fasten with string or rope,"verb, noun",,B1,Can you tie your shoes?
+2418,contain,"to have something inside, or as a part",verb,,B1,These foods contain a lot of fat.
+2421,respond,to answer or react to something,verb,,B2,She did not respond to my email.
+2422,burning,present participle of burn,verb,burn,B1,The house was burning.
+2439,settled,past of settle,verb,settle,B2,They finally settled in Lisbon.
+2441,denied,past of deny,verb,deny,B2,He denied taking the money.
+2442,heading,present participle of head,verb,head,B1,Where are you heading?
+2443,drawn,past participle of draw,verb,draw,B1,The picture was drawn by a child.
+2445,acquired,got or bought something,verb,,C1,The company acquired a rival firm.
+2450,purchase,the act of buying something,"noun, verb",,B2,Keep the receipt as proof of purchase.
+2455,hunting,present participle of hunt,verb,hunt,B1,They went hunting in the forest.
+2463,arrive,to reach a place at the end of a journey,verb,,A1,What time does the train arrive?
+2464,discussed,past of discuss,verb,discuss,B1,We discussed the plan at length.
+2466,scheduled,past participle of schedule,verb,schedule,B2,The meeting is scheduled for Monday.
+2467,chase,to run after someone to catch them,verb,,B1,The dog likes to chase cats.
+2470,achieved,past of achieve,verb,achieve,B1,She achieved her goal.
+2472,cutting,present participle of cut,verb,cut,B1,He is cutting the grass.
+2478,founded,"past of found, meaning to start an organization",verb,found,B2,The company was founded in 1990.
+2479,opens,"present of open, for he, she or it",verb,open,A1,The museum opens at nine.
+2483,assigned,gave someone a job or task,verb,,B2,She was assigned to a new team.
+2493,locked,past of lock,verb,lock,A2,She locked the door behind her.
+2498,assume,to think something is true without proof,verb,,B2,I assume you have already eaten.
+2501,retired,no longer working because of age; past of retire,"adjective, verb",retire,B1,My father is a retired teacher.
+2504,load,something heavy that is carried,"noun, verb",,B1,The truck carried a heavy load.
+2507,sought,past of seek,verb,seek,B2,She sought advice from a lawyer.
+2509,pack,to put things into a bag or box for travel,"verb, noun",,A2,I need to pack my suitcase.
+2515,argue,to disagree angrily with words; or to give reasons,verb,,B1,They often argue about money.
+2516,suggests,"present of suggest, for he, she or it",verb,suggest,B1,The report suggests a new plan.
+2517,informed,past of inform,verb,inform,B1,We informed the police at once.
+2520,lock,a device that keeps a door shut until opened with a key,"noun, verb",,A2,Turn the key in the lock.
+2522,sharing,present participle of share,verb,share,B1,Thank you for sharing your ideas.
+2525,hang,to fix something at the top so it falls free below,verb,,B1,Hang your coat on the hook.
+2528,survived,past of survive,verb,survive,B1,Only two people survived the crash.
+2531,divorce,the legal ending of a marriage,"noun, verb",,B1,Their divorce was final last year.
+2533,introduce,to present one person to another; or to bring in something new,verb,,A2,Let me introduce my wife.
+2535,passes,"present of pass, for he, she or it",verb,pass,B1,The bus passes my house every hour.
+2539,organized,arranged or planned in advance; tidy and efficient,"verb, adjective",,B1,The trip was well organized.
+2540,performing,present participle of perform,verb,perform,B1,She is performing in a play tonight.
+2544,voted,past of vote,verb,vote,B1,Most people voted for change.
+2547,warned,past of warn,verb,warn,B1,They warned us about the storm.
+2548,defeated,past of defeat,verb,defeat,B2,Our team defeated the champions.
+2555,protected,past participle of protect,verb,protect,B1,The forest is protected by law.
+2558,listed,past participle of list,verb,list,B1,All the names are listed below.
+2559,gained,past of gain,verb,gain,B1,She gained a lot of experience.
+2563,joining,present participle of join,verb,join,B1,Thanks for joining us tonight.
+2564,damaged,past of damage,verb,damage,B1,The storm damaged the roof.
+2565,visiting,present participle of visit,verb,visit,A2,We are visiting my aunt this weekend.
+2567,rejected,refused to accept or agree to,verb,,B2,The court rejected his appeal.
+2568,sleeping,present participle of sleep,verb,sleep,A1,The baby is sleeping.
+2569,abuse,cruel or harmful treatment of a person; or wrong use of something,"noun, verb",,B2,The report describes years of abuse.
+2570,drove,past of drive,verb,drive,A2,She drove to work.
+2572,fed,past of feed,verb,feed,A2,She fed the cat.
+2573,solve,to find the answer to a problem,verb,,A2,Can you solve this puzzle?
+2576,connect,to join two things together,verb,,B1,Connect the printer to your laptop.
+2577,attached,fixed or joined to something; or fond of,"verb, adjective",,B1,A photo is attached to the email.
+2583,reaching,present participle of reach,verb,reach,B1,We are reaching the end of the road.
+2587,broadcast,to send out a programme on TV or radio,"verb, noun",,B2,The match will be broadcast live.
+2594,controlled,past of control,verb,control,B1,The army controlled the city.
+2598,settle,to end a disagreement; or to make a home somewhere,verb,,B2,We need to settle this argument.
+2601,stops,"present of stop, for he, she or it",verb,stop,A1,The bus stops here.
+2607,exposed,left without cover or protection; or made known,"verb, adjective",,B2,Their skin was exposed to the sun.
+2609,blame,to say someone is responsible for something bad,"verb, noun",,B1,Do not blame me for the mistake.
+2614,registered,past of register,verb,register,B1,She registered for the course.
+2616,saving,present participle of save,verb,save,B1,We are saving for a new car.
+2620,excuse,a reason given to explain a fault,"noun, verb",,A2,That is not a good excuse.
+2623,sat,past of sit,verb,sit,A1,She sat by the window.
+2625,draft,an early version of a piece of writing,"noun, verb",,B2,This is only the first draft.
+2628,rolling,present participle of roll,verb,roll,B2,The ball was rolling down the hill.
+2631,surrounded,with something on every side,verb,,B2,The house is surrounded by trees.
+2633,strip,a long narrow piece of something,"noun, verb",,B2,A thin strip of land lies along the coast.
+2637,linked,past participle of link,verb,link,B2,The two towns are linked by a bridge.
+2639,selected,past participle of select,verb,select,B1,She was selected for the team.
+2642,divided,past participle of divide,verb,divide,B1,The class was divided into groups.
+2644,establish,to set up something that is meant to last,verb,,B2,They want to establish a new school.
+2652,filed,past of file,verb,file,B2,She filed a complaint against the company.
+2654,attended,past of attend,verb,attend,B1,Over two hundred people attended the meeting.
+2657,entering,present participle of enter,verb,enter,B1,We are now entering the city.
+2660,posted,past of post,verb,post,B1,She posted a photo online.
+2665,earn,to get money for work you do,verb,,A2,How much do you earn?
+2667,dressed,wearing clothes of a particular kind; past of dress,"adjective, verb",dress,A2,She was dressed in blue.
+2670,bid,an offer of a price; or an attempt to win something,"noun, verb",,B2,Their bid for the house was too low.
+2671,rent,money paid regularly to use a home or room,"noun, verb",,A2,The rent is due on Monday.
+2674,joke,something said to make people laugh,"noun, verb",,A2,He told a funny joke.
+2678,represented,past of represent,verb,represent,B2,She represented her country at the games.
+2683,fail,to not succeed,verb,,B1,Many new businesses fail.
+2685,conducted,past of conduct,verb,conduct,B2,They conducted a survey of students.
+2688,purchased,past of purchase,verb,purchase,B2,They purchased a new home.
+2697,collect,"to gather things together, as a hobby or job",verb,,A2,She likes to collect old coins.
+2698,dated,past participle of date; or old-fashioned,"verb, adjective",date,B2,The letter was dated June 1945.
+2699,raising,present participle of raise,verb,raise,B1,They are raising money for charity.
+2700,suffer,to feel pain or have something bad happen to you,verb,,B1,Many people suffer from back pain.
+2702,continuing,present participle of continue,verb,continue,B1,The rain is continuing all day.
+2704,collected,past of collect,verb,collect,A2,She collected the children from school.
+2706,argued,past of argue,verb,argue,B1,They argued about money again.
+2708,reserve,"to arrange to keep something for later use, like a seat","verb, noun",,B1,I would like to reserve a table.
+2712,murdered,past participle of murder,verb,murder,B1,He was murdered in 1990.
+2713,increases,"rises in amount, more than one; or present of increase","noun, verb",increase,B1,Price increases hit poor families hardest.
+2718,serves,"present of serve, for he, she or it",verb,serve,B1,The café serves breakfast all day.
+2726,begun,past participle of begin,verb,begin,A2,The meeting has already begun.
+2730,quit,to leave a job or stop doing something,verb,,B1,He quit his job last week.
+2732,watched,past of watch,verb,watch,A1,We watched a film last night.
+2741,mount,"a high peak, used in names; or to climb onto","noun, verb",,B2,They climbed Mount Fuji.
+2743,burned,past of burn,verb,burn,B1,The fire burned for hours.
+2747,drag,to pull something heavy along the ground,verb,,B2,He had to drag the box across the floor.
+2752,hanging,present participle of hang,verb,hang,B1,A picture is hanging on the wall.
+2754,rush,to hurry or move very quickly,"verb, noun",,B1,"Do not rush, we have plenty of time."
+2757,register,to put your name on an official list,"verb, noun",,B1,You must register to vote.
+2763,exists,"present of exist, for he, she or it",verb,exist,B1,The problem still exists.
+2764,monitor,to watch and check something over a period of time,"verb, noun",,B2,Doctors monitor her heart rate.
+2765,speaks,"present of speak, for he, she or it",verb,speak,A1,She speaks four languages.
+2767,likes,"present of like, for he, she or it",verb,like,A1,She likes dark chocolate a lot.
+2769,kiss,a touch with the lips to show love,"noun, verb",,A2,Give me a kiss.
+2770,appreciate,to be grateful for something; or to value it,verb,,B1,I really appreciate your help.
+2771,tries,"present of try, for he, she or it",verb,try,A2,He tries very hard at school.
+2773,print,to put words or pictures on paper with a machine,verb,,A2,Please print two copies.
+2775,thrown,past participle of throw,verb,throw,A2,The ball was thrown over the wall.
+2777,wore,past of wear,verb,wear,A2,She wore a red dress.
+2778,hitting,present participle of hit,verb,hit,A2,Stop hitting your brother.
+2780,cuts,"reductions in amount, more than one","noun, verb",cut,B2,The government announced spending cuts.
+2790,smell,what you notice with your nose,"noun, verb",,A2,I love the smell of fresh bread.
+2791,pointed,past of point,verb,point,B1,She pointed at the map.
+2793,swimming,the sport of moving through water; present participle of swim,"noun, verb",swim,A1,Swimming is good exercise.
+2795,wounded,injured by a weapon; past of wound,"adjective, verb",wound,B2,Two soldiers were wounded.
+2798,reveal,to make known something that was secret or hidden,verb,,B2,She refused to reveal her name.
+2802,covering,present participle of cover,verb,cover,B2,Snow is covering the hills.
+2808,ruled,past of rule,verb,rule,B2,The king ruled for forty years.
+2814,puts,"present of put, for he, she or it",verb,put,A1,She puts sugar in her tea.
+2817,protest,a public show of strong disagreement,"noun, verb",,B1,Thousands joined the protest.
+2822,breaks,"present of break, for he, she or it",verb,break,A2,He breaks everything he touches.
+2824,throwing,present participle of throw,verb,throw,A2,He is throwing stones into the lake.
+2829,hoped,past of hope,verb,hope,A2,We hoped for good weather.
+2830,riding,present participle of ride,verb,ride,A2,She is riding her bike to school.
+2831,asks,"present of ask, for he, she or it",verb,ask,A1,She always asks good questions.
+2832,assumed,past of assume,verb,assume,B2,I assumed you were coming.
+2840,transferred,past participle of transfer,verb,transfer,B2,He was transferred to another team.
+2842,admit,to agree that something bad is true,verb,,B1,He refused to admit his mistake.
+2851,hiding,present participle of hide,verb,hide,B1,The cat is hiding under the bed.
+2853,recovered,past of recover,verb,recover,B2,She recovered quickly from the illness.
+2861,reporting,present participle of report,verb,report,B2,She is reporting from Paris.
+2872,compete,to try to win against others,verb,,B1,Ten teams will compete in the final.
+2879,valued,considered important and useful; past of value,"adjective, verb",value,B2,She is a valued member of the team.
+2886,voting,choosing in an election; present participle of vote,"noun, verb",vote,B1,Voting starts at eight.
+2887,gathered,past of gather,verb,gather,B2,A crowd gathered outside.
+2888,decline,a gradual fall in amount or quality,"noun, verb",,B2,There has been a decline in sales.
+2890,beating,present participle of beat,verb,beat,B2,My heart was beating fast.
+2891,tested,past participle of test,verb,test,B1,The new drug was tested on animals.
+2895,studied,past of study,verb,study,A2,She studied law in Paris.
+2897,delay,a period of waiting when something is late,"noun, verb",,B1,There was a long delay at the airport.
+2899,explains,"present of explain, for he, she or it",verb,explain,A2,The teacher explains the rules.
+2907,steal,to take something that is not yours without permission,verb,,B1,Someone tried to steal my bag.
+2909,firing,present participle of fire,verb,fire,B2,Soldiers were firing at the building.
+2910,breathing,present participle of breathe,verb,breathe,B1,Is he still breathing?
+2911,reform,a change made to improve a system,"noun, verb",,B2,The government promised tax reform.
+2915,studying,present participle of study,verb,study,A2,She is studying medicine.
+2916,observed,past of observe,verb,observe,B2,Scientists observed the birds for months.
+2920,disappeared,past of disappear,verb,disappear,B1,The cat disappeared last week.
+2929,pushing,present participle of push,verb,push,A2,"Stop pushing me, please!"
+2937,belong,to be owned by someone; or to be a member,verb,,A2,Does this bag belong to you?
+2946,responded,past of respond,verb,respond,B2,She responded to my email quickly.
+2950,lifted,past of lift,verb,lift,B1,He lifted the box onto the table.
+2957,suspended,stopped from working or playing for a time; or hung up,verb,,C1,The player was suspended for three games.
+2961,separated,past participle of separate,verb,separate,B1,My parents are separated.
+2965,assist,to help someone,verb,,B2,Can I assist you?
+2971,involving,present participle of involve,verb,involve,B2,There was an accident involving two cars.
+2983,flash,a sudden bright light lasting a moment,"noun, verb",,B2,There was a flash of lightning.
+2987,engage,to attract someone's interest and attention; or to take part,verb,,C1,The teacher tries to engage the students.
+2990,escaped,past of escape,verb,escape,B1,Two prisoners escaped last night.
+2996,traveling,present participle of travel,verb,travel,A2,She is traveling around Europe.
+2997,forgotten,past participle of forget,verb,forget,A2,I have forgotten his name.
+3000,repeat,to say or do something again,verb,,A1,"Could you repeat that, please?"
+3002,suppose,to think something is probably true,verb,,B1,I suppose you are right.
+3003,expand,"to grow larger, or make larger",verb,,B1,The company plans to expand abroad.
+3008,landed,past of land,verb,land,B1,The plane landed safely.
+3027,rely,to depend on or trust,verb,,B2,You can rely on me.
+3036,indicate,to show or point to,verb,,B2,The results indicate a problem.
+3044,handed,past of hand,verb,hand,B1,She handed me the letter.
+3052,discover,to find something for the first time,verb,,A2,Scientists discover new species every year.
+3058,searching,present participle of search,verb,search,B1,I am searching for my keys.
+3059,contained,past of contain,verb,contain,B1,The box contained old letters.
+3063,arranged,"planned or put in order, in the past",verb,,B1,We arranged a meeting for Monday.
+3064,laugh,to make sounds showing you find something funny,"verb, noun",,A1,Her jokes always make me laugh.
+3067,remembered,past of remember,verb,remember,A2,I remembered her name at last.
+3068,encourage,to give someone support or confidence to do something,verb,,B1,Teachers encourage students to read.
+3073,participate,to join in an activity,verb,,B2,All students must participate.
+3075,recommended,past of recommend,verb,recommend,B1,The doctor recommended rest.
+3077,covers,"present of cover, for he, she or it",verb,cover,B1,Snow covers the hills.
+3081,rid,to free a place or person of something unwanted,verb,,B1,I want to get rid of this old sofa.
+3086,reverse,to change to the opposite; or drive backwards,"verb, noun",,B2,She had to reverse the car.
+3091,sacrifice,giving up something valued for another purpose,"noun, verb",,B2,It was a great sacrifice for her.
+3094,suspected,past of suspect,verb,suspect,B2,Police suspected him of theft.
+3095,drives,"present of drive, for he, she or it",verb,drive,A2,She drives to work every day.
+3099,encouraged,past of encourage,verb,encourage,B1,My teacher encouraged me to write.
+3104,promote,to encourage or advertise; or move up in rank,verb,,B2,They want to promote healthy eating.
+3105,representing,present participle of represent,verb,represent,B2,She is representing her country.
+3111,protecting,present participle of protect,verb,protect,B1,They are protecting the forest.
+3112,laughing,present participle of laugh,verb,laugh,A2,Why are you laughing?
+3125,checked,past of check,verb,check,A2,I checked the doors before bed.
+3126,involves,"present of involve, for he, she or it",verb,involve,B1,The job involves a lot of travel.
+3129,don,to put a garment on,verb,,B2,Knights don their armour before a joust.
+3138,defined,past participle of define,verb,define,B2,The word is defined in the glossary.
+3154,explore,to travel around a place to learn about it,verb,,B1,Let's explore the old town.
+3156,guarantee,to promise firmly; or a written promise to repair,"verb, noun",,B2,I can't guarantee it will work.
+3159,resulted,past of result,verb,result,B2,The accident resulted in two deaths.
+3162,awarded,past participle of award,verb,award,B2,She was awarded a prize.
+3163,requested,past of request,verb,request,B2,He requested more time.
+3171,email,a message sent over the internet,"noun, verb",,A1,I sent you an email.
+3174,painted,past of paint,verb,paint,A2,We painted the kitchen white.
+3180,repair,to fix something broken,"verb, noun",,B1,Can you repair my bike?
+3181,extend,to make longer or larger,verb,,B2,They decided to extend the deadline.
+3184,writes,"present of write, for he, she or it",verb,write,A1,She writes to her grandmother every week.
+3185,insisted,"said firmly that something must happen, in the past",verb,,B2,He insisted on paying.
+3189,preparing,present participle of prepare,verb,prepare,A2,She is preparing dinner.
+3193,cry,to have tears coming from your eyes,verb,,A2,The baby started to cry.
+3195,reflect,to send back light or heat; or to think carefully,verb,,B2,Mirrors reflect light.
+3199,graduate,a person who has completed a university degree,"noun, verb",,B1,She is a graduate of Oxford.
+3201,producing,present participle of produce,verb,produce,B1,The factory is producing more cars.
+3206,refer,"to mention, or to look at for information",verb,,B1,Please refer to the manual.
+3212,preferred,past of prefer,verb,prefer,B1,She preferred tea to coffee.
+3218,swing,to move back and forth from a fixed point,"verb, noun",,B2,The children like to swing in the park.
+3221,yield,to produce crops or profit; or to give way,"verb, noun",,C1,The trees yield a lot of fruit.
+3222,estimate,to guess a number or size roughly,"verb, noun",,B2,Can you estimate the cost?
+3232,foster,to care for a child who is not your own; or encourage,"verb, adjective",,C1,They foster children in need.
+3234,ban,to forbid officially,"verb, noun",,B2,They want to ban smoking in parks.
+3237,gather,to come together; or collect,verb,,B1,Crowds began to gather outside.
+3242,counts,"present of count, for he, she or it",verb,count,B1,Every vote counts.
+3246,collapse,to fall down suddenly,"verb, noun",,B2,The old bridge could collapse.
+3254,expecting,present participle of expect,verb,expect,B1,We are expecting guests tonight.
+3257,dismissed,"removed from a job, or rejected as unimportant",verb,,C1,He was dismissed from his job.
+3261,recall,to bring back to mind,verb,,B2,I can't recall his name.
+3263,trapped,past participle of trap,verb,trap,B2,They were trapped in the lift.
+3264,crying,present participle of cry,verb,cry,A2,Why is the baby crying?
+3270,patrol,a group that moves around an area to guard it,"noun, verb",,C1,A police patrol stopped the car.
+3272,stretch,to make longer or reach out fully,verb,,B2,Stretch your arms above your head.
+3275,regard,to think of in a particular way,"verb, noun",,B2,I regard him as a friend.
+3277,update,to bring up to date with the latest information,"verb, noun",,B1,Please update your password.
+3284,attracted,past of attract,verb,attract,B2,The show attracted large crowds.
+3291,recover,to get well again after illness or difficulty,verb,,B2,He needs time to recover.
+3294,confirm,to say or show that something is true or definite,verb,,B1,Please confirm your booking.
+3300,commit,to do something wrong or illegal; or to pledge yourself,verb,,B2,He did not commit the crime.
+3304,featured,past of feature,verb,feature,B2,The film featured a famous actor.
+3315,signing,present participle of sign,verb,sign,B2,She is signing the contract now.
+3317,wanting,present participle of want,verb,want,B1,He kept wanting more.
+3318,smile,a happy expression made by turning up the mouth,"noun, verb",,A1,She always has a smile on her face.
+3320,crossed,past of cross,verb,cross,A2,We crossed the road carefully.
+3321,installed,"put equipment in place ready for use, in the past",verb,,B2,We installed a new heating system.
+3323,investigate,to examine carefully to find the facts,verb,,B2,Police will investigate the crime.
+3327,creates,"present of create, for he, she or it",verb,create,B1,The plan creates new jobs.
+3330,spin,to turn round and round quickly,verb,,B2,The wheels began to spin.
+3337,kicked,past of kick,verb,kick,A2,He kicked the ball.
+3339,walks,"present of walk, for he, she or it",verb,walk,A1,She walks to school every day.
+3340,select,to choose carefully from a group,verb,,B2,Select an option from the menu.
+3345,pulling,present participle of pull,verb,pull,A2,Stop pulling my hair!
+3353,executed,past participle of execute,verb,execute,C1,He was executed for treason.
+3356,attacking,present participle of attack,verb,attack,B1,The army is attacking the city.
+3362,alert,quick to notice danger; watchful,"adjective, verb",,B2,Stay alert while driving.
+3373,concluded,"ended; or decided after thinking, in the past",verb,,B2,The meeting concluded at noon.
+3376,flood,a large amount of water covering dry land,"noun, verb",,B1,The flood destroyed many homes.
+3377,letting,present participle of let,verb,let,B1,Thanks for letting me stay.
+3380,comfort,a pleasant feeling of ease; or relief from worry,"noun, verb",,B1,She found comfort in music.
+3387,meets,"present of meet, for he, she or it",verb,meet,A1,The club meets every Tuesday.
+3388,knock,to hit a door to be let in,verb,,A2,Please knock before entering.
+3390,seal,a sea animal with flippers; or an official stamp,"noun, verb",,C1,We saw a seal on the rocks.
+3392,permit,an official paper allowing you to do something,"noun, verb",,B2,You need a permit to fish here.
+3393,pray,to speak to God,verb,,B1,They pray every morning.
+3406,obtained,past of obtain,verb,obtain,B2,She obtained a visa.
+3408,stole,past of steal,verb,steal,B1,Someone stole my bike.
+3411,celebrated,past of celebrate,verb,celebrate,B1,We celebrated her birthday.
+3416,referring,present participle of refer,verb,refer,B2,Who are you referring to?
+3429,involve,to include as a necessary part,verb,,B1,The job will involve some travel.
+3433,suggesting,present participle of suggest,verb,suggest,B1,Are you suggesting I'm wrong?
+3437,claiming,present participle of claim,verb,claim,B2,He is claiming money from the insurer.
+3438,worn,past participle of wear,verb,wear,B1,She has worn that dress twice.
+3442,proven,past participle of prove,verb,prove,C1,The method has proven successful.
+3445,picking,present participle of pick,verb,pick,A2,We went picking strawberries.
+3446,touched,past of touch,verb,touch,A2,She touched my arm.
+3454,succeed,to achieve what you wanted,verb,,B1,I hope you succeed.
+3456,declined,past of decline,verb,decline,B2,Sales declined last year.
+3458,banned,past participle of ban,verb,ban,B2,Smoking is banned here.
+3464,reward,something given in return for good work or help,"noun, verb",,B1,There is a reward for finding the dog.
+3468,dies,"present of die, for he, she or it",verb,die,B1,The plant dies without water.
+3478,deserve,to have earned something by your actions,verb,,B2,You deserve a holiday.
+3481,expanded,past of expand,verb,expand,B2,The company expanded rapidly.
+3492,spell,to say or write the letters of a word in order,verb,,A1,How do you spell your name?
+3493,pursue,"to follow, or try to achieve, something",verb,,C1,She wants to pursue a career in law.
+3495,loaded,past of load,verb,load,B2,They loaded the van with boxes.
+3498,climb,to go up using hands and feet,verb,,A2,Let's climb the hill.
+3502,mask,a covering worn over the face,"noun, verb",,B1,She wore a mask at the party.
+3507,overcome,to succeed in dealing with a difficulty,verb,,B2,She worked hard to overcome her fear.
+3510,filming,present participle of film,verb,film,B2,They are filming a new series in Rome.
+3518,gotten,"past participle of get, mainly American",verb,get,B1,Things have gotten worse lately.
+3519,consent,permission or agreement to let something happen,"noun, verb",,B2,You need your parents' consent to go.
+3523,struggling,present participle of struggle,verb,struggle,B2,Many families are struggling to pay their bills.
+3526,bow,to bend the head or body forward to show respect,"verb, noun",,B2,The actors stepped forward to bow.
+3527,fled,ran away from danger,verb,,B2,Thousands fled the city during the war.
+3529,acted,past of act,verb,act,B1,He acted quickly to stop the fire.
+3533,convicted,found guilty of a crime by a court,verb,,C1,He was convicted of murder.
+3537,rally,a large public meeting to support a cause,"noun, verb",,B2,Thousands attended the rally in the square.
+3540,slide,to move smoothly over a surface,"verb, noun",,B1,The children love to slide on the ice.
+3541,trigger,to cause something to start happening,"verb, noun",,B2,Stress can trigger a headache.
+3543,counting,present participle of count,verb,count,A2,She is counting the days until summer.
+3544,carries,"present of carry, for he, she or it",verb,carry,A2,He carries his bag everywhere.
+3546,maintained,past of maintain,verb,maintain,B2,The house has been well maintained.
+3554,grab,to take hold of something quickly,verb,,B1,Grab a coat before you go out.
+3556,restore,to bring back to an earlier good condition,verb,,B2,They plan to restore the old castle.
+3557,checking,present participle of check,verb,check,A2,She is checking her email.
+3558,dropping,present participle of drop,verb,drop,B1,Prices are dropping fast.
+3561,ought,"should, as a duty or a good idea",verb,,B1,You ought to call your mother.
+3567,approaching,present participle of approach,verb,approach,B2,A storm is approaching the coast.
+3568,hire,to employ someone; or to pay to use something,verb,,B1,We decided to hire a car for the week.
+3570,praise,words saying someone or something is very good,"noun, verb",,B1,The film received high praise from critics.
+3573,existed,past of exist,verb,exist,B1,Dinosaurs existed millions of years ago.
+3575,operated,past of operate,verb,operate,B2,The machine is operated by computer.
+3578,adds,"present of add, for he, she or it",verb,add,A2,She adds sugar to her tea.
+3579,cleared,past of clear,verb,clear,B1,He cleared the snow from the path.
+3582,promoted,past of promote; or moved up to a higher job,verb,promote,B2,She was promoted to manager last year.
+3584,flew,past of fly,verb,fly,A2,We flew to Rome last week.
+3586,sentenced,past of sentence; given a punishment by a judge,verb,sentence,C1,He was sentenced to ten years in prison.
+3590,travelling,present participle of travel,verb,travel,A2,We are travelling around Europe this summer.
+3593,addressed,past of address,verb,address,B2,The letter was addressed to my father.
+3596,obtain,"to get something, often with effort",verb,,B2,You must obtain a visa before you travel.
+3598,stopping,present participle of stop,verb,stop,A2,The train is stopping at every station.
+3601,occurs,"present of occur, for he, she or it",verb,occur,B2,The problem occurs when it rains.
+3604,investigating,present participle of investigate,verb,investigate,B2,Police are investigating the crime.
+3606,contribute,"to give money, help or ideas toward something",verb,,B2,Everyone should contribute to the cost.
+3607,packed,past of pack; or very crowded,verb,pack,B1,She packed her suitcase last night.
+3609,boost,to increase or improve something,"verb, noun",,B2,The news should boost sales.
+3611,volunteer,someone who works without being paid,"noun, verb",,B1,She works as a volunteer at the hospital.
+3616,arriving,present participle of arrive,verb,arrive,A2,Guests are arriving at the hotel now.
+3617,depend,to be decided by something else; or to rely on,verb,,B1,Our plans depend on the weather.
+3618,punch,to hit hard with a closed hand,"verb, noun",,B2,He tried to punch the man.
+3620,blocked,past of block,verb,block,B1,A fallen tree blocked the road.
+3622,supports,"present of support, for he, she or it",verb,support,B1,She supports the local football team.
+3626,spy,a person who secretly gathers information about an enemy,"noun, verb",,B1,He worked as a spy during the war.
+3627,failing,present participle of fail,verb,fail,B2,The business is failing after a bad year.
+3628,trace,to find where something came from or went,"verb, noun",,B2,The police could not trace the call.
+3629,deny,to say that something is not true,verb,,B2,He continues to deny the charges.
+3632,swim,to move through water using arms and legs,verb,,A1,Can you swim?
+3633,pump,a machine that pushes liquid or air,"noun, verb",,B2,We need a pump for the bike tyres.
+3636,orbit,the curved path of one body travelling around another,"noun, verb",,C1,The satellite is in orbit around the earth.
+3637,generate,to produce or create something,verb,,B2,The wind farm will generate electricity.
+3640,bite,to cut into something with the teeth,"verb, noun",,B1,Does your dog bite?
+3642,indicated,past of indicate,verb,indicate,B2,The report indicated a rise in crime.
+3643,convince,to make someone believe or agree,verb,,B2,I tried to convince him to come.
+3644,traded,past of trade,verb,trade,B2,The two countries traded goods for centuries.
+3646,communicate,to share information or feelings with others,verb,,B2,We communicate mostly by email.
+3654,approached,past of approach,verb,approach,B2,A stranger approached me in the street.
+3655,delayed,past of delay,verb,delay,B1,Our flight was delayed by two hours.
+3656,encounter,to meet or face something unexpectedly,"verb, noun",,C1,We may encounter some problems.
+3658,refuse,to say you will not do or accept something,verb,,B1,I refuse to answer that question.
+3659,frozen,turned to ice; past participle of freeze,"adjective, verb",freeze,A2,The lake was frozen all winter.
+3664,dig,to make a hole in the ground,verb,,B1,The dog likes to dig in the garden.
+3667,contributed,past of contribute,verb,contribute,B2,Everyone contributed to the gift.
+3678,secured,past of secure,verb,secure,C1,She secured a place at university.
+3680,answered,past of answer,verb,answer,A1,She answered all the questions.
+3684,tracking,present participle of track,verb,track,C1,The app is tracking your location.
+3686,aimed,past of aim,verb,aim,B2,The course is aimed at beginners.
+3694,gotta,an informal spoken form of have got to,verb,,B2,I gotta go now.
+3695,burns,"present of burn, for he, she or it",verb,burn,B1,Dry wood burns easily.
+3697,belongs,"present of belong, for he, she or it",verb,belong,A2,This book belongs to my sister.
+3698,advised,told someone what you think they should do,verb,,B2,The doctor advised me to rest.
+3699,emerged,came out or appeared from somewhere hidden,verb,,C1,A man emerged from the shadows.
+3700,cruise,a holiday on a large ship visiting several places,"noun, verb",,B2,They went on a cruise around the islands.
+3703,knocked,past of knock,verb,knock,B1,Someone knocked on the door.
+3706,tune,a series of musical notes that is pleasant to hear,"noun, verb",,B2,She hummed a happy tune.
+3708,stepped,past of step,verb,step,B1,She stepped into the room.
+3717,repeated,past of repeat,verb,repeat,B1,She repeated the question.
+3719,beaten,past participle of beat,verb,beat,B1,Our team was beaten in the final.
+3720,attempting,present participle of attempt,verb,attempt,B2,He is attempting to climb Everest.
+3732,containing,present participle of contain,verb,contain,B2,She found a box containing old letters.
+3734,attract,to make people want to come or look,verb,,B2,The beach will attract many tourists.
+3736,feeding,present participle of feed,verb,feed,B1,She is feeding the baby.
+3737,panic,sudden strong fear that stops clear thinking,"noun, verb",,B2,There was panic when the fire started.
+3742,relax,to rest and stop worrying,verb,,A2,Sit down and relax.
+3749,trusted,past of trust; or relied on as honest,verb,trust,B1,I have always trusted my sister.
+3751,managing,present participle of manage,verb,manage,B2,She is managing a team of ten.
+3752,defending,present participle of defend,verb,defend,B2,The army is defending the city.
+3758,chat,"to talk in a friendly, informal way","verb, noun",,A2,We chat on the phone every evening.
+3763,describes,"present of describe, for he, she or it",verb,describe,A2,The book describes life in Victorian London.
+3767,sustained,continuing for a long time without stopping,"adjective, verb",,C1,The company has seen sustained growth.
+3769,visits,"present of visit, for he, she or it",verb,visit,A2,She visits her grandmother every Sunday.
+3778,proceed,"to go on, or move forward, to the next step or place",verb,,C1,Please proceed to the exit.
+3780,kills,"present of kill, for he, she or it",verb,kill,B1,Smoking kills.
+3782,enjoying,present participle of enjoy,verb,enjoy,A2,Are you enjoying the party?
+3783,cancelled,past of cancel,verb,cancel,B1,The concert was cancelled because of rain.
+3786,eaten,past participle of eat,verb,eat,A1,Have you eaten yet?
+3789,ignore,to pay no attention to something or someone,verb,,B1,Just ignore him.
+3790,cure,a medicine or treatment that makes an illness go away,"noun, verb",,B2,There is still no cure for the common cold.
+3791,indicates,"present of indicate, for he, she or it",verb,indicate,B2,The data indicates a rise in prices.
+3794,targeted,past of target,verb,target,C1,The ads are targeted at young people.
+3797,attending,present participle of attend,verb,attend,B2,She is attending a conference in Berlin.
+3798,handled,past of handle,verb,handle,B2,She handled the situation very well.
+3799,trap,a device or trick for catching an animal or person,"noun, verb",,B2,The mouse was caught in a trap.
+3821,preserve,to keep something safe or in good condition,verb,,B2,We must preserve the forests.
+3828,define,to say exactly what something means,verb,,B2,How would you define success?
+3831,generated,past of generate,verb,generate,B2,The project generated a lot of interest.
+3832,crack,a thin line where something has broken but not split apart,"noun, verb",,B2,There is a crack in the window.
+3842,lasted,past of last,verb,last,B1,The meeting lasted three hours.
+3846,finishing,present participle of finish,verb,finish,A2,She is finishing her homework.
+3847,celebrating,present participle of celebrate,verb,celebrate,A2,We are celebrating our anniversary.
+3848,compromise,an agreement where each side gives up something,"noun, verb",,B2,They finally reached a compromise.
+3852,accompanied,gone somewhere together with someone,verb,,B2,Children must be accompanied by an adult.
+3859,jumped,past of jump,verb,jump,A2,The cat jumped onto the table.
+3863,reads,"present of read, for he, she or it",verb,read,A1,She reads a book every week.
+3869,arguing,present participle of argue,verb,argue,B1,"Stop arguing, you two!"
+3878,forcing,present participle of force,verb,force,B2,The rain is forcing us to stay inside.
+3885,associate,to connect something with something else in your mind,"verb, noun",,B2,I associate that song with my childhood.
+3887,constructed,"built, put together from parts",verb,,B2,The bridge was constructed in 1890.
+3888,converted,past of convert,verb,convert,B2,They converted the barn into a house.
+3891,retreat,to move back away from danger or an enemy,"verb, noun",,C1,The army was forced to retreat.
+3892,click,to press a button on a computer mouse,"verb, noun",,A2,Click here to download the file.
+3896,resolve,to find an answer to a problem or end an argument,verb,,C1,We need to resolve this problem quickly.
+3905,surrender,to stop fighting and admit defeat,"verb, noun",,C1,The soldiers refused to surrender.
+3906,ignored,past of ignore,verb,ignore,B1,She ignored my advice.
+3907,backed,past of back; or supported,verb,back,B2,The plan is backed by the government.
+3912,questioned,past of question,verb,question,B2,Police questioned the suspect for hours.
+3914,stays,"present of stay, for he, she or it",verb,stay,A2,He stays at home on Sundays.
+3927,wash,to clean something with water,verb,,A1,Wash your hands before dinner.
+3933,spotted,past of spot,verb,spot,B2,I spotted her in the crowd.
+3943,triple,to become or make three times as much,"verb, adjective",,C1,Sales could triple next year.
+3945,dealt,past of deal,verb,deal,B2,She dealt with the problem quickly.
+3950,traveled,"past of travel, American spelling",verb,travel,A2,We traveled across the country by train.
+3970,monitoring,present participle of monitor,verb,monitor,C1,Doctors are monitoring her condition.
+3972,competing,present participle of compete,verb,compete,B2,Three teams are competing for the cup.
+3975,pin,a thin piece of metal with a sharp point for fastening,"noun, verb",,B2,She fixed the badge with a pin.
+3976,reign,the period when a king or queen rules,"noun, verb",,C1,The queen's reign lasted sixty years.
+3977,evolved,developed gradually over time,verb,,B2,The company has evolved over the years.
+3979,laughs,"present of laugh, for he, she or it",verb,laugh,A2,He laughs at all my jokes.
+3983,restored,past of restore,verb,restore,B2,The old church has been restored.
+3985,stored,past of store,verb,store,B1,The files are stored on the computer.
+3989,assuming,present participle of assume; or if it is true that,verb,assume,C1,"Assuming the weather is good, we'll go."
+3992,grows,"present of grow, for he, she or it",verb,grow,A2,The tree grows very fast.
+3994,raid,a sudden surprise attack or police search,"noun, verb",,C1,Police carried out a raid on the house.
+4000,inform,to tell someone facts officially,verb,,B1,Please inform us of any changes.
+4013,witnessed,past of witness,verb,witness,B2,She witnessed the accident.
+4020,choosing,present participle of choose,verb,choose,A2,She is choosing a dress for the party.
+4021,featuring,present participle of feature,verb,feature,B2,They released an album featuring three singers.
+4029,scoring,present participle of score,verb,score,B1,He is scoring a lot of goals this season.
+4036,submitted,past of submit,verb,submit,B2,She submitted her report on time.
+4044,jumping,present participle of jump,verb,jump,A2,The children are jumping on the bed.
+4051,arrives,"present of arrive, for he, she or it",verb,arrive,A1,The train arrives at six.
+4053,fuck,a very rude swear word showing anger,"interjection, verb",,C1,"Oh fuck, I forgot my keys!"
+4055,expanding,present participle of expand,verb,expand,B2,The company is expanding fast.
+4057,hosts,"present of host, for he, she or it",verb,host,B2,The city hosts the festival every year.
+4072,improving,present participle of improve,verb,improve,B1,Her English is improving quickly.
+4077,collapsed,past of collapse,verb,collapse,B2,The old bridge collapsed in the storm.
+4079,wanna,an informal way of saying want to,verb,,B1,I wanna go home now.
+4084,reducing,present participle of reduce,verb,reduce,B1,We are reducing our energy use.
+4088,measured,past of measure,verb,measure,B1,She measured the room carefully.
+4090,sends,"present of send, for he, she or it",verb,send,A1,She sends her love.
+4093,waited,past of wait,verb,wait,A1,We waited for an hour.
+4099,printed,past of print,verb,print,A2,I printed the tickets at home.
+4101,charging,present participle of charge,verb,charge,B1,My phone is charging.
+4106,reveals,"present of reveal, for he, she or it",verb,reveal,B2,The report reveals serious problems.
+4111,screaming,"crying out loudly in fear, pain or anger",verb,,B1,The baby was screaming all night.
+4113,regret,to feel sorry about something you did,"verb, noun",,B1,I regret saying that to her.
+4115,compare,to look at how two things are alike or different,verb,,A2,Compare the two prices before you buy.
+4124,tear,a drop of water from the eye; or to rip,"noun, verb",,B1,A tear rolled down her cheek.
+4133,invented,created something new for the first time,verb,,B1,Who invented the telephone?
+4135,remind,to make someone remember,verb,,B1,Remind me to call her later.
+4137,demanded,past of demand,verb,demand,B2,The workers demanded better pay.
+4139,stealing,present participle of steal,verb,steal,B1,He was caught stealing a car.
+4145,pointing,present participle of point,verb,point,A2,She was pointing at the sky.
+4147,predict,to say what will happen before it does,verb,,B1,Nobody can predict the future.
+4148,composed,wrote a piece of music,verb,,B2,Mozart composed his first symphony as a child.
+4152,graduated,past of graduate,verb,graduate,B1,She graduated from university last year.
+4155,succeeded,past of succeed,verb,succeed,B1,She finally succeeded in passing the test.
+4157,shake,to move quickly up and down or from side to side,verb,,B1,Shake the bottle before use.
+4165,filmed,past of film,verb,film,B1,The movie was filmed in Ireland.
+4166,hung,past of hang,verb,hang,B1,She hung her coat on the hook.
+4167,floating,resting on water or air without sinking,verb,,B1,Leaves were floating on the water.
+4170,eliminate,to remove completely,verb,,B2,We must eliminate all errors.
+4171,treating,present participle of treat,verb,treat,B1,Doctors are treating the injured.
+4173,influenced,past of influence,verb,influence,B2,His music influenced many young bands.
+4182,distributed,shared out or delivered to many people,verb,,B2,Food was distributed to the villagers.
+4186,dive,to jump head first into water,"verb, noun",,B1,He likes to dive into the pool.
+4188,filing,present participle of file,verb,file,C1,The company is filing for bankruptcy.
+4190,wrapped,covered with paper or cloth,verb,,B1,She wrapped the present in red paper.
+4193,sue,to take someone to court to claim money,verb,,C1,They plan to sue the company.
+4197,predicted,past of predict,verb,predict,B1,Experts predicted a hot summer.
+4200,invest,to put money into something to make a profit,verb,,B2,He wants to invest in property.
+4206,seized,"took hold of suddenly, or by force",verb,,C1,Police seized the drugs at the border.
+4207,delivering,present participle of deliver,verb,deliver,B1,He is delivering pizzas tonight.
+4214,exhibit,to show publicly in a museum or gallery,"verb, noun",,B2,The museum will exhibit her paintings.
+4220,maintaining,present participle of maintain,verb,maintain,B2,Maintaining an old house is expensive.
+4224,filling,present participle of fill,verb,fill,B1,She is filling the bottles with water.
+4227,updated,past of update,verb,update,B1,I updated the app yesterday.
+4230,forgive,to stop being angry with someone who did wrong,verb,,B1,Please forgive me for being late.
+4232,announce,to tell people something officially,verb,,B1,They will announce the winner tonight.
+4233,bleeding,losing blood from a wound,verb,,B1,His nose was bleeding.
+4237,swear,to promise seriously; or to use rude words,verb,,B2,I swear I did not take it.
+4238,resist,"to fight against, or say no to",verb,,B2,I could not resist another piece of cake.
+4242,owe,to need to pay back money to someone,verb,,B1,I owe you ten euros.
+4244,invite,to ask someone to come to an event,verb,,A2,We want to invite you to dinner.
+4245,slip,to slide by accident and lose your balance,verb,,B2,Be careful not to slip on the ice.
+4248,cooked,past of cook,verb,cook,A2,She cooked a lovely meal.
+4249,regarded,past participle of regard,verb,regard,B2,She is regarded as a great writer.
+4257,transform,to change completely,verb,,B2,The new park will transform the area.
+4261,collecting,present participle of collect,verb,collect,B1,He is collecting money for charity.
+4271,guaranteed,past participle of guarantee,verb,guarantee,B2,Success is not guaranteed.
+4272,quote,to repeat someone's exact words,"verb, noun",,B2,Can I quote you on that?
+4274,burst,to break open suddenly,verb,,B2,The balloon burst with a loud bang.
+4275,crashed,past of crash,verb,crash,B1,The car crashed into a tree.
+4277,reaches,"present of reach, for he, she or it",verb,reach,B1,The road reaches the coast after ten miles.
+4286,believing,present participle of believe,verb,believe,B1,She keeps believing in him.
+4287,hurry,to move or act quickly,"verb, noun",,A2,Hurry or we will miss the bus.
+4289,assured,told firmly that something is true,verb,,C1,They assured us that the water was safe.
+4307,sits,"present of sit, for he, she or it",verb,sit,A1,The cat sits by the window.
+4321,worship,to show love and respect to God,"verb, noun",,C1,They worship in the old church.
+4322,recommend,to suggest something as good,verb,,B1,Can you recommend a good hotel?
+4326,embrace,to hold someone close in your arms; or to accept eagerly,verb,,C1,She ran to embrace her son.
+4335,breathe,to take air into the lungs and let it out,verb,,B1,Breathe in slowly through your nose.
+4336,viewed,past participle of view,verb,view,B2,The house is best viewed from the garden.
+4337,consists,is made up of parts or members,verb,,B2,The team consists of five people.
+4346,demonstrate,to show clearly how something works,verb,,B2,Let me demonstrate how it works.
+4349,surviving,present participle of survive,verb,survive,B2,He is the only surviving member of the band.
+4352,focusing,present participle of focus,verb,focus,B2,We are focusing on the main problem.
+4356,discussing,present participle of discuss,verb,discuss,B1,We were discussing the plan.
+4367,lets,"present of let, for he, she or it",verb,let,A2,My mother lets me stay up late.
+4369,spreading,present participle of spread,verb,spread,B2,The fire is spreading quickly.
+4371,permitted,past participle of permit,verb,permit,B2,Smoking is not permitted here.
+4372,struggled,past of struggle,verb,struggle,B2,She struggled to open the jar.
+4380,hop,"to jump in small steps, often on one foot",verb,,B2,The bird began to hop across the grass.
+4383,enable,to make something possible,verb,,B2,The money will enable us to buy a house.
+4388,withdraw,to take money out of an account; or to pull back,verb,,C1,I need to withdraw some cash.
+4390,explaining,present participle of explain,verb,explain,B1,Thanks for explaining it to me.
+4393,condemned,said publicly that something is very wrong,verb,,C1,Leaders condemned the attack.
+4395,removing,present participle of remove,verb,remove,B2,He is removing the old paint.
+4397,produces,"present of produce, for he, she or it",verb,produce,B2,The factory produces cars.
+4398,refers,"present of refer, for he, she or it",verb,refer,B2,The word refers to a kind of fish.
+4400,honored,past participle of honor,verb,honor,B2,She was honored for her bravery.
+4404,praised,past of praise,verb,praise,B2,The teacher praised her work.
+4406,ruined,past of ruin,verb,ruin,B2,The rain ruined our picnic.
+4407,eliminated,past participle of eliminate,verb,eliminate,B2,Our team was eliminated in the first round.
+4411,dare,to be brave enough to do something,verb,,B2,I did not dare to tell him.
+4413,dominated,"controlled, or had the most power over",verb,,C1,One team dominated the whole game.
+4419,disappear,to go out of sight,verb,,B1,The sun began to disappear behind the hills.
+4421,cancel,to stop something planned from happening,verb,,A2,We had to cancel the trip.
+4422,transformed,past of transform,verb,transform,B2,The new owners transformed the house.
+4423,adopt,to take another's child as your own; or to start using,verb,,B2,They plan to adopt a child.
+4427,observe,to watch carefully; or to notice,verb,,B2,Scientists observe the birds every day.
+4428,contacted,past of contact,verb,contact,B1,She contacted the police at once.
+4432,resolved,found an answer to a problem or dispute,verb,,C1,The problem was resolved quickly.
+4437,react,to behave in response to something,verb,,B1,How did she react to the news?
+4439,travels,"present of travel, for he, she or it",verb,travel,A2,He travels a lot for work.
+4440,detect,to notice or discover something hidden,verb,,B2,The test can detect the disease early.
+4443,rolled,past of roll,verb,roll,B1,The ball rolled under the car.
+4452,wished,past of wish,verb,wish,B1,She wished him good luck.
+4453,affects,"present of affect, for he, she or it",verb,affect,B1,The disease affects the lungs.
+4455,invested,past of invest,verb,invest,B2,She invested all her savings in the shop.
+4458,nominated,officially put forward for a prize or job,verb,,C1,She was nominated for an Oscar.
+4459,reflected,past of reflect,verb,reflect,B2,The lake reflected the mountains.
+4464,snap,to break suddenly with a sharp sound,verb,,C1,I heard the dry branch snap.
+4465,replied,past of reply,verb,reply,B1,He replied to my email at once.
+4471,touching,present participle of touch,verb,touch,B1,Stop touching your face.
+4473,operates,"present of operate, for he, she or it",verb,operate,B2,The company operates in ten countries.
+4478,acknowledged,admitted that something is true,verb,,C1,He acknowledged his mistake.
+4480,wondering,present participle of wonder,verb,wonder,B1,I was wondering if you could help me.
+4483,demonstrated,past of demonstrate,verb,demonstrate,B2,The study demonstrated the risks clearly.
+4487,planted,past of plant,verb,plant,B1,We planted roses in the garden.
+4489,challenged,past of challenge,verb,challenge,B2,He challenged me to a game of chess.
+4491,forgot,past of forget,verb,forget,A1,I forgot my keys.
+4493,ate,past of eat,verb,eat,A1,We ate pasta for dinner.
+4498,connecting,present participle of connect,verb,connect,B1,We are connecting the new printer.
+4499,feared,past of fear,verb,fear,B2,She feared the worst.
+4502,decides,"present of decide, for he, she or it",verb,decide,A2,She decides everything herself.
+4504,switched,past of switch,verb,switch,B1,She switched off the light.
+4512,appearing,present participle of appear,verb,appear,B1,She is appearing in a new play.
+4521,twist,to turn something round; or an unexpected change,"verb, noun",,B2,Twist the lid to open it.
+4522,rushed,past of rush,verb,rush,B1,She rushed to the station.
+4526,climbing,present participle of climb,verb,climb,A2,They are climbing the mountain.
+4527,destroying,present participle of destroy,verb,destroy,B1,The storm is destroying the crops.
+4530,figured,past of figure,verb,figure,B2,I figured you would be late.
+4540,resigned,gave up a job or position officially,verb,,B2,The minister resigned last week.
+4547,realised,became aware of something,verb,,B1,I realised I had lost my keys.
+4555,sealed,past of seal,verb,seal,B2,She sealed the envelope.
+4559,translated,put into another language,verb,,B1,The book was translated into French.
+4561,halt,a stop; or to stop,"noun, verb",,C1,The train came to a halt.
+4565,organised,arranged or planned,"verb, adjective",,B1,She organised a party for him.
+4567,warn,to tell someone about a danger,verb,,B1,I must warn you about the dog.
+4579,ruin,to spoil or destroy something completely,"verb, noun",,B2,The rain will ruin our picnic.
+4583,submit,to hand in for judgement; or to give in,verb,,B2,Please submit your work by Friday.
+4592,shouting,speaking or calling out very loudly,verb,,B1,Stop shouting at me!
+4594,fancy,expensive and decorated; or to want something,"adjective, verb",,B1,We ate at a fancy restaurant.
+4604,beats,"present of beat, for he, she or it",verb,beat,B1,My heart beats faster when I see her.
+4609,sail,to travel on water by boat; or a cloth catching the wind,"verb, noun",,B1,We plan to sail around the island.
+4616,hosted,past of host,verb,host,B2,The city hosted the Olympic Games.
+4617,enhance,to improve the quality or value of,verb,,C1,Good lighting will enhance the room.
+4619,tackle,to deal with a difficult problem; or to try to take the ball,"verb, noun",,B2,We must tackle this problem now.
+4622,modified,changed in a small way,"verb, adjective",,B2,The design was modified slightly.
+4623,pose,to create a problem or threat; or to sit for a photo,"verb, noun",,B2,The storm could pose a danger.
+4626,solved,past of solve,verb,solve,A2,The police solved the mystery.
+4631,recalled,past of recall,verb,recall,B2,She recalled her first day at school.
+4632,reply,an answer; or to answer,"noun, verb",,B1,I am still waiting for a reply.
+4633,flows,"present of flow, for he, she or it",verb,flow,B1,The river flows into the sea.
+4639,retain,to keep or continue to have,verb,,C1,They want to retain their best players.
+4643,approve,"to think well of, or to accept officially",verb,,B1,My parents did not approve of him.
+4648,describing,present participle of describe,verb,describe,B1,She is describing the man she saw.
+4649,travelled,past of travel,verb,travel,A2,We travelled across Europe by train.
+4650,freeze,"to turn to ice, or become very cold",verb,,B1,Water will freeze at zero degrees.
+4660,blamed,past of blame,verb,blame,B1,He blamed me for the accident.
+4664,recognised,past of recognise,verb,recognise,B1,I recognised her voice at once.
+4666,harvest,"the gathering of crops, or the crops gathered","noun, verb",,B2,The farmers gathered the harvest.
+4667,declare,to announce officially,verb,,B2,They will declare the winner tonight.
+4670,divide,to split into parts,verb,,B1,Divide the cake into eight pieces.
+4683,vary,"to be different, or to change",verb,,B2,Prices vary from shop to shop.
+4686,integrated,combined into one working whole,"adjective, verb",,C1,We need an integrated transport system.
+4688,lit,past of light,verb,light,B1,She lit a candle.
+4690,deployed,sent soldiers or equipment into action,verb,,C1,More troops were deployed to the border.
+4692,purchasing,present participle of purchase,verb,purchase,B2,We are purchasing a new car.
+4698,strain,pressure or worry; or to push too hard,"noun, verb",,C1,He was under a lot of strain.
+4709,pays,"present of pay, for he, she or it",verb,pay,A2,He pays the rent every month.
+4719,detected,past of detect,verb,detect,B2,The test detected a problem.
+4720,transported,past of transport,verb,transport,B1,The goods were transported by ship.
+4729,urged,strongly advised or pressed someone,verb,,C1,She urged him to see a doctor.
+4730,retire,"to stop working, usually because of age",verb,,B1,My father wants to retire next year.
+4732,publish,to print and sell a book or put it online,verb,,B1,They will publish her novel next year.
+4733,incorporated,included as a part of something larger,verb,,C1,Your ideas were incorporated into the plan.
+4744,possess,to own or have,verb,,B2,They possess great wealth.
+4745,placing,present participle of place,verb,place,B2,She is placing the books on the shelf.
+4750,releases,"present of release, for he, she or it",verb,release,B2,The band releases a new album in May.
+4753,experiencing,present participle of experience,verb,experience,B2,We are experiencing some delays.
+4754,fails,"present of fail, for he, she or it",verb,fail,B1,"If the plan fails, we try again."
+4760,adjust,to change slightly to make better,verb,,B2,You can adjust the height of the chair.
+4763,gaining,present participle of gain,verb,gain,B2,The idea is gaining support.
+4773,examine,to look at closely and carefully,verb,,B1,The doctor will examine you now.
+4776,avoiding,present participle of avoid,verb,avoid,B1,She is avoiding me.
+4777,rushing,present participle of rush,verb,rush,B1,Stop rushing and take your time.
+4778,blowing,present participle of blow,verb,blow,B1,A cold wind is blowing.
+4779,rises,"present of rise, for he, she or it",verb,rise,B1,The sun rises in the east.
+4782,negotiate,to discuss to reach an agreement,verb,,B2,They agreed to negotiate a new deal.
+4785,ski,to slide over snow on long boards,"verb, noun",,A2,We learned to ski in the Alps.
+4786,lowered,past of lower,verb,lower,B2,She lowered her voice.
+4789,forming,present participle of form,verb,form,B2,A queue is forming outside.
+4791,scattered,spread over a wide area,"adjective, verb",,B2,Toys were scattered across the floor.
+4800,abandon,"to leave behind forever, or to give up",verb,,B2,They had to abandon the car.
+4802,doubled,past of double,verb,double,B1,The price has doubled in a year.
+4805,controlling,present participle of control,verb,control,B2,Who is controlling the money?
+4806,accepting,present participle of accept,verb,accept,B1,They are not accepting new members.
+4807,loses,"present of lose, for he, she or it",verb,lose,A2,He always loses his keys.
+4810,sang,past of sing,verb,sing,A1,She sang a song for us.
+4828,intend,to plan or mean to do something,verb,,B1,I intend to finish it today.
+4830,reserved,past of reserve,verb,reserve,B1,We reserved a table for two.
+4833,displayed,past of display,verb,display,B2,The paintings are displayed in the hall.
+4834,receives,"present of receive, for he, she or it",verb,receive,B1,She receives many letters.
+4837,punished,made to suffer for doing wrong,verb,,B1,He was punished for lying.
+4838,shaped,past of shape,verb,shape,B2,The pool is shaped like a heart.
+4842,stating,present participle of state,verb,state,C1,He left without stating his reasons.
+4846,avoided,past of avoid,verb,avoid,B1,We avoided the busy roads.
+4850,implement,to put a plan or decision into action,verb,,C1,The plan will be hard to implement.
+4854,dragged,past of drag,verb,drag,B2,He dragged the box across the floor.
+4857,recognise,to know someone or something seen before,verb,,B1,I did not recognise you!
+4858,kidnapped,taken away by force and held prisoner,verb,,C1,The businessman was kidnapped last year.
+4859,counted,past of count,verb,count,A2,She counted the money twice.
+4866,concentrate,to give all your attention to something,verb,,B1,I cannot concentrate with this noise.
+4867,promoting,present participle of promote,verb,promote,B2,She is promoting her new book.
+4871,curse,magic words meant to bring bad luck; or to swear,"noun, verb",,C1,The witch put a curse on him.
+4876,adapted,changed to suit a new use or situation,verb,,B2,The novel was adapted for television.
+4877,probe,a careful official enquiry; or to investigate,"noun, verb",,C1,Police launched a probe into the deaths.
+4883,seeks,"present of seek, for he, she or it",verb,seek,C1,She seeks advice from her mother.
+4884,behave,"to act in a particular way, or act well",verb,,B1,Please behave yourself!
+4885,questioning,present participle of question,verb,question,B2,The police are questioning two men.
+4887,advocate,a person who publicly supports an idea,"noun, verb",,C1,She is a strong advocate of reform.
+4888,conducting,present participle of conduct,verb,conduct,C1,They are conducting a survey.
+4890,locate,to find the exact position of,verb,,B2,We could not locate the problem.
+4896,applying,present participle of apply,verb,apply,B1,She is applying for a new job.
+4897,replacing,present participle of replace,verb,replace,B1,They are replacing the old windows.
+4908,addressing,present participle of address,verb,address,B2,The government is addressing the problem.
+4911,pronounced,said aloud with particular sounds,verb,,B2,How is this word pronounced?
+4912,starring,present participle of star,verb,star,B2,It is a film starring Tom Hanks.
+4913,combine,to join or mix together,verb,,B1,Combine the eggs and the flour.
+4914,blown,past participle of blow,verb,blow,B1,The roof was blown off in the storm.
+4916,fits,"present of fit, for he, she or it",verb,fit,A2,This key fits the lock.
+4926,earning,present participle of earn,verb,earn,B1,She is earning more money now.
+4933,initiated,started or caused to begin,verb,,C1,She initiated the project in 2010.
+4936,rolls,"present of roll, for he, she or it",verb,roll,B1,The ball rolls down the hill.
+4937,diagnosed,identified as having a particular illness,verb,,C1,She was diagnosed with diabetes.
+4940,export,a product sold to another country,"noun, verb",,B2,Coffee is the main export.
+4945,catching,present participle of catch,verb,catch,A2,He is catching the early train.
+4947,sink,a basin with taps for washing; or to go down under water,"noun, verb",,B1,The dishes are in the sink.
+4952,encountered,past of encounter,verb,encounter,C1,We encountered some problems.
+4953,torn,past participle of tear,verb,tear,B2,My jacket is torn.
+4956,donated,gave something to a charity or good cause,verb,,B2,She donated money to the hospital.
+4963,execute,to carry out a plan; or to kill as a legal punishment,verb,,C1,They will execute the plan next week.
+4964,welcomed,past of welcome,verb,welcome,B1,They welcomed us warmly.
+4966,defended,past of defend,verb,defend,B2,She defended her decision.
+4975,alternate,every second one; or to take turns,"adjective, verb",,C1,We meet on alternate Mondays.
+4977,belonged,past of belong,verb,belong,B1,This house belonged to my grandfather.
+4988,deserves,"present of deserve, for he, she or it",verb,deserve,B1,She deserves a rest.
+4991,upgrade,to improve to a newer or better version,"verb, noun",,B2,I need to upgrade my computer.
+4998,crushed,pressed so hard that it broke or lost shape,verb,,B2,The car was crushed by a tree.
