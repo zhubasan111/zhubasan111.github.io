@@ -1110,6 +1110,7 @@
   let lastPongAt = 0;
   let failoverInProgress = false;
   let intentionalLeave = false;
+  let connectionGen = 0;
 
   let stateCallback = null;
   let disconnectCallback = null;
@@ -1129,6 +1130,7 @@
   }
 
   function cleanup() {
+    connectionGen += 1;
     stopHeartbeat();
     for (const conn of hostConns.values()) {
       try { conn.close(); } catch (_) {}
@@ -1147,6 +1149,17 @@
     guestSession = null;
     latestBackup = null;
     failoverInProgress = false;
+  }
+
+  function keepSignalingAlive(peer) {
+    peer.on('disconnected', () => {
+      if (peer.destroyed || activePeer !== peer) return;
+      setTimeout(() => {
+        if (!peer.destroyed && peer.disconnected && activePeer === peer) {
+          try { peer.reconnect(); } catch (_) {}
+        }
+      }, 1000);
+    });
   }
 
   function broadcastHostRoom() {
@@ -1362,7 +1375,7 @@
     });
   }
 
-  function openPeerWithId(peerId) {
+  function openPeerWithId(peerId, timeoutMs = 15000) {
     return new Promise((resolve, reject) => {
       if (typeof global.Peer === 'undefined') {
         const err = new Error('p2p_unavailable');
@@ -1383,7 +1396,7 @@
           err.code = 'p2p_timeout';
           reject(err);
         }
-      }, 10000);
+      }, timeoutMs);
 
       peer.on('open', () => {
         if (settled) return;
@@ -1462,6 +1475,7 @@
 
     activePeer = peer;
     role = 'host';
+    keepSignalingAlive(peer);
     attachHostPeerListeners(peer);
 
     return {
@@ -1536,40 +1550,45 @@
     }
   }
 
-  function connectAndHandshake(targetPeerId, handshakeMsg, timeoutMs = 8000) {
-    return new Promise(async (resolve, reject) => {
-      let peer = null;
+  function handshakeOnPeer(peer, targetPeerId, handshakeMsg, timeoutMs = 14000) {
+    return new Promise((resolve, reject) => {
       let settled = false;
+      const conn = peer.connect(targetPeerId, { reliable: true });
+
+      const detachPeerErr = () => {
+        if (typeof peer.off === 'function') {
+          try { peer.off('error', onPeerError); } catch (_) {}
+        }
+      };
+
       const fail = (code) => {
         if (settled) return;
         settled = true;
         clearTimeout(timer);
-        if (peer) {
-          try { peer.destroy(); } catch (_) {}
-        }
+        detachPeerErr();
+        try { conn.close(); } catch (_) {}
         const e = new Error(code);
         e.code = code;
         reject(e);
       };
 
-      const timer = setTimeout(() => fail('room_not_found'), timeoutMs);
+      const onPeerError = (err) => {
+        if (settled) return;
+        const type = err && err.type;
+        if (type === 'peer-unavailable') {
+          fail('room_not_found');
+        } else if (type) {
+          fail('p2p_failed');
+        }
+      };
 
-      try {
-        peer = await openPeerWithId(null);
-      } catch (err) {
-        fail(err.code || 'p2p_failed');
-        return;
-      }
+      const timer = setTimeout(() => fail('p2p_connect_timeout'), timeoutMs);
 
-      if (settled) {
-        try { peer.destroy(); } catch (_) {}
-        return;
-      }
-
-      const conn = peer.connect(targetPeerId, { reliable: true });
+      peer.on('error', onPeerError);
 
       conn.on('open', () => {
-        try { conn.send(handshakeMsg); } catch (_) { fail('room_not_found'); }
+        if (settled) return;
+        try { conn.send(handshakeMsg); } catch (_) { fail('p2p_connect_timeout'); }
       });
 
       conn.on('data', (msg) => {
@@ -1581,38 +1600,67 @@
         if (msg.type === 'joined' || msg.type === 'rejoined') {
           settled = true;
           clearTimeout(timer);
-          resolve({ peer, conn, msg });
+          detachPeerErr();
+          resolve({ conn, msg });
         }
       });
 
       conn.on('close', () => {
-        if (!settled) fail('room_not_found');
+        if (!settled) fail('p2p_connect_timeout');
       });
-      conn.on('error', () => {
-        if (!settled) fail('room_not_found');
-      });
-      peer.on('error', (err) => {
+      conn.on('error', (err) => {
         if (!settled) {
-          fail(err && err.type === 'peer-unavailable' ? 'room_not_found' : 'p2p_failed');
+          fail(err && err.type === 'peer-unavailable' ? 'room_not_found' : 'p2p_connect_timeout');
         }
       });
     });
   }
 
+  async function connectAndHandshake(targetPeerId, handshakeMsg, timeoutMs = 14000) {
+    const peer = await openPeerWithId(null, 15000);
+    try {
+      const { conn, msg } = await handshakeOnPeer(peer, targetPeerId, handshakeMsg, timeoutMs);
+      return { peer, conn, msg };
+    } catch (err) {
+      try { peer.destroy(); } catch (_) {}
+      throw err;
+    }
+  }
+
   async function joinRoom(code, { playerName, startEpoch = 0 }) {
     intentionalLeave = false;
     cleanup();
-    // Try startEpoch first; if unavailable, probe next 2 epochs in case lobby already failed over
+    const myGen = connectionGen;
+
+    // Open ONE PeerJS signaling session, then connect to startEpoch (and only probe
+    // subsequent failover epochs if signaling explicitly reports peer-unavailable).
+    const peer = await openPeerWithId(null, 15000);
+    if (myGen !== connectionGen) {
+      try { peer.destroy(); } catch (_) {}
+      throw Object.assign(new Error('cancelled'), { code: 'cancelled' });
+    }
+
     let lastErr = null;
     for (let ep = startEpoch; ep <= startEpoch + 2; ep++) {
+      if (myGen !== connectionGen) {
+        try { peer.destroy(); } catch (_) {}
+        throw Object.assign(new Error('cancelled'), { code: 'cancelled' });
+      }
       try {
-        const { peer, conn, msg } = await connectAndHandshake(
+        const { conn, msg } = await handshakeOnPeer(
+          peer,
           peerIdForEpoch(code, ep),
           { type: 'join', playerName },
-          ep === startEpoch ? 9000 : 4000
+          ep === startEpoch ? 14000 : 4500
         );
+        if (myGen !== connectionGen) {
+          try { conn.close(); } catch (_) {}
+          try { peer.destroy(); } catch (_) {}
+          throw Object.assign(new Error('cancelled'), { code: 'cancelled' });
+        }
         activePeer = peer;
         role = 'guest';
+        keepSignalingAlive(peer);
         guestSession = {
           roomCode: msg.roomCode,
           playerId: msg.playerId,
@@ -1630,15 +1678,28 @@
         };
       } catch (err) {
         lastErr = err;
-        if (err.code !== 'room_not_found') throw err;
+        // Only probe higher failover epochs when signaling explicitly says this epoch ID doesn't exist
+        if (err.code !== 'room_not_found') {
+          try { peer.destroy(); } catch (_) {}
+          throw err;
+        }
       }
     }
+    try { peer.destroy(); } catch (_) {}
     throw lastErr || Object.assign(new Error('room_not_found'), { code: 'room_not_found' });
   }
 
   async function rejoinRoom(code, playerId, token, startEpoch = 0) {
     intentionalLeave = false;
     cleanup();
+    const myGen = connectionGen;
+
+    const peer = await openPeerWithId(null, 12000);
+    if (myGen !== connectionGen) {
+      try { peer.destroy(); } catch (_) {}
+      throw Object.assign(new Error('cancelled'), { code: 'cancelled' });
+    }
+
     // Probe current epoch first (instant for guest refresh), then wait briefly and
     // probe subsequent epochs (catches an old host refreshing while failover promotes).
     const probePlan = [
@@ -1650,20 +1711,32 @@
     ];
     let lastErr = null;
     for (const step of probePlan) {
-      if (intentionalLeave) {
+      if (intentionalLeave || myGen !== connectionGen) {
+        try { peer.destroy(); } catch (_) {}
         throw Object.assign(new Error('cancelled'), { code: 'cancelled' });
       }
       if (step.delayMs > 0) {
         await new Promise((r) => setTimeout(r, step.delayMs));
       }
+      if (intentionalLeave || myGen !== connectionGen) {
+        try { peer.destroy(); } catch (_) {}
+        throw Object.assign(new Error('cancelled'), { code: 'cancelled' });
+      }
       try {
-        const { peer, conn, msg } = await connectAndHandshake(
+        const { conn, msg } = await handshakeOnPeer(
+          peer,
           peerIdForEpoch(code, step.ep),
           { type: 'rejoin', playerId, token },
-          4000
+          step.ep === startEpoch ? 6000 : 4000
         );
+        if (myGen !== connectionGen) {
+          try { conn.close(); } catch (_) {}
+          try { peer.destroy(); } catch (_) {}
+          throw Object.assign(new Error('cancelled'), { code: 'cancelled' });
+        }
         activePeer = peer;
         role = 'guest';
+        keepSignalingAlive(peer);
         guestSession = {
           roomCode: msg.roomCode,
           playerId: msg.playerId,
@@ -1681,9 +1754,13 @@
         };
       } catch (err) {
         lastErr = err;
-        if (err.code !== 'room_not_found') throw err;
+        if (err.code !== 'room_not_found' && err.code !== 'p2p_connect_timeout') {
+          try { peer.destroy(); } catch (_) {}
+          throw err;
+        }
       }
     }
+    try { peer.destroy(); } catch (_) {}
     throw lastErr || Object.assign(new Error('room_not_found'), { code: 'room_not_found' });
   }
 
@@ -1786,7 +1863,7 @@
           failoverCallback({ stage: 'promoting', candidateName: B.I18N.pickText(cand.name) });
         }
         try {
-          const newPeer = await openPeerWithId(targetPeerId);
+          const newPeer = await openPeerWithId(targetPeerId, 12000);
           hostRoom = restoreBackup(savedBackup, savedSession.playerId, targetEpoch);
           activePeer = newPeer;
           role = 'host';
@@ -1794,6 +1871,7 @@
           guestSession = null;
           latestBackup = null;
           failoverInProgress = false;
+          keepSignalingAlive(newPeer);
           attachHostPeerListeners(newPeer);
           if (failoverCallback) {
             failoverCallback({

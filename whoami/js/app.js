@@ -417,6 +417,7 @@
     if (code === 'game_already_started') return t('errGameStarted');
     if (code === 'room_full') return t('errRoomFull');
     if (code === 'p2p_unavailable') return t('errP2pUnavailable');
+    if (code === 'p2p_connect_timeout') return t('errP2pConnectTimeout');
     if (code === 'p2p_failed' || code === 'p2p_timeout') return t('errP2pFailed');
     return t('errNetwork');
   }
@@ -2751,6 +2752,7 @@
             saved.token,
             saved.epoch || 0
           );
+          if (appMode !== 'menu') return;
           saveSession({
             roomCode: data.roomCode,
             playerId: data.playerId,
@@ -2762,7 +2764,10 @@
           renderAll();
           showToast(t('toastP2pRejoined', formatRoomCode(data.roomCode)), 3800);
           return;
-        } catch (_) {}
+        } catch (err) {
+          if (err && err.code === 'cancelled') return;
+        }
+        if (appMode !== 'menu') return;
         saveSession(null);
       } else if (!USE_P2P) {
         try {
