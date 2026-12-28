@@ -253,6 +253,45 @@
       color: #fff;
     }
 
+    .verb-filter-wrap {
+      display: none;
+      align-items: center;
+      padding-left: 8px;
+      border-left: 1px solid var(--border);
+    }
+
+    .verb-filter-wrap.visible {
+      display: inline-flex;
+    }
+
+    .verb-base-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 750;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: all 0.12s ease;
+      white-space: nowrap;
+    }
+
+    .verb-base-btn:hover {
+      border-color: var(--primary);
+      color: var(--ink);
+    }
+
+    .verb-base-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
     /* Meta bar */
     .meta-bar {
       display: flex;
@@ -520,6 +559,18 @@
         <button class="level-btn" data-level="C1" type="button">C1</button>
         <button class="level-btn" data-level="C2" type="button">C2</button>
       </div>
+
+      <div class="verb-filter-wrap" id="verbFilterWrap">
+        <button
+          class="verb-base-btn"
+          id="verbBaseOnlyBtn"
+          type="button"
+          aria-pressed="false"
+          title="Hide inflected forms (past tense, -ing, -s) and show only base/original verb forms"
+        >
+          Original Form Only
+        </button>
+      </div>
     </section>
 
     <div class="meta-bar">
@@ -587,6 +638,7 @@
       let activeTab = 'noun';
       let searchQuery = '';
       let activeLevel = 'ALL';
+      let verbBaseOnly = false;
       let sortCol = 'rank';
       let sortDir = 'asc';
       let page = 1;
@@ -598,6 +650,8 @@
         searchInput: document.getElementById('searchInput'),
         clearSearchBtn: document.getElementById('clearSearchBtn'),
         levelFilters: document.getElementById('levelFilters'),
+        verbFilterWrap: document.getElementById('verbFilterWrap'),
+        verbBaseOnlyBtn: document.getElementById('verbBaseOnlyBtn'),
         resultSummary: document.getElementById('resultSummary'),
         pageSizeSelect: document.getElementById('pageSizeSelect'),
         tableBody: document.getElementById('tableBody'),
@@ -714,6 +768,7 @@
         const source = getActiveRows();
         const q = searchQuery.trim().toLowerCase();
         const filtered = source.filter((item) => {
+          if (activeTab === 'verb' && verbBaseOnly && item.origin) return false;
           if (activeLevel !== 'ALL' && item.level.toUpperCase() !== activeLevel) return false;
           if (q && !item._search.includes(q)) return false;
           return true;
@@ -762,6 +817,13 @@
         } else {
           els.downloadCsvBtn.style.display = 'none';
         }
+
+        // Verb base-form filter visibility
+        const isVerbTab = activeTab === 'verb';
+        els.verbFilterWrap.classList.toggle('visible', isVerbTab);
+        els.verbBaseOnlyBtn.classList.toggle('active', verbBaseOnly);
+        els.verbBaseOnlyBtn.setAttribute('aria-pressed', String(verbBaseOnly));
+        els.verbBaseOnlyBtn.textContent = verbBaseOnly ? '✓ Original Form Only' : 'Original Form Only';
       }
 
       function renderSortHeaders() {
@@ -789,8 +851,9 @@
           activeTab === 'all'
             ? 'All Combined'
             : (TABLES.find((t) => t.id === activeTab) || {}).label || activeTab;
+        const verbSuffix = activeTab === 'verb' && verbBaseOnly ? ' (original form only)' : '';
 
-        els.resultSummary.textContent = `Showing ${slice.length.toLocaleString()} of ${total.toLocaleString()} matching words in ${activeLabel}`;
+        els.resultSummary.textContent = `Showing ${slice.length.toLocaleString()} of ${total.toLocaleString()} matching words in ${activeLabel}${verbSuffix}`;
 
         if (slice.length === 0) {
           els.tableBody.innerHTML = `<tr><td colspan="6" class="empty-state">No words match your filter.</td></tr>`;
@@ -877,6 +940,13 @@
           b.classList.toggle('active', b === btn);
         });
         page = 1;
+        renderTable();
+      });
+
+      els.verbBaseOnlyBtn.addEventListener('click', () => {
+        verbBaseOnly = !verbBaseOnly;
+        page = 1;
+        renderTabs();
         renderTable();
       });
 
