@@ -31,20 +31,8 @@
   let toastTimer = null;
 
   let menuCreateConfig = {
-    packId: 'mixed',
+    packIds: B.DEFAULT_PACK_IDS.slice(),
     winTarget: 2,
-  };
-
-  function makeDefaultSetupPlayers() {
-    const names = t('defaultPlayers');
-    return names.map((name, i) => ({ name, isBot: i > 0 }));
-  }
-
-  let setupDraft = {
-    players: makeDefaultSetupPlayers(),
-    packId: 'mixed',
-    winTarget: 2,
-    customizedNames: false,
   };
 
   // ---------- DOM References ----------
@@ -61,15 +49,12 @@
     observerPill: document.getElementById('observerPill'),
     goalTracker: document.getElementById('goalTracker'),
     goalCount: document.getElementById('goalCount'),
+    topbarRulesBtn: document.getElementById('topbarRulesBtn'),
     langToggle: document.getElementById('langToggle'),
-    povSwitcherWrap: document.getElementById('povSwitcherWrap'),
-    povLabel: document.getElementById('povLabel'),
-    povSelect: document.getElementById('povSelect'),
     colWidthControl: document.getElementById('colWidthControl'),
     colWidthLabel: document.getElementById('colWidthLabel'),
     colWidthRange: document.getElementById('colWidthRange'),
     colWidthVal: document.getElementById('colWidthVal'),
-    openSetupBtn: document.getElementById('openSetupBtn'),
     leaveRoomHeaderBtn: document.getElementById('leaveRoomHeaderBtn'),
     toastBar: document.getElementById('toastBar'),
     // Views
@@ -85,11 +70,6 @@
     prepareGrid: document.getElementById('prepareGrid'),
     prepareFooter: document.getElementById('prepareFooter'),
     // Menu elements
-    rulesKicker: document.getElementById('rulesKicker'),
-    rulesHeading: document.getElementById('rulesHeading'),
-    rulesIntro: document.getElementById('rulesIntro'),
-    rulesSubheading: document.getElementById('rulesSubheading'),
-    rulesList: document.getElementById('rulesList'),
     menuHeroTitle: document.getElementById('menuHeroTitle'),
     nicknameLabel: document.getElementById('nicknameLabel'),
     nicknameInput: document.getElementById('nicknameInput'),
@@ -97,7 +77,8 @@
     createCardTitle: document.getElementById('createCardTitle'),
     createCardDesc: document.getElementById('createCardDesc'),
     createPackLabel: document.getElementById('createPackLabel'),
-    createPackSelect: document.getElementById('createPackSelect'),
+    createPackList: document.getElementById('createPackList'),
+    createPackSummary: document.getElementById('createPackSummary'),
     createWinLabel: document.getElementById('createWinLabel'),
     createWinDec: document.getElementById('createWinDec'),
     createWinVal: document.getElementById('createWinVal'),
@@ -110,8 +91,6 @@
     roomCodeLabel: document.getElementById('roomCodeLabel'),
     joinCodeInput: document.getElementById('joinCodeInput'),
     joinRoomBtn: document.getElementById('joinRoomBtn'),
-    tryDemoPrompt: document.getElementById('tryDemoPrompt'),
-    enterDemoBtn: document.getElementById('enterDemoBtn'),
     // Lobby elements
     lobbyCodeCaption: document.getElementById('lobbyCodeCaption'),
     lobbyCodeDigits: document.getElementById('lobbyCodeDigits'),
@@ -123,8 +102,8 @@
     lobbyRoster: document.getElementById('lobbyRoster'),
     lobbySettingsTitle: document.getElementById('lobbySettingsTitle'),
     lobbyPackLabel: document.getElementById('lobbyPackLabel'),
-    lobbyPackSelect: document.getElementById('lobbyPackSelect'),
-    lobbyPackDesc: document.getElementById('lobbyPackDesc'),
+    lobbyPackList: document.getElementById('lobbyPackList'),
+    lobbyPackSummary: document.getElementById('lobbyPackSummary'),
     lobbyWinLabel: document.getElementById('lobbyWinLabel'),
     lobbyWinDec: document.getElementById('lobbyWinDec'),
     lobbyWinVal: document.getElementById('lobbyWinVal'),
@@ -139,27 +118,6 @@
     gridHead: document.getElementById('gridHead'),
     gridBody: document.getElementById('gridBody'),
     matrixViewport: document.getElementById('matrixViewport'),
-    // Local Demo Setup Modal
-    setupModal: document.getElementById('setupModal'),
-    setupTitle: document.getElementById('setupTitle'),
-    setupSubtitle: document.getElementById('setupSubtitle'),
-    playersFieldLabel: document.getElementById('playersFieldLabel'),
-    playersHint: document.getElementById('playersHint'),
-    wordPackFieldLabel: document.getElementById('wordPackFieldLabel'),
-    endCondFieldLabel: document.getElementById('endCondFieldLabel'),
-    endCondHint: document.getElementById('endCondHint'),
-    closeSetupBtn: document.getElementById('closeSetupBtn'),
-    cancelSetupBtn: document.getElementById('cancelSetupBtn'),
-    addPlayerBtn: document.getElementById('addPlayerBtn'),
-    playerSetupList: document.getElementById('playerSetupList'),
-    packSelect: document.getElementById('packSelect'),
-    packDesc: document.getElementById('packDesc'),
-    winTargetDec: document.getElementById('winTargetDec'),
-    winTargetInc: document.getElementById('winTargetInc'),
-    winTargetVal: document.getElementById('winTargetVal'),
-    winTargetUnit: document.getElementById('winTargetUnit'),
-    loadSampleBtn: document.getElementById('loadSampleBtn'),
-    startGameBtn: document.getElementById('startGameBtn'),
     // Rules Modal
     rulesModal: document.getElementById('rulesModal'),
     rulesModalTitle: document.getElementById('rulesModalTitle'),
@@ -557,10 +515,8 @@
     document.title = t('pageTitle');
 
     els.brandTitle.textContent = t('brandTitle');
-    els.povLabel.textContent = t('seatPov');
     els.colWidthLabel.textContent = t('colWidthLabel');
     els.colWidthControl.title = t('colWidthResetTitle');
-    els.openSetupBtn.textContent = t('newGameBtn');
     els.leaveRoomHeaderBtn.textContent = t('leaveRoomBtn');
     els.hideTopbarLabel.textContent = t('hideTopbarLabel');
     els.showTopbarLabel.textContent = t('showTopbarLabel');
@@ -608,24 +564,13 @@
       els.observerPill.title = obsNames ? t('observerListTooltip', obsNames) : '';
     }
 
+    els.topbarRulesBtn.classList.toggle('hidden', inGame);
+    updateTopbarRulesBtn();
     els.langToggle.classList.toggle('hidden', !inMenu);
     els.goalTracker.classList.toggle('hidden', !inGame);
-    els.povSwitcherWrap.classList.toggle('hidden', !(appMode === 'local' && (inGame || inPrepare)));
     els.colWidthControl.classList.toggle('hidden', !inGame);
-    els.openSetupBtn.classList.toggle('hidden', !(appMode === 'local' && (inGame || inPrepare)));
     els.leaveRoomHeaderBtn.classList.toggle('hidden', inMenu);
     els.hideTopbarBtn.classList.toggle('hidden', !inGame);
-
-    if (appMode === 'local' && (inGame || inPrepare)) {
-      els.povSelect.innerHTML = state.players
-        .map((p) => {
-          const name = B.getPlayerName(p);
-          const suffix = p.isBot ? t('botOptionSuffix') : '';
-          const selected = p.id === state.viewerId ? 'selected' : '';
-          return `<option value="${escapeHtml(p.id)}" ${selected}>${escapeHtml(name)}${escapeHtml(suffix)}</option>`;
-        })
-        .join('');
-    }
 
     if (!inGame) return;
 
@@ -658,6 +603,13 @@
     els.rulesModalList.innerHTML = renderRulesPhasesHtml();
   }
 
+  function updateTopbarRulesBtn() {
+    const isOpen = !els.rulesModal.classList.contains('hidden');
+    els.topbarRulesBtn.textContent = isOpen ? t('topbarRulesHide') : t('topbarRulesShow');
+    els.topbarRulesBtn.classList.toggle('is-open', isOpen);
+    els.topbarRulesBtn.setAttribute('aria-expanded', String(isOpen));
+  }
+
   function toggleRulesModal(forceState) {
     const willOpen =
       typeof forceState === 'boolean'
@@ -669,25 +621,64 @@
     } else {
       els.rulesModal.classList.add('hidden');
     }
+    updateTopbarRulesBtn();
+  }
+
+  function togglePackIdInList(list, packId) {
+    const next = Array.isArray(list) ? list.slice() : [];
+    const idx = next.indexOf(packId);
+    if (idx >= 0) next.splice(idx, 1);
+    else if (B.ENABLEABLE_PACK_IDS.includes(packId)) next.push(packId);
+    return next;
+  }
+
+  function renderPackToggleGrid(containerEl, summaryEl, selectedPackIds, disabled = false) {
+    const selected = new Set(Array.isArray(selectedPackIds) ? selectedPackIds : []);
+    containerEl.innerHTML = B.ENABLEABLE_PACK_IDS.map((id) => {
+      const pk = B.WORD_PACKS[id];
+      if (!pk) return '';
+      const enabled = selected.has(id);
+      const count = Array.isArray(pk.words) ? pk.words.length : 0;
+      const desc = I18N.pickText(pk.description);
+      return `
+        <button
+          type="button"
+          class="pack-toggle-chip ${enabled ? 'is-enabled' : ''}"
+          data-pack-toggle="${escapeHtml(id)}"
+          aria-pressed="${enabled ? 'true' : 'false'}"
+          title="${escapeHtml(desc)}"
+          ${disabled ? 'disabled' : ''}
+        >
+          <span class="pack-toggle-check" aria-hidden="true">${enabled ? '✓' : ''}</span>
+          <span class="pack-toggle-name">${escapeHtml(I18N.pickText(pk.name))}</span>
+          <span class="pack-toggle-count">${count}</span>
+        </button>
+      `;
+    }).join('');
+
+    const enabledList = B.ENABLEABLE_PACK_IDS.filter((id) => selected.has(id));
+    if (enabledList.length === 0) {
+      summaryEl.textContent = t('packNoneSelected');
+      summaryEl.classList.add('is-warn');
+    } else {
+      const totalWords = B.getPackWords(enabledList).length;
+      summaryEl.textContent = t('packSummary', enabledList.length, totalWords);
+      summaryEl.classList.remove('is-warn');
+    }
   }
 
   // ---------- Rendering: Create & Join Menu ----------
   function renderMenuView() {
     if (appMode !== 'menu') return;
 
-    els.rulesKicker.textContent = t('rulesKicker');
     els.menuHeroTitle.textContent = t('menuHeroTitle');
-    els.rulesHeading.textContent = t('rulesHeading');
-    els.rulesIntro.textContent = t('rulesIntro');
-    els.rulesSubheading.textContent = t('rulesSubheading');
-    els.rulesList.innerHTML = renderRulesPhasesHtml();
 
     els.nicknameLabel.textContent = t('nicknameLabel');
     els.nicknameInput.placeholder = t('nicknamePlaceholder');
 
     els.createCardTitle.textContent = t('createCardTitle');
     els.createCardDesc.textContent = t('createCardDesc');
-    els.createPackLabel.textContent = t('wordPackLabel');
+    els.createPackLabel.textContent = t('wordPacksLabel');
     els.createWinLabel.textContent = t('endCondLabel');
     els.createRoomBtn.textContent = t('createRoomBtn');
 
@@ -697,18 +688,13 @@
     els.joinCodeInput.placeholder = t('roomCodePlaceholder');
     els.joinRoomBtn.textContent = t('joinRoomBtn');
 
-    els.tryDemoPrompt.textContent = t('tryDemoPrompt');
-    els.enterDemoBtn.textContent = t('tryDemoLink');
-
-    const packs = Object.values(B.WORD_PACKS);
-    els.createPackSelect.innerHTML = packs
-      .map(
-        (pk) =>
-          `<option value="${escapeHtml(pk.id)}" ${pk.id === menuCreateConfig.packId ? 'selected' : ''}>${escapeHtml(
-            I18N.pickText(pk.name)
-          )}</option>`
-      )
-      .join('');
+    renderPackToggleGrid(
+      els.createPackList,
+      els.createPackSummary,
+      menuCreateConfig.packIds,
+      false
+    );
+    els.createRoomBtn.disabled = menuCreateConfig.packIds.length === 0;
 
     els.createWinVal.textContent = String(menuCreateConfig.winTarget);
     els.createWinUnit.textContent = t('endCondUnit', menuCreateConfig.winTarget);
@@ -758,22 +744,14 @@
       .join('');
 
     els.lobbySettingsTitle.textContent = t('lobbyTitle');
-    els.lobbyPackLabel.textContent = t('wordPackLabel');
+    els.lobbyPackLabel.textContent = t('wordPacksLabel');
     els.lobbyWinLabel.textContent = t('endCondLabel');
     els.lobbyWinHint.textContent = t('endCondHint');
 
-    const packs = Object.values(B.WORD_PACKS);
-    els.lobbyPackSelect.innerHTML = packs
-      .map(
-        (pk) =>
-          `<option value="${escapeHtml(pk.id)}" ${pk.id === state.packId ? 'selected' : ''}>${escapeHtml(
-            I18N.pickText(pk.name)
-          )}</option>`
-      )
-      .join('');
-    els.lobbyPackSelect.disabled = !isHost;
-    const currentPack = B.WORD_PACKS[state.packId] || B.WORD_PACKS.mixed;
-    els.lobbyPackDesc.textContent = I18N.pickText(currentPack.description);
+    const lobbyPackIds = Array.isArray(state.packIds)
+      ? state.packIds
+      : B.normalizePackIds(state.packId, false);
+    renderPackToggleGrid(els.lobbyPackList, els.lobbyPackSummary, lobbyPackIds, !isHost);
 
     const maxTarget = Math.max(1, state.players.length);
     const displayTarget = Math.min(state.winTarget, maxTarget);
@@ -787,9 +765,14 @@
 
     if (isHost) {
       els.lobbyStartBtn.classList.remove('hidden');
-      const canStart = state.players.length >= 2;
-      els.lobbyStartBtn.disabled = !canStart;
-      els.lobbyWaitNote.textContent = canStart ? '' : t('needTwoPlayersHint');
+      const hasPlayers = state.players.length >= 2;
+      const hasPacks = lobbyPackIds.length > 0;
+      els.lobbyStartBtn.disabled = !(hasPlayers && hasPacks);
+      els.lobbyWaitNote.textContent = !hasPacks
+        ? t('packNoneSelected')
+        : !hasPlayers
+          ? t('needTwoPlayersHint')
+          : '';
     } else {
       els.lobbyStartBtn.classList.add('hidden');
       els.lobbyWaitNote.textContent = t('waitingForHost');
@@ -1744,76 +1727,6 @@
     els.endModal.classList.remove('hidden');
   }
 
-  // ---------- Rendering: Local Demo Setup Modal ----------
-  function renderSetupModal() {
-    els.setupTitle.textContent = t('setupTitle');
-    els.setupSubtitle.textContent = t('setupSubtitle');
-    els.playersFieldLabel.textContent = t('playersLabel');
-    els.addPlayerBtn.textContent = t('addPlayerBtn');
-    els.playersHint.innerHTML = t('playersHint');
-    els.wordPackFieldLabel.textContent = t('wordPackLabel');
-    els.endCondFieldLabel.textContent = t('endCondLabel');
-    els.endCondHint.textContent = t('endCondHint');
-    els.loadSampleBtn.textContent = t('loadDemoBtn');
-    els.cancelSetupBtn.textContent = t('cancelBtn');
-    els.startGameBtn.textContent = t('startGameBtn');
-
-    const packs = Object.values(B.WORD_PACKS);
-    els.packSelect.innerHTML = packs
-      .map(
-        (pk) =>
-          `<option value="${escapeHtml(pk.id)}" ${pk.id === setupDraft.packId ? 'selected' : ''}>${escapeHtml(
-            I18N.pickText(pk.name)
-          )}</option>`
-      )
-      .join('');
-    const currentPack = B.WORD_PACKS[setupDraft.packId] || B.WORD_PACKS.mixed;
-    els.packDesc.textContent = I18N.pickText(currentPack.description);
-
-    setupDraft.winTarget = Math.max(1, Math.min(setupDraft.winTarget, setupDraft.players.length));
-    els.winTargetVal.textContent = String(setupDraft.winTarget);
-    els.winTargetUnit.textContent = t('endCondUnit', setupDraft.winTarget);
-    els.winTargetDec.disabled = setupDraft.winTarget <= 1;
-    els.winTargetInc.disabled = setupDraft.winTarget >= setupDraft.players.length;
-
-    els.addPlayerBtn.disabled = setupDraft.players.length >= 8;
-    els.playerSetupList.innerHTML = setupDraft.players
-      .map((p, idx) => {
-        const color = B.PLAYER_COLORS[idx % B.PLAYER_COLORS.length];
-        const canRemove = setupDraft.players.length > 2;
-        const initials = getInitials(p.name);
-        const avatarFontSize = hasCJK(initials) && initials.length > 1 ? '10.5px' : '12px';
-        return `
-          <div class="player-setup-row">
-            <span class="avatar" style="background:${color.avatar};font-size:${avatarFontSize}">${escapeHtml(initials)}</span>
-            <input
-              type="text"
-              class="player-setup-input"
-              data-setup-name="${idx}"
-              value="${escapeHtml(p.name)}"
-              maxlength="24"
-              placeholder="${escapeHtml(t('playerPlaceholder', idx + 1))}"
-            />
-            <button
-              type="button"
-              class="bot-toggle-btn ${p.isBot ? 'is-bot' : ''}"
-              data-setup-bot="${idx}"
-            >
-              ${escapeHtml(p.isBot ? t('botLabel') : t('humanLabel'))}
-            </button>
-            <button
-              type="button"
-              class="icon-btn"
-              data-setup-remove="${idx}"
-              ${canRemove ? '' : 'disabled'}
-              aria-label="Remove player"
-            >✕</button>
-          </div>
-        `;
-      })
-      .join('');
-  }
-
   // ---------- Rendering: Word-Prepare Stage ----------
   function getViewerPrepareVote(targetId) {
     if (!state) return null;
@@ -1965,9 +1878,6 @@
     } else {
       els.endModal.classList.add('hidden');
     }
-    if (!els.setupModal.classList.contains('hidden')) {
-      renderSetupModal();
-    }
   }
 
   // ---------- Local Demo Bot Helpers ----------
@@ -2095,8 +2005,14 @@
     saveNickname(els.nicknameInput.value.trim());
   });
 
-  els.createPackSelect.addEventListener('change', (e) => {
-    menuCreateConfig.packId = e.target.value;
+  els.createPackList.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-pack-toggle]');
+    if (!btn) return;
+    menuCreateConfig.packIds = togglePackIdInList(
+      menuCreateConfig.packIds,
+      btn.dataset.packToggle
+    );
+    renderMenuView();
   });
 
   els.createWinDec.addEventListener('click', () => {
@@ -2121,6 +2037,10 @@
       els.nicknameInput.focus();
       return;
     }
+    if (!menuCreateConfig.packIds.length) {
+      setMenuError(t('packNoneSelected'));
+      return;
+    }
     setMenuError('');
     saveNickname(name);
     els.createRoomBtn.disabled = true;
@@ -2129,12 +2049,12 @@
       const data = USE_P2P
         ? await B.P2P.createRoom({
             playerName: name,
-            packId: menuCreateConfig.packId,
+            packIds: menuCreateConfig.packIds.slice(),
             winTarget: menuCreateConfig.winTarget,
           })
         : await apiPost('/api/rooms', {
             playerName: name,
-            packId: menuCreateConfig.packId,
+            packIds: menuCreateConfig.packIds.slice(),
             winTarget: menuCreateConfig.winTarget,
           });
       saveSession({
@@ -2203,18 +2123,6 @@
     }
   });
 
-  els.enterDemoBtn.addEventListener('click', () => {
-    disconnectSSE();
-    saveSession(null);
-    drafts = {};
-    endModalDismissed = false;
-    state = B.createSampleMidGame();
-    appMode = 'local';
-    renderAll();
-    scrollToBottomOfGrid();
-    showToast(t('toastDemoLoaded'), 5000);
-  });
-
   // ---------- Event Listeners: Waiting Lobby ----------
   function copyCurrentRoomCode() {
     if (!state || !state.roomCode) return;
@@ -2260,10 +2168,15 @@
     } catch (_) {}
   });
 
-  els.lobbyPackSelect.addEventListener('change', async (e) => {
-    if (!session) return;
+  els.lobbyPackList.addEventListener('click', async (e) => {
+    const btn = e.target.closest('[data-pack-toggle]');
+    if (!btn || btn.disabled || !session || !state) return;
+    const currentIds = Array.isArray(state.packIds)
+      ? state.packIds
+      : B.normalizePackIds(state.packId, false);
+    const nextIds = togglePackIdInList(currentIds, btn.dataset.packToggle);
     try {
-      const data = await sendOnlineAction('settings', { packId: e.target.value });
+      const data = await sendOnlineAction('settings', { packIds: nextIds });
       if (data && data.state) {
         state = data.state;
         renderAll();
@@ -2386,18 +2299,7 @@
     const nextLang = btn.dataset.lang;
     if (nextLang === I18N.getLang()) return;
     I18N.setLang(nextLang);
-    if (!setupDraft.customizedNames) {
-      setupDraft.players = makeDefaultSetupPlayers();
-    }
     renderAll();
-  });
-
-  els.povSelect.addEventListener('change', (e) => {
-    if (appMode !== 'local' || !state) return;
-    state.viewerId = e.target.value;
-    renderAll();
-    const viewer = B.getPlayer(state, state.viewerId);
-    showToast(t('toastSwitchedSeat', B.getPlayerName(viewer)));
   });
 
   // Topbar Collapse / Expand (In-Game)
@@ -2709,8 +2611,6 @@
     } else if (action === 'show-end-modal') {
       endModalDismissed = false;
       renderEndModal();
-    } else if (action === 'open-setup' && appMode === 'local') {
-      openSetupModal();
     }
   });
 
@@ -2800,106 +2700,8 @@
     }
   });
 
-  // ---------- Local Demo Setup Modal Events ----------
-  function openSetupModal() {
-    renderSetupModal();
-    els.setupModal.classList.remove('hidden');
-  }
-
-  function closeSetupModal() {
-    els.setupModal.classList.add('hidden');
-  }
-
-  els.openSetupBtn.addEventListener('click', openSetupModal);
-  els.brandBtn.addEventListener('click', () => {
-    if (appMode === 'local') openSetupModal();
-  });
-  els.closeSetupBtn.addEventListener('click', closeSetupModal);
-  els.cancelSetupBtn.addEventListener('click', closeSetupModal);
-  els.setupModal.addEventListener('click', (e) => {
-    if (e.target === els.setupModal) closeSetupModal();
-  });
-
-  els.addPlayerBtn.addEventListener('click', () => {
-    if (setupDraft.players.length >= 8) return;
-    const sampleNames = t('extraNames');
-    const used = new Set(setupDraft.players.map((p) => p.name.toLowerCase()));
-    const nextName =
-      sampleNames.find((n) => !used.has(n.toLowerCase())) ||
-      t('playerPlaceholder', setupDraft.players.length + 1);
-    setupDraft.players.push({ name: nextName, isBot: true });
-    renderSetupModal();
-  });
-
-  els.playerSetupList.addEventListener('input', (e) => {
-    const idx = e.target.dataset.setupName;
-    if (idx !== undefined) {
-      setupDraft.players[Number(idx)].name = e.target.value;
-      setupDraft.customizedNames = true;
-    }
-  });
-
-  els.playerSetupList.addEventListener('click', (e) => {
-    const botBtn = e.target.closest('[data-setup-bot]');
-    if (botBtn) {
-      const idx = Number(botBtn.dataset.setupBot);
-      setupDraft.players[idx].isBot = !setupDraft.players[idx].isBot;
-      renderSetupModal();
-      return;
-    }
-    const rmBtn = e.target.closest('[data-setup-remove]');
-    if (rmBtn && setupDraft.players.length > 2) {
-      const idx = Number(rmBtn.dataset.setupRemove);
-      setupDraft.players.splice(idx, 1);
-      renderSetupModal();
-    }
-  });
-
-  els.packSelect.addEventListener('change', (e) => {
-    setupDraft.packId = e.target.value;
-    renderSetupModal();
-  });
-
-  els.winTargetDec.addEventListener('click', () => {
-    setupDraft.winTarget = Math.max(1, setupDraft.winTarget - 1);
-    renderSetupModal();
-  });
-
-  els.winTargetInc.addEventListener('click', () => {
-    setupDraft.winTarget = Math.min(setupDraft.players.length, setupDraft.winTarget + 1);
-    renderSetupModal();
-  });
-
-  els.startGameBtn.addEventListener('click', () => {
-    drafts = {};
-    endModalDismissed = false;
-    appMode = 'local';
-    state = B.createGame({
-      playersConfig: setupDraft.players.map((p, i) => ({
-        id: 'p' + (i + 1),
-        name: p.name.trim() || t('playerPlaceholder', i + 1),
-        isBot: p.isBot,
-      })),
-      packId: setupDraft.packId,
-      winTarget: setupDraft.winTarget,
-    });
-    closeSetupModal();
-    renderAll();
-    showToast(t('toastPrepareStarted'), 4000);
-  });
-
-  els.loadSampleBtn.addEventListener('click', () => {
-    drafts = {};
-    endModalDismissed = false;
-    appMode = 'local';
-    state = B.createSampleMidGame();
-    closeSetupModal();
-    renderAll();
-    scrollToBottomOfGrid();
-    showToast(t('toastDemoLoaded'), 5000);
-  });
-
   // Rules Modal Events
+  els.topbarRulesBtn.addEventListener('click', () => toggleRulesModal());
   els.closeRulesModalBtn.addEventListener('click', () => toggleRulesModal(false));
   els.rulesModal.addEventListener('click', (e) => {
     if (e.target === els.rulesModal) toggleRulesModal(false);
@@ -2922,8 +2724,6 @@
         const data = await sendOnlineAction('rematch');
         if (data && data.state) applyIncomingOnlineState(data.state);
       } catch (_) {}
-    } else {
-      openSetupModal();
     }
   });
 

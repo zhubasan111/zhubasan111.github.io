@@ -143,7 +143,7 @@
         let guessVal = p.wordObj.word;
         if (Math.random() > 0.55) {
           const myEn = B.getWordLabel(p.wordObj, 'en');
-          const others = B.getPackWords(room.packId).filter(
+          const others = B.getPackWords(room.packIds || room.packId).filter(
             (w) => B.getWordLabel(w, 'en') !== myEn
           );
           if (others.length) {
@@ -386,7 +386,7 @@
   // ---------- Word-Prepare Engine ----------
 
   function drawFreshWord(room, excludeEnSet) {
-    const pool = B.getPackWords(room.packId);
+    const pool = B.getPackWords(room.packIds || room.packId);
     if (!room.usedWords) room.usedWords = new Set();
     let candidates = pool.filter(
       (w) => !excludeEnSet.has(w.word.en) && !room.usedWords.has(w.word.en)
@@ -521,6 +521,7 @@
         epoch: room.epoch || 0,
         status: room.status,
         packId: room.packId,
+        packIds: room.packIds || B.normalizePackIds(room.packId, false),
         winTarget: room.winTarget,
         solvedCount: room.solvedCount,
         players: room.players,
@@ -774,6 +775,7 @@
       hostId: room.hostId,
       status: room.status,
       packId: room.packId,
+      packIds: Array.isArray(room.packIds) ? room.packIds.slice() : B.normalizePackIds(room.packId, false),
       winTarget: room.winTarget,
       solvedCount: room.solvedCount,
       players: playersOut,
@@ -806,8 +808,12 @@
 
     if (action === 'settings') {
       if (!isHost || room.status !== 'lobby') return { error: 'host_only' };
-      if (payload.packId && (payload.packId === 'mixed' || B.WORD_PACKS[payload.packId])) {
+      if (Array.isArray(payload.packIds)) {
+        room.packIds = B.normalizePackIds(payload.packIds, true);
+        room.packId = room.packIds.length === 1 ? room.packIds[0] : 'mixed';
+      } else if (payload.packId && (payload.packId === 'mixed' || B.WORD_PACKS[payload.packId])) {
         room.packId = payload.packId;
+        room.packIds = B.normalizePackIds(payload.packId, false);
       }
       if (payload.winTarget !== undefined) {
         room.winTarget = Math.max(1, Math.min(Number(payload.winTarget) || 1, MAX_PLAYERS));
@@ -852,6 +858,7 @@
     if (action === 'start') {
       if (!isHost) return { error: 'host_only' };
       if (room.players.length < 2) return { error: 'need_at_least_two_players' };
+      if (!room.packIds || !room.packIds.length) return { error: 'no_word_pack' };
       room.usedWords = new Set();
       const currentEn = new Set();
       room.players.forEach((pl, i) => {
@@ -1410,10 +1417,11 @@
     }
   }
 
-  async function createRoom({ playerName, packId = 'mixed', winTarget = 2 }) {
+  async function createRoom({ playerName, packId = 'mixed', packIds = null, winTarget = 2 }) {
     intentionalLeave = false;
     cleanup();
     const { peer, code } = await openHostPeerWithRetry(0);
+    const resolvedPackIds = B.normalizePackIds(packIds || packId, false);
 
     const playerId = 'p_' + randHex(8);
     const token = randHex(24);
@@ -1436,7 +1444,8 @@
       hostId: playerId,
       epoch: 0,
       status: 'lobby',
-      packId: packId === 'mixed' || B.WORD_PACKS[packId] ? packId : 'mixed',
+      packId: resolvedPackIds.length === 1 ? resolvedPackIds[0] : 'mixed',
+      packIds: resolvedPackIds,
       winTarget: Math.max(1, Math.min(Number(winTarget) || 2, MAX_PLAYERS)),
       solvedCount: 0,
       players: [hostPlayer],

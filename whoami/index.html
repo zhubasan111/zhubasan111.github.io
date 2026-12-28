@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>我是谁 — 多人推理猜词游戏</title>
-  <link rel="stylesheet" href="styles.css?v=30" />
+  <link rel="stylesheet" href="styles.css?v=32" />
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -37,19 +37,14 @@
       </div>
 
       <div class="topbar-right">
+        <button class="btn btn-secondary btn-sm" id="topbarRulesBtn" type="button">
+          游戏规则
+        </button>
+
         <div class="lang-toggle" id="langToggle" role="group" aria-label="Language switcher">
           <button type="button" class="lang-btn" data-lang="zh">中文</button>
           <button type="button" class="lang-btn" data-lang="en">EN</button>
         </div>
-
-        <div class="pov-switcher hidden" id="povSwitcherWrap">
-          <label for="povSelect" class="pov-label" id="povLabel">当前视角</label>
-          <select id="povSelect" class="pov-select"></select>
-        </div>
-
-        <button class="btn btn-secondary btn-sm hidden" id="openSetupBtn" type="button">
-          新游戏
-        </button>
 
         <div class="width-hide-group">
           <div class="col-width-control hidden" id="colWidthControl">
@@ -71,28 +66,11 @@
 
     <!-- ==================== VIEW 1: CREATE & JOIN ROOM MENU ==================== -->
     <main class="menu-view" id="menuView">
-      <div class="menu-split-container">
-        <!-- LEFT COLUMN: Rules & How to Play -->
-        <aside class="rules-panel">
-          <div class="rules-hero">
-            <span class="rules-kicker" id="rulesKicker"></span>
-            <h1 id="menuHeroTitle"></h1>
-          </div>
+      <div class="menu-single-container">
+        <div class="menu-intro-bar">
+          <h1 id="menuHeroTitle"></h1>
+        </div>
 
-          <div class="rules-list-wrap">
-            <h2 class="rules-heading" id="rulesHeading"></h2>
-            <p class="rules-intro" id="rulesIntro"></p>
-            <div class="rules-subheading" id="rulesSubheading"></div>
-            <div class="rules-phases" id="rulesList"></div>
-          </div>
-
-          <div class="menu-footer-demo">
-            <span id="tryDemoPrompt"></span>
-            <button class="link-btn" id="enterDemoBtn" type="button"></button>
-          </div>
-        </aside>
-
-        <!-- RIGHT COLUMN: Name -> Host -> Join (Top to Bottom) -->
         <div class="menu-actions-stack">
           <!-- 1. Name -->
           <section class="menu-card nickname-section">
@@ -119,10 +97,11 @@
             <h2 id="createCardTitle"></h2>
             <p class="menu-card-desc" id="createCardDesc"></p>
 
-            <div class="menu-card-fields create-fields-row">
+            <div class="menu-card-fields">
               <div class="setup-section">
-                <label class="field-label" for="createPackSelect" id="createPackLabel"></label>
-                <select id="createPackSelect" class="select-input"></select>
+                <label class="field-label" id="createPackLabel"></label>
+                <div class="pack-toggle-grid" id="createPackList"></div>
+                <p class="field-hint" id="createPackSummary"></p>
               </div>
 
               <div class="setup-section">
@@ -199,9 +178,9 @@
             <h3 class="lobby-panel-title" id="lobbySettingsTitle"></h3>
             <div class="lobby-settings-fields">
               <div class="setup-section">
-                <label class="field-label" for="lobbyPackSelect" id="lobbyPackLabel"></label>
-                <select id="lobbyPackSelect" class="select-input"></select>
-                <p class="field-hint" id="lobbyPackDesc"></p>
+                <label class="field-label" id="lobbyPackLabel"></label>
+                <div class="pack-toggle-grid" id="lobbyPackList"></div>
+                <p class="field-hint" id="lobbyPackSummary"></p>
               </div>
 
               <div class="setup-section">
@@ -261,59 +240,6 @@
     <footer class="action-dock hidden" id="actionDock"></footer>
   </div>
 
-  <!-- Local Demo Setup Modal -->
-  <div class="modal-backdrop hidden" id="setupModal" role="dialog" aria-modal="true" aria-labelledby="setupTitle">
-    <div class="modal-card setup-card">
-      <div class="modal-header">
-        <div>
-          <h2 id="setupTitle">新建「我是谁」对局</h2>
-          <p class="modal-subtitle" id="setupSubtitle"></p>
-        </div>
-        <button class="icon-btn" id="closeSetupBtn" type="button" aria-label="Close setup">✕</button>
-      </div>
-
-      <div class="modal-body setup-body">
-        <div class="setup-section">
-          <div class="section-row">
-            <label class="field-label" id="playersFieldLabel"></label>
-            <button class="btn btn-ghost btn-xs" id="addPlayerBtn" type="button"></button>
-          </div>
-          <div class="player-setup-list" id="playerSetupList"></div>
-          <p class="field-hint" id="playersHint"></p>
-        </div>
-
-        <div class="setup-two-col">
-          <div class="setup-section">
-            <label class="field-label" for="packSelect" id="wordPackFieldLabel"></label>
-            <select id="packSelect" class="select-input"></select>
-            <p class="field-hint" id="packDesc"></p>
-          </div>
-
-          <div class="setup-section">
-            <label class="field-label" id="endCondFieldLabel"></label>
-            <div class="stepper-control">
-              <button class="stepper-btn" id="winTargetDec" type="button" aria-label="Decrease target">−</button>
-              <div class="stepper-display">
-                <strong id="winTargetVal">2</strong>
-                <span id="winTargetUnit"></span>
-              </div>
-              <button class="stepper-btn" id="winTargetInc" type="button" aria-label="Increase target">+</button>
-            </div>
-            <p class="field-hint" id="endCondHint"></p>
-          </div>
-        </div>
-      </div>
-
-      <div class="modal-footer">
-        <button class="btn btn-ghost" id="loadSampleBtn" type="button"></button>
-        <div class="footer-right">
-          <button class="btn btn-secondary" id="cancelSetupBtn" type="button"></button>
-          <button class="btn btn-primary" id="startGameBtn" type="button"></button>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <!-- In-Game Rules Pop-up Modal -->
   <div class="modal-backdrop hidden" id="rulesModal" role="dialog" aria-modal="true" aria-labelledby="rulesModalTitle">
     <div class="modal-card rules-modal-card">
@@ -348,10 +274,10 @@
   </div>
 
   <script defer src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
-  <script defer src="js/i18n.js?v=30"></script>
-  <script defer src="js/words.js?v=30"></script>
-  <script defer src="js/state.js?v=30"></script>
-  <script defer src="js/p2p.js?v=30"></script>
-  <script defer src="js/app.js?v=30"></script>
+  <script defer src="js/i18n.js?v=32"></script>
+  <script defer src="js/words.js?v=32"></script>
+  <script defer src="js/state.js?v=32"></script>
+  <script defer src="js/p2p.js?v=32"></script>
+  <script defer src="js/app.js?v=32"></script>
 </body>
 </html>

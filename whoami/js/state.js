@@ -97,7 +97,7 @@
   }
 
   function drawFreshWordLocal(state, excludeEnSet) {
-    const pool = Blindspot.getPackWords(state.packId);
+    const pool = Blindspot.getPackWords(state.packIds || state.packId);
     if (!state.usedWords) state.usedWords = new Set();
     let candidates = pool.filter(
       (w) => !excludeEnSet.has(w.word.en) && !state.usedWords.has(w.word.en)
@@ -218,11 +218,13 @@
     const {
       playersConfig,
       packId = 'mixed',
+      packIds = null,
       winTarget = 2,
       customWords = null,
     } = config;
 
-    const pool = shuffle(Blindspot.getPackWords(packId));
+    const resolvedPackIds = Blindspot.normalizePackIds(packIds || packId, false);
+    const pool = shuffle(Blindspot.getPackWords(resolvedPackIds));
     const usedWords = new Set();
 
     const players = playersConfig.map((pc, idx) => {
@@ -256,7 +258,8 @@
 
     const st = {
       status: 'preparing', // 'preparing' | 'playing' | 'finished'
-      packId,
+      packId: resolvedPackIds.length === 1 ? resolvedPackIds[0] : 'mixed',
+      packIds: resolvedPackIds,
       winTarget: clampedWinTarget,
       solvedCount: 0,
       players,
@@ -648,7 +651,7 @@
         let guessVal = p.wordObj ? p.wordObj.word : p.word;
         if (Math.random() > 0.55) {
           const myEn = getPlayerWord(p, 'en');
-          const allWords = Blindspot.getPackWords(state.packId).filter(
+          const allWords = Blindspot.getPackWords(state.packIds || state.packId).filter(
             (w) => Blindspot.getWordLabel(w, 'en') !== myEn
           );
           const pick = allWords[Math.floor(Math.random() * allWords.length)];
@@ -729,11 +732,12 @@
   }
 
   function createSampleMidGame() {
+    const commonWords = Blindspot.WORD_PACKS.common.words;
     const words = [
-      Blindspot.WORD_PACKS.animals.words[0], // Penguin / 企鹅
-      Blindspot.WORD_PACKS.objects.words[0], // Umbrella / 雨伞
-      Blindspot.WORD_PACKS.food.words[0],    // Croissant / 可颂
-      Blindspot.WORD_PACKS.places.words[0],  // Eiffel Tower / 埃菲尔铁塔
+      commonWords.find((w) => w.word.en === 'Penguin') || commonWords[0],
+      commonWords.find((w) => w.word.en === 'Umbrella') || commonWords[1],
+      commonWords.find((w) => w.word.en === 'Croissant') || commonWords[2],
+      commonWords.find((w) => w.word.en === 'Eiffel Tower') || commonWords[3],
     ];
     const lang = Blindspot.I18N.getLang();
     const players = [
@@ -894,7 +898,8 @@
 
     return {
       status: 'playing',
-      packId: 'mixed',
+      packId: 'common',
+      packIds: Blindspot.DEFAULT_PACK_IDS.slice(),
       winTarget: 2,
       solvedCount: 1,
       players,
