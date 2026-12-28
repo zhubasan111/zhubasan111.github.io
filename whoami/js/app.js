@@ -5,6 +5,10 @@
 
   const SESSION_KEY = 'blindspot_room_session';
   const NICKNAME_KEY = 'blindspot_nickname';
+  const COL_WIDTH_KEY = 'blindspot_col_width';
+  const DEFAULT_COL_WIDTH = 270;
+  const MIN_COL_WIDTH = 190;
+  const MAX_COL_WIDTH = 440;
 
   function shouldUseP2P() {
     const params = new URLSearchParams(global.location.search || '');
@@ -22,7 +26,7 @@
   let eventSource = null;
   let state = null;
   let drafts = {};      // { [playerId]: { mode: 'ask' | 'guess', text: '', followupText: '' } }
-  let localNotesMap = {};
+  let topbarCollapsed = false;
   let endModalDismissed = false;
   let toastTimer = null;
 
@@ -45,36 +49,41 @@
 
   // ---------- DOM References ----------
   const els = {
+    appShell: document.getElementById('app'),
+    topbar: document.getElementById('topbar'),
+    showTopbarBtn: document.getElementById('showTopbarBtn'),
+    showTopbarLabel: document.getElementById('showTopbarLabel'),
+    hideTopbarBtn: document.getElementById('hideTopbarBtn'),
+    hideTopbarLabel: document.getElementById('hideTopbarLabel'),
     brandBtn: document.getElementById('brandBtn'),
     brandTitle: document.getElementById('brandTitle'),
-    brandSub: document.getElementById('brandSub'),
     headerRoomPill: document.getElementById('headerRoomPill'),
-    phaseStepper: document.getElementById('phaseStepper'),
-    turnBadge: document.getElementById('turnBadge'),
-    stepPhase1: document.getElementById('stepPhase1'),
-    stepPhase1Text: document.getElementById('stepPhase1Text'),
-    stepPhase2: document.getElementById('stepPhase2'),
-    stepPhase2Text: document.getElementById('stepPhase2Text'),
-    stepPhase3: document.getElementById('stepPhase3'),
-    stepPhase3Text: document.getElementById('stepPhase3Text'),
+    observerPill: document.getElementById('observerPill'),
     goalTracker: document.getElementById('goalTracker'),
-    goalLabel: document.getElementById('goalLabel'),
-    goalDots: document.getElementById('goalDots'),
     goalCount: document.getElementById('goalCount'),
     langToggle: document.getElementById('langToggle'),
     povSwitcherWrap: document.getElementById('povSwitcherWrap'),
     povLabel: document.getElementById('povLabel'),
     povSelect: document.getElementById('povSelect'),
-    notesToggleBtn: document.getElementById('notesToggleBtn'),
-    notesBtnLabel: document.getElementById('notesBtnLabel'),
+    colWidthControl: document.getElementById('colWidthControl'),
+    colWidthLabel: document.getElementById('colWidthLabel'),
+    colWidthRange: document.getElementById('colWidthRange'),
+    colWidthVal: document.getElementById('colWidthVal'),
     openSetupBtn: document.getElementById('openSetupBtn'),
     leaveRoomHeaderBtn: document.getElementById('leaveRoomHeaderBtn'),
     toastBar: document.getElementById('toastBar'),
     // Views
     menuView: document.getElementById('menuView'),
     lobbyView: document.getElementById('lobbyView'),
+    prepareView: document.getElementById('prepareView'),
     gameView: document.getElementById('gameView'),
     actionDock: document.getElementById('actionDock'),
+    // Prepare elements
+    prepareKicker: document.getElementById('prepareKicker'),
+    prepareTitle: document.getElementById('prepareTitle'),
+    prepareSub: document.getElementById('prepareSub'),
+    prepareGrid: document.getElementById('prepareGrid'),
+    prepareFooter: document.getElementById('prepareFooter'),
     // Menu elements
     rulesKicker: document.getElementById('rulesKicker'),
     rulesHeading: document.getElementById('rulesHeading'),
@@ -125,12 +134,8 @@
     lobbyLeaveBtn: document.getElementById('lobbyLeaveBtn'),
     lobbyWaitNote: document.getElementById('lobbyWaitNote'),
     lobbyStartBtn: document.getElementById('lobbyStartBtn'),
-    // Game Grid & Notes
-    notesTitle: document.getElementById('notesTitle'),
-    notesDrawer: document.getElementById('notesDrawer'),
-    closeNotesBtn: document.getElementById('closeNotesBtn'),
-    notesOwnerLabel: document.getElementById('notesOwnerLabel'),
-    notesTextarea: document.getElementById('notesTextarea'),
+    // Game Grid
+    deductionGrid: document.getElementById('deductionGrid'),
     gridHead: document.getElementById('gridHead'),
     gridBody: document.getElementById('gridBody'),
     matrixViewport: document.getElementById('matrixViewport'),
@@ -155,6 +160,13 @@
     winTargetUnit: document.getElementById('winTargetUnit'),
     loadSampleBtn: document.getElementById('loadSampleBtn'),
     startGameBtn: document.getElementById('startGameBtn'),
+    // Rules Modal
+    rulesModal: document.getElementById('rulesModal'),
+    rulesModalTitle: document.getElementById('rulesModalTitle'),
+    rulesModalIntro: document.getElementById('rulesModalIntro'),
+    rulesModalSubheading: document.getElementById('rulesModalSubheading'),
+    rulesModalList: document.getElementById('rulesModalList'),
+    closeRulesModalBtn: document.getElementById('closeRulesModalBtn'),
     // End Modal
     endModal: document.getElementById('endModal'),
     endTitle: document.getElementById('endTitle'),
@@ -238,27 +250,6 @@
     return drafts[playerId];
   }
 
-  function getNotesStorageKey(playerId) {
-    if (appMode === 'online' && session) {
-      return `online:${session.roomCode}:${playerId}`;
-    }
-    return `local:${playerId}`;
-  }
-
-  function getPlayerNotes(player) {
-    if (!player) return '';
-    const key = getNotesStorageKey(player.id);
-    if (localNotesMap[key] !== undefined) return localNotesMap[key];
-    return player.notes || '';
-  }
-
-  function setPlayerNotes(player, val) {
-    if (!player) return;
-    const key = getNotesStorageKey(player.id);
-    localNotesMap[key] = val;
-    player.notes = val;
-  }
-
   function getQuestionHintHtml(text) {
     const v = B.detectQuestionViolation ? B.detectQuestionViolation(text) : null;
     if (v === 'or') {
@@ -332,6 +323,29 @@
     }
   }
 
+  let currentColWidth = DEFAULT_COL_WIDTH;
+
+  function loadColWidth() {
+    try {
+      const raw = Number(global.localStorage.getItem(COL_WIDTH_KEY));
+      if (raw >= MIN_COL_WIDTH && raw <= MAX_COL_WIDTH) return Math.round(raw);
+    } catch (_) {}
+    return DEFAULT_COL_WIDTH;
+  }
+
+  function applyColWidth(widthPx, persist = true) {
+    const clamped = Math.max(MIN_COL_WIDTH, Math.min(MAX_COL_WIDTH, Math.round(widthPx)));
+    currentColWidth = clamped;
+    document.documentElement.style.setProperty('--col-width', clamped + 'px');
+    if (els.colWidthRange) els.colWidthRange.value = String(clamped);
+    if (els.colWidthVal) els.colWidthVal.textContent = clamped + 'px';
+    if (persist) {
+      try {
+        global.localStorage.setItem(COL_WIDTH_KEY, String(clamped));
+      } catch (_) {}
+    }
+  }
+
   // ---------- Server API & P2P Transport ----------
   async function apiPost(url, payload) {
     const res = await fetch(url, {
@@ -381,9 +395,28 @@
 
     state = nextState;
     appMode = 'online';
+    if (session && typeof nextState.epoch === 'number' && nextState.epoch !== session.epoch) {
+      saveSession(Object.assign({}, session, { epoch: nextState.epoch }));
+    }
 
     const sep = I18N.getLang() === 'zh' ? '、' : ' & ';
-    if (prevStatus === 'lobby' && nextState.status === 'playing') {
+    if (prev && prev.isObserver && !nextState.isObserver) {
+      drafts = {};
+      endModalDismissed = false;
+      showToast(t('toastObserverPromoted'), 4500);
+    } else if (prevStatus === 'lobby' && nextState.status === 'preparing') {
+      drafts = {};
+      endModalDismissed = false;
+      showToast(t('toastPrepareStarted'), 4000);
+    } else if (prevStatus === 'preparing' && nextState.status === 'preparing') {
+      if (nextState.prepareRound > (prev ? prev.prepareRound || 1 : 1)) {
+        const ids = (nextState.lastEvent && nextState.lastEvent.replacedIds) || [];
+        const names = ids
+          .map((id) => B.getPlayerName(B.getPlayer(state, id)))
+          .join(sep);
+        if (names) showToast(t('toastWordsReplaced', names), 4500);
+      }
+    } else if ((prevStatus === 'lobby' || prevStatus === 'preparing') && nextState.status === 'playing') {
       drafts = {};
       endModalDismissed = false;
       showToast(t('toastGameStarted'));
@@ -437,16 +470,36 @@
     endModalDismissed = false;
     saveSession(null);
     appMode = 'menu';
-    els.notesDrawer.classList.add('hidden');
+    topbarCollapsed = false;
     els.endModal.classList.add('hidden');
     renderAll();
     showToast(t('toastHostDisconnected'), 4500);
+  }
+
+  function handleFailoverEvent(info) {
+    if (!info) return;
+    if (info.stage === 'promoting') {
+      showToast(t('toastFailoverPromoting'), 6000);
+    } else if (info.stage === 'promoted') {
+      if (session && typeof info.epoch === 'number') {
+        saveSession(Object.assign({}, session, { epoch: info.epoch }));
+      }
+      showToast(t('toastFailoverPromoted'), 4500);
+    } else if (info.stage === 'reconnecting') {
+      showToast(t('toastFailoverReconnecting', info.candidateName || ''), 6000);
+    } else if (info.stage === 'reconnected') {
+      if (session && typeof info.epoch === 'number') {
+        saveSession(Object.assign({}, session, { epoch: info.epoch }));
+      }
+      showToast(t('toastFailoverReconnected', info.newHostName || ''), 4500);
+    }
   }
 
   if (USE_P2P && B.P2P) {
     B.P2P.setCallbacks({
       onState: (nextState) => applyIncomingOnlineState(nextState),
       onDisconnect: () => handleHostDisconnected(),
+      onFailover: (info) => handleFailoverEvent(info),
     });
   }
 
@@ -479,14 +532,20 @@
     drafts = {};
     endModalDismissed = false;
     appMode = 'menu';
-    els.notesDrawer.classList.add('hidden');
+    topbarCollapsed = false;
     els.endModal.classList.add('hidden');
     try {
       const url = new URL(window.location.href);
+      let changed = false;
       if (url.searchParams.has('room')) {
         url.searchParams.delete('room');
-        window.history.replaceState({}, '', url.toString());
+        changed = true;
       }
+      if (url.searchParams.has('e')) {
+        url.searchParams.delete('e');
+        changed = true;
+      }
+      if (changed) window.history.replaceState({}, '', url.toString());
     } catch (_) {}
     renderAll();
   }
@@ -498,17 +557,13 @@
     document.title = t('pageTitle');
 
     els.brandTitle.textContent = t('brandTitle');
-    els.brandSub.textContent = t('brandSub');
-    els.stepPhase1Text.textContent = t('phase1Step');
-    els.stepPhase2Text.textContent = t('phase2Step');
-    els.stepPhase3Text.textContent = t('phase3Step');
-    els.goalLabel.textContent = t('winGoal');
     els.povLabel.textContent = t('seatPov');
-    els.notesBtnLabel.textContent = t('notesBtn');
+    els.colWidthLabel.textContent = t('colWidthLabel');
+    els.colWidthControl.title = t('colWidthResetTitle');
     els.openSetupBtn.textContent = t('newGameBtn');
     els.leaveRoomHeaderBtn.textContent = t('leaveRoomBtn');
-    els.notesTitle.textContent = t('notesTitle');
-    els.notesTextarea.placeholder = t('notesPlaceholder');
+    els.hideTopbarLabel.textContent = t('hideTopbarLabel');
+    els.showTopbarLabel.textContent = t('showTopbarLabel');
 
     for (const btn of els.langToggle.querySelectorAll('.lang-btn')) {
       btn.classList.toggle('active', btn.dataset.lang === lang);
@@ -516,12 +571,19 @@
 
     const inMenu = appMode === 'menu';
     const inLobby = appMode === 'online' && state && state.status === 'lobby';
+    const inPrepare = Boolean(state && state.status === 'preparing');
     const inGame =
-      (appMode === 'local' && state) ||
-      (appMode === 'online' && state && (state.status === 'playing' || state.status === 'finished'));
+      Boolean(state && (state.status === 'playing' || state.status === 'finished'));
+
+    if (!inGame) topbarCollapsed = false;
+
+    els.topbar.classList.toggle('hidden', inGame && topbarCollapsed);
+    els.showTopbarBtn.classList.toggle('hidden', !(inGame && topbarCollapsed));
+    els.appShell.classList.toggle('topbar-collapsed', inGame && topbarCollapsed);
 
     els.menuView.classList.toggle('hidden', !inMenu);
     els.lobbyView.classList.toggle('hidden', !inLobby);
+    els.prepareView.classList.toggle('hidden', !inPrepare);
     els.gameView.classList.toggle('hidden', !inGame);
     els.actionDock.classList.toggle('hidden', !inGame);
 
@@ -531,48 +593,30 @@
       els.headerRoomPill.textContent = `${t('roomPillPrefix')} ${formatRoomCode(state.roomCode)}`;
     }
 
-    els.phaseStepper.classList.toggle('hidden', !inGame);
+    const obsList = (state && state.observers) || [];
+    const isObs = Boolean(state && state.isObserver);
+    const showObsPill = appMode === 'online' && Boolean(state) && (isObs || obsList.length > 0);
+    els.observerPill.classList.toggle('hidden', !showObsPill);
+    if (showObsPill) {
+      const obsNames = obsList.map((o) => B.I18N.pickText(o.name)).join(lang === 'zh' ? '、' : ', ');
+      els.observerPill.classList.toggle('is-self', isObs);
+      els.observerPill.textContent = isObs
+        ? obsList.length > 1
+          ? `${t('observerBadge')} (${obsList.length})`
+          : t('observerBadge')
+        : t('observerCountBadge', obsList.length);
+      els.observerPill.title = obsNames ? t('observerListTooltip', obsNames) : '';
+    }
+
+    els.langToggle.classList.toggle('hidden', !inMenu);
     els.goalTracker.classList.toggle('hidden', !inGame);
-    els.povSwitcherWrap.classList.toggle('hidden', !(appMode === 'local' && inGame));
-    els.notesToggleBtn.classList.toggle('hidden', !inGame);
-    els.openSetupBtn.classList.toggle('hidden', !(appMode === 'local' && inGame));
+    els.povSwitcherWrap.classList.toggle('hidden', !(appMode === 'local' && (inGame || inPrepare)));
+    els.colWidthControl.classList.toggle('hidden', !inGame);
+    els.openSetupBtn.classList.toggle('hidden', !(appMode === 'local' && (inGame || inPrepare)));
     els.leaveRoomHeaderBtn.classList.toggle('hidden', inMenu);
+    els.hideTopbarBtn.classList.toggle('hidden', !inGame);
 
-    if (!inGame) return;
-
-    const turn = B.getCurrentTurn(state);
-    els.turnBadge.textContent =
-      state.status === 'finished'
-        ? t('finishedBadge', state.turns.length)
-        : t('turnBadge', turn.number);
-
-    els.stepPhase1.className = 'phase-step';
-    els.stepPhase2.className = 'phase-step';
-    els.stepPhase3.className = 'phase-step';
-
-    if (state.status === 'finished') {
-      els.stepPhase1.classList.add('done');
-      els.stepPhase2.classList.add('done');
-      els.stepPhase3.classList.add('done');
-    } else if (turn.phase === 'phase1') {
-      els.stepPhase1.classList.add('active');
-    } else if (turn.phase === 'phase2') {
-      els.stepPhase1.classList.add('done');
-      els.stepPhase2.classList.add('active');
-    } else if (turn.phase === 'phase3_ask' || turn.phase === 'phase3_answer') {
-      els.stepPhase1.classList.add('done');
-      els.stepPhase2.classList.add('done');
-      els.stepPhase3.classList.add('active');
-    }
-
-    let dotsHtml = '';
-    for (let i = 0; i < state.winTarget; i++) {
-      dotsHtml += `<span class="goal-dot ${i < state.solvedCount ? 'filled' : ''}"></span>`;
-    }
-    els.goalDots.innerHTML = dotsHtml;
-    els.goalCount.textContent = t('goalCount', state.solvedCount, state.winTarget);
-
-    if (appMode === 'local') {
+    if (appMode === 'local' && (inGame || inPrepare)) {
       els.povSelect.innerHTML = state.players
         .map((p) => {
           const name = B.getPlayerName(p);
@@ -583,27 +627,14 @@
         .join('');
     }
 
-    const viewer = B.getPlayer(state, state.viewerId);
-    if (viewer) {
-      els.notesOwnerLabel.textContent = t('notesSub', B.getPlayerName(viewer));
-      if (document.activeElement !== els.notesTextarea) {
-        els.notesTextarea.value = getPlayerNotes(viewer);
-      }
-    }
+    if (!inGame) return;
+
+    els.goalCount.textContent = t('goalCount', state.solvedCount, state.winTarget);
   }
 
-  // ---------- Rendering: Create & Join Menu ----------
-  function renderMenuView() {
-    if (appMode !== 'menu') return;
-
-    els.rulesKicker.textContent = t('rulesKicker');
-    els.menuHeroTitle.textContent = t('menuHeroTitle');
-    els.rulesHeading.textContent = t('rulesHeading');
-    els.rulesIntro.textContent = t('rulesIntro');
-    els.rulesSubheading.textContent = t('rulesSubheading');
-
+  function renderRulesPhasesHtml() {
     const phases = t('rulesPhases') || [];
-    els.rulesList.innerHTML = phases
+    return phases
       .map(
         (ph) => `
           <div class="rule-phase-card">
@@ -618,6 +649,38 @@
         `
       )
       .join('');
+  }
+
+  function renderRulesModal() {
+    els.rulesModalTitle.textContent = t('rulesHeading');
+    els.rulesModalIntro.textContent = t('rulesIntro');
+    els.rulesModalSubheading.textContent = t('rulesSubheading');
+    els.rulesModalList.innerHTML = renderRulesPhasesHtml();
+  }
+
+  function toggleRulesModal(forceState) {
+    const willOpen =
+      typeof forceState === 'boolean'
+        ? forceState
+        : els.rulesModal.classList.contains('hidden');
+    if (willOpen) {
+      renderRulesModal();
+      els.rulesModal.classList.remove('hidden');
+    } else {
+      els.rulesModal.classList.add('hidden');
+    }
+  }
+
+  // ---------- Rendering: Create & Join Menu ----------
+  function renderMenuView() {
+    if (appMode !== 'menu') return;
+
+    els.rulesKicker.textContent = t('rulesKicker');
+    els.menuHeroTitle.textContent = t('menuHeroTitle');
+    els.rulesHeading.textContent = t('rulesHeading');
+    els.rulesIntro.textContent = t('rulesIntro');
+    els.rulesSubheading.textContent = t('rulesSubheading');
+    els.rulesList.innerHTML = renderRulesPhasesHtml();
 
     els.nicknameLabel.textContent = t('nicknameLabel');
     els.nicknameInput.placeholder = t('nicknamePlaceholder');
@@ -736,7 +799,7 @@
   // ---------- Rendering: Grid Headers ----------
   function renderGridHead() {
     if (!state || !state.turns || !state.turns.length) return;
-    const turn = B.getCurrentTurn(state);
+    els.deductionGrid.style.setProperty('--player-count', String(state.players.length));
     const viewerId = state.viewerId;
 
     let html = '<tr>';
@@ -748,40 +811,10 @@
 
     for (const p of state.players) {
       const isViewer = p.id === viewerId;
+      const isObserver = Boolean(state.isObserver);
       const pName = B.getPlayerName(p);
       const pWord = B.getPlayerWord(p);
-      const canSeeWord = Boolean(pWord) && (!isViewer || p.solved || state.status === 'finished');
-
-      let statusHtml = '';
-      if (p.solved) {
-        statusHtml = `<span class="player-status-pill status-solved">${escapeHtml(t('statusSolved', p.solveRank))}</span>`;
-      } else if (state.status === 'finished') {
-        statusHtml = `<span class="player-status-pill status-thinking">${escapeHtml(t('statusUnsolved'))}</span>`;
-      } else if (turn.phase === 'phase1') {
-        const entry = turn.entries[p.id];
-        statusHtml = entry.lockedIn
-          ? `<span class="player-status-pill status-locked">${escapeHtml(t('statusLocked'))}</span>`
-          : `<span class="player-status-pill status-thinking">${escapeHtml(t('statusDeciding'))}</span>`;
-      } else if (turn.phase === 'phase2') {
-        const done = Boolean(turn.phase2Submitted[p.id]);
-        statusHtml = done
-          ? `<span class="player-status-pill status-done">${escapeHtml(t('statusAnswered'))}</span>`
-          : `<span class="player-status-pill status-thinking">${escapeHtml(t('statusAnswering'))}</span>`;
-      } else if (turn.phase === 'phase3_ask') {
-        const fu = turn.entries[p.id].followup;
-        if (fu && fu.eligible) {
-          statusHtml = fu.lockedIn
-            ? `<span class="player-status-pill status-locked">${escapeHtml(t('statusFollowupDone'))}</span>`
-            : `<span class="player-status-pill status-solved">${escapeHtml(t('statusFollowup'))}</span>`;
-        } else {
-          statusHtml = `<span class="player-status-pill status-done">${escapeHtml(t('phaseTagDone'))}</span>`;
-        }
-      } else if (turn.phase === 'phase3_answer') {
-        const done = Boolean((turn.phase3Submitted || {})[p.id]);
-        statusHtml = done
-          ? `<span class="player-status-pill status-done">${escapeHtml(t('statusAnswered'))}</span>`
-          : `<span class="player-status-pill status-thinking">${escapeHtml(t('statusAnswering'))}</span>`;
-      }
+      const canSeeWord = Boolean(pWord) && (isObserver ? p.solved || state.status === 'finished' : !isViewer || p.solved || state.status === 'finished');
 
       let wordCardHtml = '';
       if (canSeeWord) {
@@ -789,19 +822,17 @@
         wordCardHtml = `
           <div class="word-card ${revealedClass}">
             <div class="word-main">
-              <span class="word-emoji" aria-hidden="true">${escapeHtml(p.emoji || '✨')}</span>
               <span class="word-text" title="${escapeHtml(pWord)}">${escapeHtml(pWord)}</span>
             </div>
           </div>
         `;
       } else {
         wordCardHtml = `
-          <div class="word-card hidden-word" title="${escapeHtml(t('hiddenTooltip'))}">
+          <div class="word-card hidden-word" title="${escapeHtml(isObserver ? t('observerHiddenTooltip') : t('hiddenTooltip'))}">
             <div class="word-main">
-              <span aria-hidden="true">🔒</span>
-              <span class="word-hidden-dots">? ? ? ? ?</span>
+              <span class="word-hidden-dots">?</span>
             </div>
-            <span class="word-hidden-caption">${escapeHtml(t('hiddenCaption'))}</span>
+            <span class="word-hidden-caption">${escapeHtml(isObserver ? t('observerHiddenCaption') : t('hiddenCaption'))}</span>
           </div>
         `;
       }
@@ -824,9 +855,9 @@
                 ${p.isBot && !isViewer ? `<span class="tag-bot">${escapeHtml(t('botTag'))}</span>` : ''}
               </div>
             </div>
-            ${statusHtml}
           </div>
           ${wordCardHtml}
+          <div class="col-resize-handle" data-col-resize="1" title="${escapeHtml(t('colWidthResetTitle'))}"></div>
         </th>
       `;
     }
@@ -927,25 +958,36 @@
         }
         return `
           <div class="followup-divider">
-            <span class="kind-badge kind-followup">${escapeHtml(t('followupBadgeTrigger'))}</span>
+            <span class="kind-badge kind-followup">${escapeHtml(t('kindFollowup'))}</span>
             <div class="phase1-placeholder">
               <div class="placeholder-row">
-                <span>${escapeHtml(t('statusFollowup'))}</span>
-                <span class="pulse-dot"></span>
+                <span>${escapeHtml(t('decidingTitle'))}</span>
               </div>
             </div>
           </div>
         `;
       } else {
+        if (fu.lockedIn) {
+          return `
+            <div class="followup-divider">
+              <span class="kind-badge kind-followup">${escapeHtml(t('kindFollowup'))}</span>
+              <div class="phase1-placeholder locked">
+                <div class="placeholder-row">
+                  <span>${escapeHtml(t('lockedInTitle'))}</span>
+                  <span>✓</span>
+                </div>
+                <span>${escapeHtml(t('revealsInP3Ans'))}</span>
+              </div>
+            </div>
+          `;
+        }
         return `
           <div class="followup-divider">
             <span class="kind-badge kind-followup">${escapeHtml(t('kindFollowup'))}</span>
-            <div class="phase1-placeholder ${fu.lockedIn ? 'locked' : ''}">
+            <div class="phase1-placeholder">
               <div class="placeholder-row">
-                <span>${escapeHtml(fu.lockedIn ? t('lockedInTitle') : t('statusFollowup'))}</span>
-                ${fu.lockedIn ? '<span>✓</span>' : '<span class="pulse-dot"></span>'}
+                <span>${escapeHtml(t('decidingTitle'))}</span>
               </div>
-              <span>${escapeHtml(fu.lockedIn ? t('revealsInP3Ans') : t('followupBadgeTrigger'))}</span>
             </div>
           </div>
         `;
@@ -962,7 +1004,7 @@
 
     if (turn.phase === 'phase3_answer') {
       const viewerSubmittedP3 = Boolean((turn.phase3Submitted || {})[state.viewerId]);
-      if (isViewerCol) {
+      if (isViewerCol || state.isObserver) {
         const answeredCount =
           typeof fu.answeredCount === 'number'
             ? fu.answeredCount
@@ -1033,10 +1075,8 @@
         return `
           <div class="phase1-placeholder">
             <div class="placeholder-row">
-              <span>${escapeHtml(t('yourTurnDecide'))}</span>
-              <span class="pulse-dot"></span>
+              <span>${escapeHtml(t('decidingTitle'))}</span>
             </div>
-            <span>${t('chooseAskOrGuess')}</span>
           </div>
         `;
       } else {
@@ -1055,9 +1095,7 @@
           <div class="phase1-placeholder">
             <div class="placeholder-row">
               <span>${escapeHtml(t('decidingTitle'))}</span>
-              <span class="pulse-dot"></span>
             </div>
-            <span>${escapeHtml(t('askOrGuessSub'))}</span>
           </div>
         `;
       }
@@ -1069,7 +1107,7 @@
 
       if (entry.type === 'ask') {
         let bottomBlock = '';
-        if (isViewerCol) {
+        if (isViewerCol || state.isObserver) {
           const answeredCount =
             typeof entry.answeredCount === 'number'
               ? entry.answeredCount
@@ -1101,11 +1139,11 @@
       }
 
       if (entry.type === 'guess') {
-        if (isViewerCol) {
+        if (isViewerCol || state.isObserver) {
           return `
             <div class="cell-card">
               <div class="guess-box">
-                <span class="kind-badge kind-guess">${escapeHtml(t('yourGuess'))}</span>
+                <span class="kind-badge kind-guess">${escapeHtml(isViewerCol ? t('yourGuess') : t('kindGuess'))}</span>
                 <p class="guess-word-text">${escapeHtml(entryText)}</p>
               </div>
               <div class="awaiting-answers-note">${escapeHtml(t('verifyingP2'))}</div>
@@ -1185,24 +1223,11 @@
 
     for (const turn of state.turns) {
       const isActive = turn.number === activeTurnNum && state.status === 'playing';
-      const phaseTag =
-        turn.phase === 'phase1'
-          ? t('phaseTag1')
-          : turn.phase === 'phase2'
-          ? t('phaseTag2')
-          : turn.phase === 'phase3_ask'
-          ? t('phaseTag3Ask')
-          : turn.phase === 'phase3_answer'
-          ? t('phaseTag3Ans')
-          : t('phaseTagDone');
 
       html += `<tr class="turn-row ${isActive ? 'is-active-row' : ''}">`;
       html += `
         <td class="turn-label-cell">
-          <div class="turn-num-badge">
-            <span class="turn-num-main">T${turn.number}</span>
-            <span class="turn-phase-tag">${escapeHtml(phaseTag)}</span>
-          </div>
+          <span class="turn-num-main">${turn.number}</span>
         </td>
       `;
 
@@ -1274,9 +1299,10 @@
   function renderActionDock() {
     if (!state || !state.turns || !state.turns.length) return;
     const turn = B.getCurrentTurn(state);
-    const viewer = B.getPlayer(state, state.viewerId);
-    const viewerName = B.getPlayerName(viewer);
-    const viewerWord = B.getPlayerWord(viewer);
+    const isObserver = Boolean(state.isObserver);
+    const viewer = isObserver ? null : B.getPlayer(state, state.viewerId);
+    const viewerName = viewer ? B.getPlayerName(viewer) : '';
+    const viewerWord = viewer ? B.getPlayerWord(viewer) : '';
     const isHost = appMode === 'online' ? state.viewerId === state.hostId : true;
     const sep = I18N.getLang() === 'zh' ? '、' : ', ';
 
@@ -1292,7 +1318,7 @@
         appMode === 'online'
           ? isHost
             ? `<button class="btn btn-primary" data-action="rematch" type="button">${escapeHtml(t('returnLobbyBtn'))}</button>`
-            : `<span class="lobby-wait-note">${escapeHtml(t('waitingHostRematch'))}</span>`
+            : `<span class="lobby-wait-note">${escapeHtml(isObserver ? t('observerFinishedSub') : t('waitingHostRematch'))}</span>`
           : `<button class="btn btn-primary" data-action="open-setup" type="button">${escapeHtml(t('playAgainBtn'))}</button>`;
 
       els.actionDock.innerHTML = `
@@ -1312,6 +1338,51 @@
       return;
     }
 
+    // ---- OBSERVER VIEW (ONGOING GAME) ----
+    if (isObserver || !viewer) {
+      let phaseLabel = t('phaseLabel1');
+      let waitingNames = [];
+      if (turn.phase === 'phase1') {
+        phaseLabel = t('phaseLabel1');
+        waitingNames = state.players
+          .filter((p) => !turn.entries[p.id].lockedIn)
+          .map((p) => B.getPlayerName(p));
+      } else if (turn.phase === 'phase2') {
+        phaseLabel = t('phaseLabel2');
+        waitingNames = state.players
+          .filter((p) => !turn.phase2Submitted[p.id])
+          .map((p) => B.getPlayerName(p));
+      } else if (turn.phase === 'phase3_ask') {
+        phaseLabel = t('phaseLabel3Ask');
+        waitingNames = B.getPhase3EligiblePlayers(state, turn)
+          .filter((p) => !turn.entries[p.id].followup.lockedIn)
+          .map((p) => B.getPlayerName(p));
+      } else if (turn.phase === 'phase3_answer') {
+        phaseLabel = t('phaseLabel3Ans');
+        waitingNames = state.players
+          .filter((p) => !(turn.phase3Submitted || {})[p.id])
+          .map((p) => B.getPlayerName(p));
+      }
+
+      const subParts = [t('observerDockSub')];
+      if (waitingNames.length) subParts.push(t('waitingFor', waitingNames.join(sep)));
+
+      els.actionDock.innerHTML = `
+        <div class="dock-inner">
+          <div class="dock-status-bar">
+            <div class="dock-status-info">
+              <span class="dock-status-title">${escapeHtml(t('observerDockTitle', turn.number, phaseLabel))}</span>
+              <span class="dock-status-sub">${escapeHtml(subParts.join(' · '))}</span>
+            </div>
+            <div class="dock-actions">
+              <button type="button" class="btn btn-secondary btn-sm" data-action="toggle-rules">${escapeHtml(t('rulesBtn'))}</button>
+            </div>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
     // ---- PHASE 1 ----
     if (turn.phase === 'phase1') {
       const entry = turn.entries[viewer.id];
@@ -1323,7 +1394,7 @@
           <div class="dock-inner">
             <div class="dock-status-bar">
               <div class="dock-status-info">
-                <span class="dock-status-title">${escapeHtml(t('alreadySolvedTitle', viewer.emoji || '✨', viewerWord))}</span>
+                <span class="dock-status-title">${escapeHtml(t('alreadySolvedTitle', viewerWord))}</span>
                 <span class="dock-status-sub">${escapeHtml(t('alreadySolvedSub'))}</span>
               </div>
               <div class="dock-actions">
@@ -1379,8 +1450,6 @@
 
       const draft = getDraft(viewer.id);
       const isGuess = draft.mode === 'guess';
-      const hintHtml = !isGuess ? getQuestionHintHtml(draft.text) : null;
-      const quickQuestions = t('quickQuestions');
 
       const activeInput = document.getElementById('phase1Input');
       const preserveFocus = activeInput && document.activeElement === activeInput;
@@ -1389,7 +1458,10 @@
 
       els.actionDock.innerHTML = `
         <div class="dock-inner">
-          <div class="dock-row">
+          <form class="dock-form" id="phase1Form">
+            <button type="button" class="btn btn-secondary btn-sm" data-action="toggle-rules">
+              ${escapeHtml(t('rulesBtn'))}
+            </button>
             <div class="mode-toggle" role="tablist">
               <button type="button" class="mode-btn ${!isGuess ? 'active' : ''}" data-action="set-mode" data-mode="ask">
                 ${escapeHtml(t('modeAsk'))}
@@ -1398,12 +1470,6 @@
                 ${escapeHtml(t('modeGuess'))}
               </button>
             </div>
-            <span class="dock-hint">
-              ${isGuess ? escapeHtml(t('hintGuess')) : escapeHtml(t('hintAsk'))}
-            </span>
-          </div>
-
-          <form class="dock-form" id="phase1Form">
             <input
               id="phase1Input"
               class="dock-input ${isGuess ? 'guess-input' : ''}"
@@ -1417,24 +1483,6 @@
               ${escapeHtml(isGuess ? t('lockGuessBtn') : t('lockQuestionBtn'))}
             </button>
           </form>
-
-          <div class="dock-helper-row">
-            ${
-              hintHtml
-                ? hintHtml
-                : !isGuess
-                ? `<div class="quick-chips">
-                    <span class="dock-hint">${escapeHtml(t('quickIdeas'))}</span>
-                    ${quickQuestions
-                      .map(
-                        (q) =>
-                          `<button type="button" class="chip-btn" data-action="quick-q" data-q="${escapeHtml(q)}">${escapeHtml(q)}</button>`
-                      )
-                      .join('')}
-                  </div>`
-                : `<span class="dock-hint">${escapeHtml(t('guessAutoNote'))}</span>`
-            }
-          </div>
         </div>
       `;
 
@@ -1496,6 +1544,7 @@
               <span class="dock-status-sub">${t('p2DockSub', answered, total)}</span>
             </div>
             <div class="dock-actions">
+              <button type="button" class="btn btn-secondary btn-sm" data-action="toggle-rules">${escapeHtml(t('rulesBtn'))}</button>
               <button class="btn btn-primary" data-action="submit-phase2" type="button" ${ready ? '' : 'disabled'}>
                 ${escapeHtml(ready ? t('submitAnswersReady', answered, total) : t('submitAnswersWait', answered, total))}
               </button>
@@ -1513,8 +1562,6 @@
 
       if (isEligible && !fu.lockedIn) {
         const draft = getDraft(viewer.id);
-        const hintHtml = getQuestionHintHtml(draft.followupText);
-        const quickQuestions = t('quickQuestions');
         const activeInput = document.getElementById('phase3Input');
         const preserveFocus = activeInput && document.activeElement === activeInput;
         const selStart = preserveFocus ? activeInput.selectionStart : null;
@@ -1522,11 +1569,11 @@
 
         els.actionDock.innerHTML = `
           <div class="dock-inner">
-            <div class="dock-row">
-              <span class="dock-status-title">✨ ${escapeHtml(t('p3AskDockTitle', turn.number))}</span>
-              <span class="dock-hint">${escapeHtml(t('p3AskDockSub'))}</span>
-            </div>
             <form class="dock-form" id="phase3Form">
+              <button type="button" class="btn btn-secondary btn-sm" data-action="toggle-rules">
+                ${escapeHtml(t('rulesBtn'))}
+              </button>
+              <span class="kind-badge kind-followup">${escapeHtml(t('kindFollowup'))}</span>
               <input
                 id="phase3Input"
                 class="dock-input"
@@ -1543,21 +1590,6 @@
                 ${escapeHtml(t('lockFollowupBtn'))}
               </button>
             </form>
-            <div class="dock-helper-row">
-              ${
-                hintHtml
-                  ? hintHtml
-                  : `<div class="quick-chips">
-                      <span class="dock-hint">${escapeHtml(t('quickIdeas'))}</span>
-                      ${quickQuestions
-                        .map(
-                          (q) =>
-                            `<button type="button" class="chip-btn" data-action="quick-q3" data-q="${escapeHtml(q)}">${escapeHtml(q)}</button>`
-                        )
-                        .join('')}
-                    </div>`
-              }
-            </div>
           </div>
         `;
         if (preserveFocus) {
@@ -1651,9 +1683,10 @@
           <div class="dock-status-bar">
             <div class="dock-status-info">
               <span class="dock-status-title">✨ ${escapeHtml(t('p3AnsDockTitle', turn.number))}</span>
-              <span class="dock-status-sub">${t('p3AnsDockSub', answered, total)}</span>
+              <span class="dock-status-sub">${t('p3AnsDockSub', answered, total, turn.number)}</span>
             </div>
             <div class="dock-actions">
+              <button type="button" class="btn btn-secondary btn-sm" data-action="toggle-rules">${escapeHtml(t('rulesBtn'))}</button>
               <button class="btn btn-primary" data-action="submit-phase3-answer" type="button" ${ready ? '' : 'disabled'}>
                 ${escapeHtml(ready ? t('submitAnswersReady', answered, total) : t('submitAnswersWait', answered, total))}
               </button>
@@ -1702,7 +1735,7 @@
                 <span class="podium-rank">${escapeHtml(rankLabel)}</span>
               </div>
             </div>
-            <div class="podium-word">${escapeHtml(p.emoji || '✨')} ${escapeHtml(pWord)}</div>
+            <div class="podium-word">${escapeHtml(pWord)}</div>
           </div>
         `;
       })
@@ -1781,15 +1814,150 @@
       .join('');
   }
 
+  // ---------- Rendering: Word-Prepare Stage ----------
+  function getViewerPrepareVote(targetId) {
+    if (!state) return null;
+    if (appMode === 'online') {
+      return (state.prepareMyVotes || {})[targetId] || null;
+    }
+    return ((state.prepareVotes || {})[targetId] || {})[state.viewerId] || null;
+  }
+
+  function renderPrepareView() {
+    if (!state || state.status !== 'preparing') return;
+
+    const viewerId = state.viewerId;
+    const isObserver = Boolean(state.isObserver);
+    const submitted = isObserver || Boolean((state.prepareSubmitted || {})[viewerId]);
+    const targets = isObserver
+      ? []
+      : state.players.filter((p) => p.id !== viewerId && !p.wordConfirmed);
+    const sep = I18N.getLang() === 'zh' ? '、' : ', ';
+
+    els.prepareKicker.textContent = t('prepareKicker', state.prepareRound || 1);
+    els.prepareTitle.textContent = isObserver ? t('observerPrepareTitle') : t('prepareTitle');
+    els.prepareSub.textContent = isObserver ? t('observerPrepareSub') : t('prepareSub');
+
+    els.prepareGrid.innerHTML = state.players
+      .map((p) => {
+        const isSelf = p.id === viewerId;
+        const pName = B.getPlayerName(p);
+        const pWord = B.getPlayerWord(p);
+        const initials = getInitials(pName);
+        const avatarFontSize = hasCJK(initials) && initials.length > 1 ? '10.5px' : '12px';
+
+        const classes = ['prepare-card'];
+        if (isSelf || isObserver) classes.push('is-self');
+        if (p.wordConfirmed) classes.push('is-confirmed');
+        else if (p.justReplaced && !isSelf) classes.push('is-replaced');
+
+        let bottomHtml = '';
+        if (isObserver) {
+          bottomHtml = p.wordConfirmed
+            ? `<div class="prepare-badge-ok">${escapeHtml(t('prepareConfirmedBadge'))}</div>`
+            : `<div class="prepare-self-note">${escapeHtml(t('observerPrepareChecking'))}</div>`;
+        } else if (isSelf) {
+          bottomHtml = `<div class="prepare-self-note">${escapeHtml(t('prepareSelfNote'))}</div>`;
+        } else if (p.wordConfirmed) {
+          bottomHtml = `<div class="prepare-badge-ok">${escapeHtml(t('prepareConfirmedBadge'))}</div>`;
+        } else {
+          const myVote = getViewerPrepareVote(p.id);
+          const disabledAttr = submitted ? 'disabled' : '';
+          bottomHtml = `
+            <div class="vote-controls two-col">
+              <button type="button" class="vote-btn opt-yes ${myVote === 'know' ? 'selected' : ''}"
+                data-action="prepare-vote" data-target="${escapeHtml(p.id)}" data-vote="know" ${disabledAttr}>${escapeHtml(t('prepareKnowBtn'))}</button>
+              <button type="button" class="vote-btn opt-no ${myVote === 'unknown' ? 'selected' : ''}"
+                data-action="prepare-vote" data-target="${escapeHtml(p.id)}" data-vote="unknown" ${disabledAttr}>${escapeHtml(t('prepareUnknownBtn'))}</button>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="${classes.join(' ')}">
+            <div class="prepare-card-head">
+              <div class="player-identity">
+                <span class="avatar" style="background:${p.color.avatar};font-size:${avatarFontSize}">${escapeHtml(initials)}</span>
+                <div class="player-name-wrap">
+                  <span class="player-name">${escapeHtml(pName)}</span>
+                  ${isSelf ? `<span class="tag-you">${escapeHtml(t('youTag'))}</span>` : ''}
+                  ${p.isBot && !isSelf ? `<span class="tag-bot">${escapeHtml(t('botTag'))}</span>` : ''}
+                </div>
+              </div>
+              ${!isSelf && p.justReplaced && !p.wordConfirmed ? `<span class="prepare-badge-new">${escapeHtml(t('prepareNewWordBadge'))}</span>` : ''}
+            </div>
+            <div class="prepare-word-display">${isSelf || isObserver ? '?' : escapeHtml(pWord)}</div>
+            ${bottomHtml}
+          </div>
+        `;
+      })
+      .join('');
+
+    if (isObserver) {
+      const waitingNames = state.players
+        .filter((p) => !(state.prepareSubmitted || {})[p.id])
+        .map((p) => B.getPlayerName(p));
+      els.prepareFooter.innerHTML = `
+        <div class="dock-status-info">
+          <span class="dock-status-title">${escapeHtml(t('observerPrepareTitle'))}</span>
+          <span class="dock-status-sub">${escapeHtml(t('waitingFor', waitingNames.join(sep)))}</span>
+        </div>
+        <div class="dock-actions">
+          <button type="button" class="btn btn-secondary btn-sm" data-action="toggle-rules">${escapeHtml(t('rulesBtn'))}</button>
+        </div>
+      `;
+      return;
+    }
+
+    if (submitted) {
+      const waitingNames = state.players
+        .filter((p) => !(state.prepareSubmitted || {})[p.id])
+        .map((p) => B.getPlayerName(p));
+      const nextHuman =
+        appMode === 'local'
+          ? state.players.find(
+              (p) => !p.isBot && p.id !== viewerId && !(state.prepareSubmitted || {})[p.id]
+            )
+          : null;
+
+      els.prepareFooter.innerHTML = `
+        <div class="dock-status-info">
+          <span class="dock-status-title">${escapeHtml(targets.length === 0 ? t('prepareAutoSkipped') : t('prepareSubmittedTitle'))}</span>
+          <span class="dock-status-sub">${escapeHtml(t('waitingFor', waitingNames.join(sep)))}</span>
+        </div>
+        <div class="dock-actions">
+          ${
+            nextHuman
+              ? `<button class="btn btn-primary" data-action="prepare-switch-pov" data-player="${escapeHtml(nextHuman.id)}" type="button">${escapeHtml(t('switchSeatBtn', B.getPlayerName(nextHuman)))}</button>`
+              : ''
+          }
+        </div>
+      `;
+    } else {
+      const answered = targets.filter((p) => Boolean(getViewerPrepareVote(p.id))).length;
+      const total = targets.length;
+      const ready = answered === total;
+      els.prepareFooter.innerHTML = `
+        <div class="dock-status-info">
+          <span class="dock-status-title">${escapeHtml(t('prepareProgress', answered, total))}</span>
+        </div>
+        <div class="dock-actions">
+          <button class="btn btn-secondary" data-action="prepare-know-all" type="button">${escapeHtml(t('prepareKnowAllBtn'))}</button>
+          <button class="btn btn-primary" data-action="prepare-submit" type="button" ${ready ? '' : 'disabled'}>
+            ${escapeHtml(ready ? t('prepareConfirmBtn', answered, total) : t('prepareWaitConfirmBtn', answered, total))}
+          </button>
+        </div>
+      `;
+    }
+  }
+
   // ---------- Master Render ----------
   function renderAll() {
     renderTopbarAndViews();
     renderMenuView();
     renderLobbyView();
-    if (
-      (appMode === 'local' && state) ||
-      (appMode === 'online' && state && (state.status === 'playing' || state.status === 'finished'))
-    ) {
+    renderPrepareView();
+    if (state && (state.status === 'playing' || state.status === 'finished')) {
       renderGridHead();
       renderGridBody();
       renderActionDock();
@@ -1973,6 +2141,7 @@
         roomCode: data.roomCode,
         playerId: data.playerId,
         token: data.token,
+        epoch: data.epoch || 0,
       });
       state = data.state;
       appMode = 'online';
@@ -2006,19 +2175,26 @@
     els.joinRoomBtn.disabled = true;
     els.joinRoomBtn.textContent = t('joiningRoomBtn');
     try {
+      const urlEpoch = Number(new URLSearchParams(window.location.search).get('e') || '0');
+      const startEpoch = Number.isFinite(urlEpoch) && urlEpoch >= 0 ? Math.floor(urlEpoch) : 0;
       const data = USE_P2P
-        ? await B.P2P.joinRoom(code, { playerName: name })
+        ? await B.P2P.joinRoom(code, { playerName: name, startEpoch })
         : await apiPost(`/api/rooms/${code}/join`, { playerName: name });
       saveSession({
         roomCode: data.roomCode,
         playerId: data.playerId,
         token: data.token,
+        epoch: data.epoch || 0,
       });
       state = data.state;
       appMode = 'online';
       if (!USE_P2P) connectSSE(data.roomCode, data.playerId, data.token);
       renderAll();
-      showToast(t('toastRoomJoined', formatRoomCode(data.roomCode)));
+      if (data.state && data.state.isObserver) {
+        showToast(t('toastJoinedObserver', formatRoomCode(data.roomCode)), 4800);
+      } else {
+        showToast(t('toastRoomJoined', formatRoomCode(data.roomCode)));
+      }
     } catch (err) {
       setMenuError(mapServerError(err.code));
     } finally {
@@ -2049,6 +2225,11 @@
     if (!state || !state.roomCode) return;
     const url = new URL(window.location.href);
     url.searchParams.set('room', state.roomCode);
+    if (USE_P2P && typeof state.epoch === 'number' && state.epoch > 0) {
+      url.searchParams.set('e', String(state.epoch));
+    } else {
+      url.searchParams.delete('e');
+    }
     copyToClipboard(url.toString(), t('copiedLinkToast'));
   }
 
@@ -2128,7 +2309,77 @@
   els.lobbyLeaveBtn.addEventListener('click', leaveCurrentMode);
   els.leaveRoomHeaderBtn.addEventListener('click', leaveCurrentMode);
 
-  // ---------- Event Listeners: Header, Notes, Language ----------
+  // ---------- Event Listeners: Word-Prepare Stage ----------
+  els.prepareGrid.addEventListener('click', async (e) => {
+    const btn = e.target.closest('[data-action="prepare-vote"]');
+    if (!btn || !state || state.status !== 'preparing') return;
+    const targetId = btn.dataset.target;
+    const voteVal = btn.dataset.vote;
+
+    if (appMode === 'online' && session) {
+      state.prepareMyVotes = state.prepareMyVotes || {};
+      state.prepareMyVotes[targetId] = voteVal;
+      renderPrepareView();
+      try {
+        const data = await sendOnlineAction('prepare/vote', {
+          targetPlayerId: targetId,
+          vote: voteVal,
+        });
+        if (data && data.state) {
+          state = data.state;
+          renderPrepareView();
+        }
+      } catch (_) {}
+    } else {
+      B.setPrepareVote(state, state.viewerId, targetId, voteVal);
+      renderPrepareView();
+    }
+  });
+
+  els.prepareFooter.addEventListener('click', async (e) => {
+    const btn = e.target.closest('[data-action]');
+    if (!btn || !state || state.status !== 'preparing') return;
+    const action = btn.dataset.action;
+
+    if (action === 'toggle-rules') {
+      toggleRulesModal();
+      return;
+    }
+
+    if (action === 'prepare-switch-pov' && appMode === 'local') {
+      state.viewerId = btn.dataset.player;
+      renderAll();
+      showToast(t('toastSwitchedSeat', B.getPlayerName(B.getPlayer(state, state.viewerId))));
+      return;
+    }
+
+    if (action === 'prepare-submit' || action === 'prepare-know-all') {
+      const knowAll = action === 'prepare-know-all';
+      if (appMode === 'online' && session) {
+        btn.disabled = true;
+        try {
+          const data = await sendOnlineAction('prepare/submit', { knowAll });
+          if (data && data.state) applyIncomingOnlineState(data.state);
+        } catch (_) {
+          btn.disabled = false;
+        }
+      } else {
+        const prevRound = state.prepareRound || 1;
+        B.submitPrepare(state, state.viewerId, knowAll);
+        if (state.status === 'playing') {
+          showToast(t('toastNewGame'));
+        } else if (state.prepareRound > prevRound) {
+          const sep = I18N.getLang() === 'zh' ? '、' : ' & ';
+          const ids = (state.lastEvent && state.lastEvent.replacedIds) || [];
+          const names = ids.map((id) => B.getPlayerName(B.getPlayer(state, id))).join(sep);
+          if (names) showToast(t('toastWordsReplaced', names), 4500);
+        }
+        renderAll();
+      }
+    }
+  });
+
+  // ---------- Event Listeners: Header & Language ----------
   els.langToggle.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-lang]');
     if (!btn) return;
@@ -2149,19 +2400,57 @@
     showToast(t('toastSwitchedSeat', B.getPlayerName(viewer)));
   });
 
-  els.notesToggleBtn.addEventListener('click', () => {
-    els.notesDrawer.classList.toggle('hidden');
-    if (!els.notesDrawer.classList.contains('hidden')) {
-      els.notesTextarea.focus();
+  // Topbar Collapse / Expand (In-Game)
+  els.hideTopbarBtn.addEventListener('click', () => {
+    topbarCollapsed = true;
+    renderTopbarAndViews();
+  });
+  els.showTopbarBtn.addEventListener('click', () => {
+    topbarCollapsed = false;
+    renderTopbarAndViews();
+  });
+
+  // Column Width Slider & Direct Column-Border Dragging
+  els.colWidthRange.addEventListener('input', (e) => {
+    applyColWidth(Number(e.target.value), true);
+  });
+
+  els.colWidthVal.addEventListener('dblclick', () => {
+    applyColWidth(DEFAULT_COL_WIDTH, true);
+  });
+
+  els.gridHead.addEventListener('dblclick', (e) => {
+    if (e.target.closest('[data-col-resize]')) {
+      applyColWidth(DEFAULT_COL_WIDTH, true);
     }
   });
-  els.closeNotesBtn.addEventListener('click', () => {
-    els.notesDrawer.classList.add('hidden');
-  });
-  els.notesTextarea.addEventListener('input', (e) => {
-    if (!state) return;
-    const viewer = B.getPlayer(state, state.viewerId);
-    if (viewer) setPlayerNotes(viewer, e.target.value);
+
+  els.gridHead.addEventListener('pointerdown', (e) => {
+    const handle = e.target.closest('[data-col-resize]');
+    if (!handle) return;
+    e.preventDefault();
+    const startX = e.clientX;
+    const startWidth = currentColWidth;
+    handle.classList.add('active');
+    document.body.classList.add('resizing-cols');
+
+    function onMove(ev) {
+      const delta = ev.clientX - startX;
+      applyColWidth(startWidth + delta, false);
+    }
+
+    function onUp() {
+      handle.classList.remove('active');
+      document.body.classList.remove('resizing-cols');
+      applyColWidth(currentColWidth, true);
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', onUp);
+      window.removeEventListener('pointercancel', onUp);
+    }
+
+    window.addEventListener('pointermove', onMove);
+    window.addEventListener('pointerup', onUp);
+    window.addEventListener('pointercancel', onUp);
   });
 
   // ---------- Event Listeners: Gameplay (Phase 1, Phase 2, Phase 3) ----------
@@ -2283,7 +2572,9 @@
     if (!btn || !state) return;
     const action = btn.dataset.action;
 
-    if (action === 'set-mode') {
+    if (action === 'toggle-rules') {
+      toggleRulesModal();
+    } else if (action === 'set-mode') {
       const draft = getDraft(state.viewerId);
       draft.mode = btn.dataset.mode;
       renderActionDock();
@@ -2430,47 +2721,11 @@
       draft.text = e.target.value;
       const submitBtn = document.getElementById('phase1SubmitBtn');
       if (submitBtn) submitBtn.disabled = !draft.text.trim();
-
-      const helper = els.actionDock.querySelector('.dock-helper-row');
-      if (helper && draft.mode === 'ask') {
-        const hintHtml = getQuestionHintHtml(draft.text);
-        if (hintHtml) {
-          helper.innerHTML = hintHtml;
-        } else {
-          const quickQuestions = t('quickQuestions');
-          helper.innerHTML = `<div class="quick-chips">
-            <span class="dock-hint">${escapeHtml(t('quickIdeas'))}</span>
-            ${quickQuestions
-              .map(
-                (q) => `<button type="button" class="chip-btn" data-action="quick-q" data-q="${escapeHtml(q)}">${escapeHtml(q)}</button>`
-              )
-              .join('')}
-          </div>`;
-        }
-      }
     } else if (e.target.id === 'phase3Input') {
       const draft = getDraft(state.viewerId);
       draft.followupText = e.target.value;
       const submitBtn = document.getElementById('phase3SubmitBtn');
       if (submitBtn) submitBtn.disabled = !draft.followupText.trim();
-
-      const helper = els.actionDock.querySelector('.dock-helper-row');
-      if (helper) {
-        const hintHtml = getQuestionHintHtml(draft.followupText);
-        if (hintHtml) {
-          helper.innerHTML = hintHtml;
-        } else {
-          const quickQuestions = t('quickQuestions');
-          helper.innerHTML = `<div class="quick-chips">
-            <span class="dock-hint">${escapeHtml(t('quickIdeas'))}</span>
-            ${quickQuestions
-              .map(
-                (q) => `<button type="button" class="chip-btn" data-action="quick-q3" data-q="${escapeHtml(q)}">${escapeHtml(q)}</button>`
-              )
-              .join('')}
-          </div>`;
-        }
-      }
     }
   });
 
@@ -2630,7 +2885,7 @@
     });
     closeSetupModal();
     renderAll();
-    showToast(t('toastNewGame'));
+    showToast(t('toastPrepareStarted'), 4000);
   });
 
   els.loadSampleBtn.addEventListener('click', () => {
@@ -2642,6 +2897,17 @@
     renderAll();
     scrollToBottomOfGrid();
     showToast(t('toastDemoLoaded'), 5000);
+  });
+
+  // Rules Modal Events
+  els.closeRulesModalBtn.addEventListener('click', () => toggleRulesModal(false));
+  els.rulesModal.addEventListener('click', (e) => {
+    if (e.target === els.rulesModal) toggleRulesModal(false);
+  });
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !els.rulesModal.classList.contains('hidden')) {
+      toggleRulesModal(false);
+    }
   });
 
   // End Modal Events
@@ -2663,6 +2929,7 @@
 
   // ---------- Bootstrap ----------
   async function init() {
+    applyColWidth(loadColWidth(), false);
     els.nicknameInput.value = loadNickname();
 
     const params = new URLSearchParams(window.location.search);
@@ -2672,24 +2939,50 @@
     }
 
     const saved = loadSession();
-    if (!USE_P2P && saved && saved.roomCode && saved.playerId && saved.token && (!inviteCode || inviteCode === saved.roomCode)) {
-      try {
-        const res = await fetch(
-          `/api/rooms/${encodeURIComponent(saved.roomCode)}/state?playerId=${encodeURIComponent(
-            saved.playerId
-          )}&token=${encodeURIComponent(saved.token)}`
-        );
-        if (res.ok) {
-          const data = await res.json();
-          session = saved;
+    if (saved && saved.roomCode && saved.playerId && saved.token && (!inviteCode || inviteCode === saved.roomCode)) {
+      if (USE_P2P && B.P2P) {
+        appMode = 'menu';
+        renderAll();
+        showToast(t('joiningRoomBtn'), 5000);
+        try {
+          const data = await B.P2P.rejoinRoom(
+            saved.roomCode,
+            saved.playerId,
+            saved.token,
+            saved.epoch || 0
+          );
+          saveSession({
+            roomCode: data.roomCode,
+            playerId: data.playerId,
+            token: data.token,
+            epoch: data.epoch || 0,
+          });
           state = data.state;
           appMode = 'online';
-          connectSSE(saved.roomCode, saved.playerId, saved.token);
           renderAll();
+          showToast(t('toastP2pRejoined', formatRoomCode(data.roomCode)), 3800);
           return;
-        }
-      } catch (_) {}
-      saveSession(null);
+        } catch (_) {}
+        saveSession(null);
+      } else if (!USE_P2P) {
+        try {
+          const res = await fetch(
+            `/api/rooms/${encodeURIComponent(saved.roomCode)}/state?playerId=${encodeURIComponent(
+              saved.playerId
+            )}&token=${encodeURIComponent(saved.token)}`
+          );
+          if (res.ok) {
+            const data = await res.json();
+            session = saved;
+            state = data.state;
+            appMode = 'online';
+            connectSSE(saved.roomCode, saved.playerId, saved.token);
+            renderAll();
+            return;
+          }
+        } catch (_) {}
+        saveSession(null);
+      }
     }
 
     appMode = 'menu';

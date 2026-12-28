@@ -96,6 +96,124 @@
     };
   }
 
+  function drawFreshWordLocal(state, excludeEnSet) {
+    const pool = Blindspot.getPackWords(state.packId);
+    if (!state.usedWords) state.usedWords = new Set();
+    let candidates = pool.filter(
+      (w) => !excludeEnSet.has(w.word.en) && !state.usedWords.has(w.word.en)
+    );
+    if (!candidates.length) {
+      state.usedWords.clear();
+      for (const e of excludeEnSet) state.usedWords.add(e);
+      candidates = pool.filter((w) => !excludeEnSet.has(w.word.en));
+    }
+    if (!candidates.length) candidates = pool.slice();
+    const pick = candidates[Math.floor(Math.random() * candidates.length)];
+    state.usedWords.add(pick.word.en);
+    return pick;
+  }
+
+  function getTargetsForPrepare(state, responderId) {
+    return state.players.filter((p) => p.id !== responderId && !p.wordConfirmed);
+  }
+
+  function setPrepareVote(state, responderId, targetPlayerId, vote) {
+    if (state.status !== 'preparing') return false;
+    if (responderId === targetPlayerId) return false;
+    const target = getPlayer(state, targetPlayerId);
+    if (!target || target.wordConfirmed) return false;
+    if (!state.prepareVotes[targetPlayerId]) state.prepareVotes[targetPlayerId] = {};
+    state.prepareVotes[targetPlayerId][responderId] = vote;
+    return true;
+  }
+
+  function submitPrepare(state, responderId, knowAll = false) {
+    if (state.status !== 'preparing') return false;
+    const targets = getTargetsForPrepare(state, responderId);
+    if (knowAll) {
+      for (const t of targets) {
+        if (!state.prepareVotes[t.id]) state.prepareVotes[t.id] = {};
+        state.prepareVotes[t.id][responderId] = 'know';
+      }
+    } else if (!targets.every((t) => Boolean((state.prepareVotes[t.id] || {})[responderId]))) {
+      return false;
+    }
+    state.prepareSubmitted[responderId] = true;
+    runBotsForPrepare(state);
+    if (state.players.every((pl) => state.prepareSubmitted[pl.id])) {
+      finishPrepareRoundLocal(state);
+    }
+    return true;
+  }
+
+  function runBotsForPrepare(state) {
+    if (state.status !== 'preparing') return 0;
+    let count = 0;
+    for (const p of state.players) {
+      if (!p.isBot || state.prepareSubmitted[p.id]) continue;
+      for (const t of getTargetsForPrepare(state, p.id)) {
+        if (!state.prepareVotes[t.id]) state.prepareVotes[t.id] = {};
+        state.prepareVotes[t.id][p.id] = 'know';
+      }
+      state.prepareSubmitted[p.id] = true;
+      count++;
+    }
+    return count;
+  }
+
+  function finishPrepareRoundLocal(state) {
+    const replacedIds = [];
+    for (const p of state.players) {
+      if (p.wordConfirmed) continue;
+      const votes = state.prepareVotes[p.id] || {};
+      if (Object.values(votes).some((v) => v === 'unknown')) {
+        replacedIds.push(p.id);
+      } else {
+        p.wordConfirmed = true;
+        p.justReplaced = false;
+      }
+    }
+    if (replacedIds.length) {
+      const replacedSet = new Set(replacedIds);
+      const currentEn = new Set();
+      for (const pl of state.players) {
+        if (pl.wordObj && !replacedSet.has(pl.id)) currentEn.add(pl.wordObj.word.en);
+      }
+      for (const pl of state.players) {
+        if (replacedSet.has(pl.id)) {
+          const nw = drawFreshWordLocal(state, currentEn);
+          pl.wordObj = nw;
+          pl.word = nw.word;
+          pl.emoji = nw.emoji || '✨';
+          currentEn.add(nw.word.en);
+          pl.wordConfirmed = false;
+          pl.justReplaced = true;
+          state.prepareVotes[pl.id] = {};
+        } else {
+          pl.justReplaced = false;
+        }
+      }
+      state.prepareRound += 1;
+      state.prepareSubmitted = {};
+      for (const pl of state.players) {
+        if (getTargetsForPrepare(state, pl.id).length === 0) {
+          state.prepareSubmitted[pl.id] = true;
+        }
+      }
+      runBotsForPrepare(state);
+      state.lastEvent = { type: 'words_replaced', replacedIds, round: state.prepareRound };
+      if (state.players.every((pl) => state.prepareSubmitted[pl.id])) {
+        finishPrepareRoundLocal(state);
+      }
+    } else {
+      for (const pl of state.players) pl.justReplaced = false;
+      state.status = 'playing';
+      state.turns = [createTurn(1, state.players)];
+      state.currentTurnIndex = 0;
+      state.lastEvent = { type: 'game_started' };
+    }
+  }
+
   function createGame(config) {
     const {
       playersConfig,
@@ -105,6 +223,7 @@
     } = config;
 
     const pool = shuffle(Blindspot.getPackWords(packId));
+    const usedWords = new Set();
 
     const players = playersConfig.map((pc, idx) => {
       let wordObj;
@@ -113,6 +232,7 @@
         wordObj = { word: w, aliases: [w], emoji: '✨', traits: {} };
       } else {
         wordObj = pool[idx % pool.length];
+        if (wordObj && wordObj.word && wordObj.word.en) usedWords.add(wordObj.word.en);
       }
       const palette = PLAYER_COLORS[idx % PLAYER_COLORS.length];
       return {
@@ -126,23 +246,32 @@
         solved: false,
         solvedTurn: null,
         solveRank: null,
+        wordConfirmed: false,
+        justReplaced: false,
         notes: '',
       };
     });
 
     const clampedWinTarget = Math.max(1, Math.min(winTarget, players.length));
 
-    return {
-      status: 'playing', // 'playing' | 'finished'
+    const st = {
+      status: 'preparing', // 'preparing' | 'playing' | 'finished'
       packId,
       winTarget: clampedWinTarget,
       solvedCount: 0,
       players,
-      turns: [createTurn(1, players)],
+      turns: [],
       currentTurnIndex: 0,
+      usedWords,
+      prepareRound: 1,
+      prepareVotes: Object.fromEntries(players.map((p) => [p.id, {}])),
+      prepareSubmitted: {},
       viewerId: players[0].id,
-      lastEvent: null,
+      lastEvent: { type: 'prepare_started' },
     };
+
+    runBotsForPrepare(st);
+    return st;
   }
 
   function getCurrentTurn(state) {
@@ -789,6 +918,10 @@
   Blindspot.getTargetsForPhase2 = getTargetsForPhase2;
   Blindspot.getTargetsForPhase3Answer = getTargetsForPhase3Answer;
   Blindspot.getPhase3EligiblePlayers = getPhase3EligiblePlayers;
+  Blindspot.getTargetsForPrepare = getTargetsForPrepare;
+  Blindspot.setPrepareVote = setPrepareVote;
+  Blindspot.submitPrepare = submitPrepare;
+  Blindspot.runBotsForPrepare = runBotsForPrepare;
   Blindspot.submitPhase1 = submitPhase1;
   Blindspot.unlockPhase1 = unlockPhase1;
   Blindspot.allPhase1Locked = allPhase1Locked;

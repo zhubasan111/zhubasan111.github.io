@@ -2,7 +2,10 @@
   const B = (global.Blindspot = global.Blindspot || {});
 
   const MAX_PLAYERS = 8;
+  const MAX_OBSERVERS = 16;
   const PEER_PREFIX = 'blindspot-room-';
+  const HEARTBEAT_INTERVAL_MS = 4000;
+  const HEARTBEAT_TIMEOUT_MS = 11500;
 
   const BOT_PROFILES = [
     { en: 'Maya', zh: '小美' },
@@ -20,6 +23,10 @@
     { urls: 'stun:stun.l.google.com:19302' },
     { urls: 'stun:stun1.l.google.com:19302' },
   ];
+
+  function peerIdForEpoch(code, epoch) {
+    return epoch && epoch > 0 ? `${PEER_PREFIX}${code}-e${epoch}` : `${PEER_PREFIX}${code}`;
+  }
 
   function randHex(len) {
     const bytes = new Uint8Array(Math.ceil(len / 2));
@@ -40,15 +47,6 @@
       return String(10000000 + (buf[0] % 90000000));
     }
     return String(10000000 + Math.floor(Math.random() * 90000000));
-  }
-
-  function shuffle(arr) {
-    const a = arr.slice();
-    for (let i = a.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [a[i], a[j]] = [a[j], a[i]];
-    }
-    return a;
   }
 
   // ---------- Authoritative Room Engine (runs in Host browser) ----------
@@ -98,77 +96,6 @@
     return targets;
   }
 
-  function runBotsPhase1(room) {
-    const turn = getCurrentTurn(room);
-    if (!turn || turn.phase !== 'phase1') return;
-
-    for (const p of room.players) {
-      if (!p.isBot) continue;
-      const entry = turn.entries[p.id];
-      if (entry.skippedSolved || entry.lockedIn) continue;
-
-      const asked = new Set();
-      for (const prevT of room.turns) {
-        const pe = prevT.entries[p.id];
-        if (pe && pe.type === 'ask' && pe.text) {
-          asked.add(B.I18N.pickText(pe.text, 'en'));
-        }
-      }
-
-      const turnsTaken = room.turns.length - 1;
-      const shouldGuess =
-        (turnsTaken >= 3 && Math.random() < 0.35) ||
-        (turnsTaken >= 5 && Math.random() < 0.7);
-
-      if (shouldGuess) {
-        let guessVal = p.wordObj.word;
-        if (Math.random() > 0.55) {
-          const myEn = B.getWordLabel(p.wordObj, 'en');
-          const others = B.getPackWords(room.packId).filter(
-            (w) => B.getWordLabel(w, 'en') !== myEn
-          );
-          if (others.length) {
-            guessVal = others[Math.floor(Math.random() * others.length)].word;
-          }
-        }
-        entry.type = 'guess';
-        entry.text = guessVal;
-        entry.lockedIn = true;
-        entry.autoMatched = B.isExactGuessMatch(B.I18N.pickText(guessVal, 'en'), p.wordObj);
-      } else {
-        const candidates = B.BOT_QUESTIONS.filter((q) => !asked.has(q.text.en));
-        const pool = candidates.length ? candidates : B.BOT_QUESTIONS;
-        const pick = pool[Math.floor(Math.random() * pool.length)];
-        entry.type = 'ask';
-        entry.text = pick.text;
-        entry.lockedIn = true;
-        entry.autoMatched = false;
-      }
-    }
-  }
-
-  function runBotsPhase2(room) {
-    const turn = getCurrentTurn(room);
-    if (!turn || turn.phase !== 'phase2') return;
-
-    for (const p of room.players) {
-      if (!p.isBot) continue;
-      if (turn.phase2Submitted[p.id]) continue;
-
-      for (const t of getTargetsForPhase2(room, turn, p.id)) {
-        if (t.kind === 'question') {
-          const ans = B.inferBotAnswer(t.entry.text, t.player.wordObj);
-          t.entry.votes[p.id] = ans;
-        } else {
-          const guessStr = B.I18N.pickText(t.entry.text);
-          const ok = B.isExactGuessMatch(guessStr, t.player.wordObj);
-          t.entry.votes[p.id] = ok ? 'correct' : 'wrong';
-        }
-      }
-      turn.phase2Submitted[p.id] = true;
-    }
-  }
-
   function getTargetsForPhase3Answer(room, turn, responderId) {
     const targets = [];
     for (const p of room.players) {
@@ -197,6 +124,61 @@
     const candidates = B.BOT_QUESTIONS.filter((q) => !asked.has(q.text.en));
     const pool = candidates.length ? candidates : B.BOT_QUESTIONS;
     return pool[Math.floor(Math.random() * pool.length)].text;
+  }
+
+  function runBotsPhase1(room) {
+    const turn = getCurrentTurn(room);
+    if (!turn || turn.phase !== 'phase1') return;
+    for (const p of room.players) {
+      if (!p.isBot) continue;
+      const entry = turn.entries[p.id];
+      if (entry.skippedSolved || entry.lockedIn) continue;
+
+      const turnsTaken = room.turns.length - 1;
+      const shouldGuess =
+        (turnsTaken >= 3 && Math.random() < 0.35) ||
+        (turnsTaken >= 5 && Math.random() < 0.7);
+
+      if (shouldGuess) {
+        let guessVal = p.wordObj.word;
+        if (Math.random() > 0.55) {
+          const myEn = B.getWordLabel(p.wordObj, 'en');
+          const others = B.getPackWords(room.packId).filter(
+            (w) => B.getWordLabel(w, 'en') !== myEn
+          );
+          if (others.length) {
+            guessVal = others[Math.floor(Math.random() * others.length)].word;
+          }
+        }
+        entry.type = 'guess';
+        entry.text = guessVal;
+        entry.lockedIn = true;
+        entry.autoMatched = B.isExactGuessMatch(B.I18N.pickText(guessVal, 'en'), p.wordObj);
+      } else {
+        entry.type = 'ask';
+        entry.text = pickBotQuestion(room, p);
+        entry.lockedIn = true;
+        entry.autoMatched = false;
+      }
+    }
+  }
+
+  function runBotsPhase2(room) {
+    const turn = getCurrentTurn(room);
+    if (!turn || turn.phase !== 'phase2') return;
+    for (const p of room.players) {
+      if (!p.isBot || turn.phase2Submitted[p.id]) continue;
+      for (const t of getTargetsForPhase2(room, turn, p.id)) {
+        if (t.kind === 'question') {
+          t.entry.votes[p.id] = B.inferBotAnswer(t.entry.text, t.player.wordObj);
+        } else {
+          const guessStr = B.I18N.pickText(t.entry.text);
+          const ok = B.isExactGuessMatch(guessStr, t.player.wordObj);
+          t.entry.votes[p.id] = ok ? 'correct' : 'wrong';
+        }
+      }
+      turn.phase2Submitted[p.id] = true;
+    }
   }
 
   function runBotsPhase3Ask(room) {
@@ -371,9 +353,7 @@
     const humansPending = room.players.some(
       (p) => !p.isBot && !turn.entries[p.id].lockedIn
     );
-    if (!humansPending) {
-      runBotsPhase1(room);
-    }
+    if (!humansPending) runBotsPhase1(room);
 
     const allLocked = room.players.every((p) => {
       const e = turn.entries[p.id];
@@ -403,13 +383,217 @@
     }
   }
 
+  // ---------- Word-Prepare Engine ----------
+
+  function drawFreshWord(room, excludeEnSet) {
+    const pool = B.getPackWords(room.packId);
+    if (!room.usedWords) room.usedWords = new Set();
+    let candidates = pool.filter(
+      (w) => !excludeEnSet.has(w.word.en) && !room.usedWords.has(w.word.en)
+    );
+    if (!candidates.length) {
+      room.usedWords.clear();
+      for (const e of excludeEnSet) room.usedWords.add(e);
+      candidates = pool.filter((w) => !excludeEnSet.has(w.word.en));
+    }
+    if (!candidates.length) candidates = pool.slice();
+    const pick = candidates[Math.floor(Math.random() * candidates.length)];
+    room.usedWords.add(pick.word.en);
+    return pick;
+  }
+
+  function getTargetsForPrepare(room, responderId) {
+    return room.players.filter((p) => p.id !== responderId && !p.wordConfirmed);
+  }
+
+  function runBotsPrepare(room) {
+    if (room.status !== 'preparing') return;
+    for (const p of room.players) {
+      if (!p.isBot || room.prepareSubmitted[p.id]) continue;
+      for (const t of getTargetsForPrepare(room, p.id)) {
+        if (!room.prepareVotes[t.id]) room.prepareVotes[t.id] = {};
+        room.prepareVotes[t.id][p.id] = 'know';
+      }
+      room.prepareSubmitted[p.id] = true;
+    }
+  }
+
+  function startPrepareRound(room, replacedIds) {
+    room.prepareSubmitted = {};
+    for (const p of room.players) {
+      if (getTargetsForPrepare(room, p.id).length === 0) {
+        room.prepareSubmitted[p.id] = true;
+      }
+    }
+    runBotsPrepare(room);
+    if (replacedIds.length) {
+      room.lastEvent = {
+        type: 'words_replaced',
+        replacedIds,
+        round: room.prepareRound,
+      };
+    } else {
+      room.lastEvent = { type: 'prepare_started' };
+    }
+    if (room.players.every((pl) => room.prepareSubmitted[pl.id])) {
+      finishPrepareRound(room);
+    }
+  }
+
+  function finishPrepareRound(room) {
+    if (room.status !== 'preparing') return;
+    const replacedIds = [];
+    for (const p of room.players) {
+      if (p.wordConfirmed) continue;
+      const votes = room.prepareVotes[p.id] || {};
+      if (Object.values(votes).some((v) => v === 'unknown')) {
+        replacedIds.push(p.id);
+      } else {
+        p.wordConfirmed = true;
+        p.justReplaced = false;
+      }
+    }
+
+    if (replacedIds.length) {
+      const replacedSet = new Set(replacedIds);
+      const currentEn = new Set();
+      for (const pl of room.players) {
+        if (pl.wordObj && !replacedSet.has(pl.id)) currentEn.add(pl.wordObj.word.en);
+      }
+      for (const pl of room.players) {
+        if (replacedSet.has(pl.id)) {
+          const nw = drawFreshWord(room, currentEn);
+          pl.wordObj = nw;
+          currentEn.add(nw.word.en);
+          pl.wordConfirmed = false;
+          pl.justReplaced = true;
+          room.prepareVotes[pl.id] = {};
+        } else {
+          pl.justReplaced = false;
+        }
+      }
+      room.prepareRound += 1;
+      startPrepareRound(room, replacedIds);
+    } else {
+      for (const pl of room.players) pl.justReplaced = false;
+      room.status = 'playing';
+      room.turns = [createTurn(1, room.players)];
+      room.currentTurnIndex = 0;
+      room.lastEvent = { type: 'game_started' };
+    }
+  }
+
+  function nudgeRoomProgression(room) {
+    // Called after a disconnected human seat is auto-taken over by a Bot so game never stalls
+    if (room.status === 'preparing') {
+      runBotsPrepare(room);
+      if (room.players.every((pl) => room.prepareSubmitted[pl.id])) {
+        finishPrepareRound(room);
+      }
+    } else if (room.status === 'playing') {
+      const turn = getCurrentTurn(room);
+      if (!turn) return;
+      if (turn.phase === 'phase1') {
+        maybeAdvanceFromPhase1(room);
+      } else if (turn.phase === 'phase2') {
+        runBotsPhase2(room);
+        if (room.players.every((pl) => turn.phase2Submitted[pl.id])) {
+          resolveTurn(room);
+        }
+      } else if (turn.phase === 'phase3_ask') {
+        maybeAdvanceFromPhase3Ask(room);
+      } else if (turn.phase === 'phase3_answer') {
+        runBotsPhase3Answer(room);
+        if (room.players.every((pl) => turn.phase3Submitted[pl.id])) {
+          finishPhase3Answer(room);
+        }
+      }
+    }
+  }
+
+  // ---------- Failover Backup Serialization & Election ----------
+
+  function serializeBackup(room) {
+    return JSON.parse(
+      JSON.stringify({
+        code: room.code,
+        hostId: room.hostId,
+        epoch: room.epoch || 0,
+        status: room.status,
+        packId: room.packId,
+        winTarget: room.winTarget,
+        solvedCount: room.solvedCount,
+        players: room.players,
+        observers: room.observers || [],
+        turns: room.turns,
+        currentTurnIndex: room.currentTurnIndex,
+        usedWords: Array.from(room.usedWords || []),
+        prepareRound: room.prepareRound || 1,
+        prepareVotes: room.prepareVotes || {},
+        prepareSubmitted: room.prepareSubmitted || {},
+        lastEvent: room.lastEvent,
+        version: room.version,
+      })
+    );
+  }
+
+  function restoreBackup(backup, newHostId, newEpoch) {
+    const clone = JSON.parse(JSON.stringify(backup));
+    const oldHostId = clone.hostId;
+    clone.usedWords = new Set(clone.usedWords || []);
+    clone.observers = Array.isArray(clone.observers) ? clone.observers : [];
+    clone.hostId = newHostId;
+    clone.epoch = newEpoch;
+
+    if (clone.status === 'lobby') {
+      // In lobby, remove the departed old host cleanly
+      clone.players = clone.players.filter((p) => p.id !== oldHostId);
+      clone.players.forEach((pl, i) => {
+        pl.color = B.PLAYER_COLORS[i % B.PLAYER_COLORS.length];
+      });
+    } else {
+      // Mid-game: keep departed old host's column intact, auto-convert to Bot so game never stalls
+      // (can reclaim human seat if they rejoin with their saved token!)
+      const oldHost = clone.players.find((p) => p.id === oldHostId);
+      if (oldHost && !oldHost.isBot) {
+        oldHost.isBot = true;
+        oldHost.disconnectedHuman = true;
+      }
+      nudgeRoomProgression(clone);
+    }
+
+    return clone;
+  }
+
+  function computeFailoverCandidates(backup) {
+    if (!backup || !Array.isArray(backup.players)) return [];
+    const humans = backup.players.filter((p) => !p.isBot);
+    if (!humans.length) return [];
+    const oldIdx = humans.findIndex((p) => p.id === backup.hostId);
+    if (oldIdx < 0) return humans.slice();
+    if (humans.length <= 1) return [];
+    const ordered = [];
+    for (let offset = 1; offset < humans.length; offset++) {
+      const idx = (oldIdx + offset) % humans.length;
+      const cand = humans[idx];
+      if (cand && cand.id !== backup.hostId) ordered.push(cand);
+    }
+    return ordered;
+  }
+
+  // ---------- Redacted View Serialization ----------
+
   function serializeRoomForPlayer(room, viewerId) {
+    const observersList = room.observers || [];
+    const isObserver = observersList.some((o) => o.id === viewerId);
+
     const playersOut = room.players.map((p) => {
       const isViewer = p.id === viewerId;
-      const canSeeWord =
-        room.status === 'finished' ||
-        p.solved ||
-        (room.status === 'playing' && !isViewer);
+      const canSeeWord = isObserver
+        ? room.status === 'finished' || p.solved
+        : room.status === 'finished' ||
+          p.solved ||
+          ((room.status === 'preparing' || room.status === 'playing') && !isViewer);
       return {
         id: p.id,
         name: p.name,
@@ -419,6 +603,8 @@
         solved: p.solved,
         solvedTurn: p.solvedTurn,
         solveRank: p.solveRank,
+        wordConfirmed: Boolean(p.wordConfirmed),
+        justReplaced: Boolean(p.justReplaced) && !isViewer,
         word: canSeeWord && p.wordObj ? p.wordObj.word : null,
         emoji: canSeeWord && p.wordObj ? p.wordObj.emoji : null,
       };
@@ -531,7 +717,7 @@
               followup: null,
             };
           } else {
-            const myVote = entry.votes[viewerId];
+            const myVote = isObserver ? null : entry.votes[viewerId];
             entriesOut[pid] = {
               playerId: pid,
               skippedSolved: entry.skippedSolved,
@@ -542,12 +728,11 @@
               answeredCount: Object.keys(entry.votes).length,
               resolved: false,
               guessCorrect: null,
-              autoMatched: entry.autoMatched,
+              autoMatched: isObserver ? false : entry.autoMatched,
               followup: null,
             };
           }
         } else {
-          // phase3_ask, phase3_answer, or completed: Phase 1 & Phase 2 are finalized
           entriesOut[pid] = {
             playerId: pid,
             skippedSolved: entry.skippedSolved,
@@ -572,18 +757,33 @@
       };
     });
 
+    const prepareMyVotes = {};
+    if (room.status === 'preparing') {
+      for (const p of room.players) {
+        if (p.id === viewerId) continue;
+        const v = ((room.prepareVotes && room.prepareVotes[p.id]) || {})[viewerId];
+        if (v) prepareMyVotes[p.id] = v;
+      }
+    }
+
     return {
       mode: 'online',
       transport: 'p2p',
       roomCode: room.code,
+      epoch: room.epoch || 0,
       hostId: room.hostId,
       status: room.status,
       packId: room.packId,
       winTarget: room.winTarget,
       solvedCount: room.solvedCount,
       players: playersOut,
+      observers: observersList.map((o) => ({ id: o.id, name: o.name })),
+      isObserver,
       turns: turnsOut,
       currentTurnIndex: room.currentTurnIndex,
+      prepareRound: room.prepareRound || 1,
+      prepareMyVotes,
+      prepareSubmitted: Object.assign({}, room.prepareSubmitted || {}),
       viewerId,
       lastEvent: room.lastEvent,
       version: room.version,
@@ -591,6 +791,15 @@
   }
 
   function applyActionToRoom(room, playerId, token, action, payload) {
+    if (action === 'leave') {
+      const obsIdx = (room.observers || []).findIndex(
+        (o) => o.id === playerId && o.token === token
+      );
+      if (obsIdx >= 0) {
+        room.observers.splice(obsIdx, 1);
+        return { ok: true };
+      }
+    }
     const player = room.players.find((p) => p.id === playerId && p.token === token);
     if (!player) return { error: 'unauthorized' };
     const isHost = player.id === room.hostId;
@@ -625,6 +834,8 @@
         solved: false,
         solvedTurn: null,
         solveRank: null,
+        wordConfirmed: false,
+        justReplaced: false,
       });
       return { ok: true };
     }
@@ -641,20 +852,62 @@
     if (action === 'start') {
       if (!isHost) return { error: 'host_only' };
       if (room.players.length < 2) return { error: 'need_at_least_two_players' };
-      const pool = shuffle(B.getPackWords(room.packId));
+      room.usedWords = new Set();
+      const currentEn = new Set();
       room.players.forEach((pl, i) => {
-        pl.wordObj = pool[i % pool.length];
+        const w = drawFreshWord(room, currentEn);
+        pl.wordObj = w;
+        currentEn.add(w.word.en);
         pl.solved = false;
         pl.solvedTurn = null;
         pl.solveRank = null;
+        pl.wordConfirmed = false;
+        pl.justReplaced = false;
         pl.color = B.PLAYER_COLORS[i % B.PLAYER_COLORS.length];
       });
       room.winTarget = Math.max(1, Math.min(room.winTarget, room.players.length));
       room.solvedCount = 0;
-      room.status = 'playing';
-      room.turns = [createTurn(1, room.players)];
+      room.status = 'preparing';
+      room.turns = [];
       room.currentTurnIndex = 0;
-      room.lastEvent = { type: 'game_started' };
+      room.prepareRound = 1;
+      room.prepareVotes = {};
+      for (const pl of room.players) room.prepareVotes[pl.id] = {};
+      startPrepareRound(room, []);
+      return { ok: true };
+    }
+
+    if (action === 'prepare/vote') {
+      if (room.status !== 'preparing') return { error: 'not_preparing' };
+      if (room.prepareSubmitted[player.id]) return { error: 'already_submitted' };
+      const targetId = String(payload.targetPlayerId || '');
+      const vote = String(payload.vote || '');
+      if (targetId === player.id || !['know', 'unknown'].includes(vote)) return { error: 'invalid_vote' };
+      const target = room.players.find((pl) => pl.id === targetId);
+      if (!target || target.wordConfirmed) return { error: 'invalid_target' };
+      if (!room.prepareVotes[targetId]) room.prepareVotes[targetId] = {};
+      room.prepareVotes[targetId][player.id] = vote;
+      return { ok: true };
+    }
+
+    if (action === 'prepare/submit') {
+      if (room.status !== 'preparing') return { error: 'not_preparing' };
+      const targets = getTargetsForPrepare(room, player.id);
+      if (payload.knowAll) {
+        for (const t of targets) {
+          if (!room.prepareVotes[t.id]) room.prepareVotes[t.id] = {};
+          room.prepareVotes[t.id][player.id] = 'know';
+        }
+      } else {
+        if (!targets.every((t) => Boolean((room.prepareVotes[t.id] || {})[player.id]))) {
+          return { error: 'incomplete_votes' };
+        }
+      }
+      room.prepareSubmitted[player.id] = true;
+      runBotsPrepare(room);
+      if (room.players.every((pl) => room.prepareSubmitted[pl.id])) {
+        finishPrepareRound(room);
+      }
       return { ok: true };
     }
 
@@ -777,13 +1030,46 @@
       room.turns = [];
       room.currentTurnIndex = 0;
       room.solvedCount = 0;
+      room.usedWords = new Set();
+      room.prepareRound = 1;
+      room.prepareVotes = {};
+      room.prepareSubmitted = {};
       room.lastEvent = null;
+      // Clean out any disconnected humans who were auto-converted to bots mid-game
+      room.players = room.players.filter((pl) => !pl.disconnectedHuman);
       for (const pl of room.players) {
         pl.wordObj = null;
         pl.solved = false;
         pl.solvedTurn = null;
         pl.solveRank = null;
+        pl.wordConfirmed = false;
+        pl.justReplaced = false;
       }
+      // Promote waiting observers into the player roster up to MAX_PLAYERS
+      const remainingObs = [];
+      for (const obs of room.observers || []) {
+        if (room.players.length < MAX_PLAYERS) {
+          room.players.push({
+            id: obs.id,
+            token: obs.token,
+            name: obs.name,
+            isBot: false,
+            color: B.PLAYER_COLORS[room.players.length % B.PLAYER_COLORS.length],
+            wordObj: null,
+            solved: false,
+            solvedTurn: null,
+            solveRank: null,
+            wordConfirmed: false,
+            justReplaced: false,
+          });
+        } else {
+          remainingObs.push(obs);
+        }
+      }
+      room.observers = remainingObs;
+      room.players.forEach((pl, i) => {
+        pl.color = B.PLAYER_COLORS[i % B.PLAYER_COLORS.length];
+      });
       return { ok: true };
     }
 
@@ -793,6 +1079,10 @@
         room.players.forEach((pl, i) => {
           pl.color = B.PLAYER_COLORS[i % B.PLAYER_COLORS.length];
         });
+      } else if (!isHost) {
+        player.isBot = true;
+        player.disconnectedHuman = true;
+        nudgeRoomProgression(room);
       }
       return { ok: true };
     }
@@ -800,23 +1090,39 @@
     return { error: 'unknown_action' };
   }
 
-  // ---------- PeerJS P2P Transport Controller ----------
+  // ---------- PeerJS P2P Transport + Automatic Host Failover ----------
 
   let activePeer = null;
   let role = null; // 'host' | 'guest'
   let hostRoom = null;
   let hostConns = new Map(); // playerId -> DataConnection
   let guestConn = null;
-  let guestSession = null; // { roomCode, playerId, token }
+  let guestSession = null; // { roomCode, playerId, token, epoch }
+  let latestBackup = null;
+  let heartbeatTimer = null;
+  let lastPongAt = 0;
+  let failoverInProgress = false;
+  let intentionalLeave = false;
+
   let stateCallback = null;
   let disconnectCallback = null;
+  let failoverCallback = null;
 
-  function setCallbacks({ onState, onDisconnect }) {
+  function setCallbacks({ onState, onDisconnect, onFailover }) {
     stateCallback = onState || null;
     disconnectCallback = onDisconnect || null;
+    failoverCallback = onFailover || null;
+  }
+
+  function stopHeartbeat() {
+    if (heartbeatTimer) {
+      clearInterval(heartbeatTimer);
+      heartbeatTimer = null;
+    }
   }
 
   function cleanup() {
+    stopHeartbeat();
     for (const conn of hostConns.values()) {
       try { conn.close(); } catch (_) {}
     }
@@ -832,115 +1138,95 @@
     role = null;
     hostRoom = null;
     guestSession = null;
+    latestBackup = null;
+    failoverInProgress = false;
   }
 
   function broadcastHostRoom() {
     if (!hostRoom) return;
     hostRoom.version += 1;
-    // Push personalized redacted state to every connected guest
+    const backup = serializeBackup(hostRoom);
+    const observerIds = new Set((hostRoom.observers || []).map((o) => o.id));
     for (const [pid, conn] of hostConns.entries()) {
       if (conn && conn.open) {
         try {
-          conn.send({
+          const msg = {
             type: 'state',
             state: serializeRoomForPlayer(hostRoom, pid),
-          });
+            epoch: hostRoom.epoch || 0,
+          };
+          // Never send secret backup snapshot to observers
+          if (!observerIds.has(pid)) {
+            msg.backup = backup;
+          }
+          conn.send(msg);
         } catch (_) {}
       }
     }
-    // Notify host UI
     if (stateCallback) {
       stateCallback(serializeRoomForPlayer(hostRoom, hostRoom.hostId));
     }
   }
 
-  function openHostPeerWithRetry(attempt = 0) {
-    return new Promise((resolve, reject) => {
-      if (typeof global.Peer === 'undefined') {
-        const err = new Error('p2p_unavailable');
-        err.code = 'p2p_unavailable';
-        reject(err);
-        return;
-      }
-      const code = generate8DigitCode();
-      const peer = new global.Peer(PEER_PREFIX + code, {
-        config: { iceServers: ICE_SERVERS },
-      });
-
-      let settled = false;
-      const timer = setTimeout(() => {
-        if (!settled) {
-          settled = true;
-          try { peer.destroy(); } catch (_) {}
-          const err = new Error('p2p_timeout');
-          err.code = 'p2p_timeout';
-          reject(err);
-        }
-      }, 12000);
-
-      peer.on('open', () => {
-        if (settled) return;
-        settled = true;
-        clearTimeout(timer);
-        resolve({ peer, code });
-      });
-
-      peer.on('error', (err) => {
-        if (settled) return;
-        settled = true;
-        clearTimeout(timer);
-        try { peer.destroy(); } catch (_) {}
-        if (err && err.type === 'unavailable-id' && attempt < 5) {
-          openHostPeerWithRetry(attempt + 1).then(resolve, reject);
-        } else {
-          const e = new Error('p2p_failed');
-          e.code = 'p2p_failed';
-          reject(e);
-        }
-      });
-    });
-  }
-
-  async function createRoom({ playerName, packId = 'mixed', winTarget = 2 }) {
-    cleanup();
-    const { peer, code } = await openHostPeerWithRetry(0);
-
-    const playerId = 'p_' + randHex(8);
-    const token = randHex(24);
-    const hostPlayer = {
-      id: playerId,
-      token,
-      name: String(playerName || '').trim().slice(0, 24),
-      isBot: false,
-      color: B.PLAYER_COLORS[0],
-      wordObj: null,
-      solved: false,
-      solvedTurn: null,
-      solveRank: null,
-    };
-
-    hostRoom = {
-      code,
-      hostId: playerId,
-      status: 'lobby',
-      packId: packId === 'mixed' || B.WORD_PACKS[packId] ? packId : 'mixed',
-      winTarget: Math.max(1, Math.min(Number(winTarget) || 2, MAX_PLAYERS)),
-      solvedCount: 0,
-      players: [hostPlayer],
-      turns: [],
-      currentTurnIndex: 0,
-      lastEvent: null,
-      version: 1,
-    };
-
-    activePeer = peer;
-    role = 'host';
-
+  function attachHostPeerListeners(peer) {
     peer.on('connection', (conn) => {
       let boundPlayerId = null;
 
       conn.on('data', (msg) => {
         if (!msg || typeof msg !== 'object' || !hostRoom) return;
+
+        if (msg.type === 'ping') {
+          try { conn.send({ type: 'pong' }); } catch (_) {}
+          return;
+        }
+
+        if (msg.type === 'rejoin') {
+          const pl = hostRoom.players.find(
+            (p) => p.id === msg.playerId && p.token && p.token === msg.token
+          );
+          if (pl) {
+            boundPlayerId = pl.id;
+            hostConns.set(pl.id, conn);
+            // Reclaim seat if it had been auto-converted to bot during disconnect
+            if (pl.disconnectedHuman) {
+              pl.isBot = false;
+              pl.disconnectedHuman = false;
+            }
+            const guestState = serializeRoomForPlayer(hostRoom, pl.id);
+            conn.send({
+              type: 'rejoined',
+              roomCode: hostRoom.code,
+              playerId: pl.id,
+              token: pl.token,
+              epoch: hostRoom.epoch || 0,
+              state: guestState,
+              backup: serializeBackup(hostRoom),
+            });
+            broadcastHostRoom();
+            return;
+          }
+          const obs = (hostRoom.observers || []).find(
+            (o) => o.id === msg.playerId && o.token && o.token === msg.token
+          );
+          if (obs) {
+            boundPlayerId = obs.id;
+            hostConns.set(obs.id, conn);
+            const obsState = serializeRoomForPlayer(hostRoom, obs.id);
+            conn.send({
+              type: 'rejoined',
+              roomCode: hostRoom.code,
+              playerId: obs.id,
+              token: obs.token,
+              epoch: hostRoom.epoch || 0,
+              isObserver: true,
+              state: obsState,
+            });
+            broadcastHostRoom();
+            return;
+          }
+          conn.send({ type: 'error', error: 'unauthorized' });
+          return;
+        }
 
         if (msg.type === 'join') {
           const name = String(msg.playerName || '').trim().slice(0, 24);
@@ -949,7 +1235,27 @@
             return;
           }
           if (hostRoom.status !== 'lobby') {
-            conn.send({ type: 'error', error: 'game_already_started' });
+            hostRoom.observers = hostRoom.observers || [];
+            if (hostRoom.observers.length >= MAX_OBSERVERS) {
+              conn.send({ type: 'error', error: 'room_full' });
+              return;
+            }
+            const oid = 'o_' + randHex(8);
+            const otok = randHex(24);
+            boundPlayerId = oid;
+            hostConns.set(oid, conn);
+            hostRoom.observers.push({ id: oid, token: otok, name });
+            const obsState = serializeRoomForPlayer(hostRoom, oid);
+            conn.send({
+              type: 'joined',
+              roomCode: hostRoom.code,
+              playerId: oid,
+              token: otok,
+              epoch: hostRoom.epoch || 0,
+              isObserver: true,
+              state: obsState,
+            });
+            broadcastHostRoom();
             return;
           }
           if (hostRoom.players.length >= MAX_PLAYERS) {
@@ -972,6 +1278,8 @@
             solved: false,
             solvedTurn: null,
             solveRank: null,
+            wordConfirmed: false,
+            justReplaced: false,
           });
 
           const guestState = serializeRoomForPlayer(hostRoom, pid);
@@ -980,7 +1288,9 @@
             roomCode: hostRoom.code,
             playerId: pid,
             token: ptok,
+            epoch: hostRoom.epoch || 0,
             state: guestState,
+            backup: serializeBackup(hostRoom),
           });
           broadcastHostRoom();
           return;
@@ -1002,28 +1312,50 @@
 
       conn.on('close', () => {
         if (!boundPlayerId || !hostRoom) return;
-        hostConns.delete(boundPlayerId);
+        // Only clean up if this is still the active connection for this player
+        if (hostConns.get(boundPlayerId) === conn) {
+          hostConns.delete(boundPlayerId);
+        }
+        // Observer disconnect: brief grace period so tab refresh can rejoin cleanly
+        const obsExists = (hostRoom.observers || []).some((o) => o.id === boundPlayerId);
+        if (obsExists) {
+          setTimeout(() => {
+            if (!hostRoom || hostConns.has(boundPlayerId)) return;
+            const idx = (hostRoom.observers || []).findIndex((o) => o.id === boundPlayerId);
+            if (idx >= 0) {
+              hostRoom.observers.splice(idx, 1);
+              broadcastHostRoom();
+            }
+          }, 8000);
+          return;
+        }
         if (hostRoom.status === 'lobby') {
           hostRoom.players = hostRoom.players.filter((pl) => pl.id !== boundPlayerId);
           hostRoom.players.forEach((pl, i) => {
             pl.color = B.PLAYER_COLORS[i % B.PLAYER_COLORS.length];
           });
           broadcastHostRoom();
+        } else {
+          // Mid-game guest disconnect: convert to Bot after brief grace so game never stalls
+          const departing = hostRoom.players.find((pl) => pl.id === boundPlayerId);
+          if (departing && !departing.isBot) {
+            setTimeout(() => {
+              if (!hostRoom || hostConns.has(boundPlayerId)) return;
+              const pNow = hostRoom.players.find((pl) => pl.id === boundPlayerId);
+              if (pNow && !pNow.isBot && hostRoom.status !== 'lobby') {
+                pNow.isBot = true;
+                pNow.disconnectedHuman = true;
+                nudgeRoomProgression(hostRoom);
+                broadcastHostRoom();
+              }
+            }, 6000);
+          }
         }
       });
     });
-
-    const initialState = serializeRoomForPlayer(hostRoom, playerId);
-    return {
-      roomCode: code,
-      playerId,
-      token,
-      state: initialState,
-    };
   }
 
-  function joinRoom(code, { playerName }) {
-    cleanup();
+  function openPeerWithId(peerId) {
     return new Promise((resolve, reject) => {
       if (typeof global.Peer === 'undefined') {
         const err = new Error('p2p_unavailable');
@@ -1031,85 +1363,496 @@
         reject(err);
         return;
       }
-
-      const peer = new global.Peer({
-        config: { iceServers: ICE_SERVERS },
-      });
-      activePeer = peer;
-      role = 'guest';
+      const peer = peerId
+        ? new global.Peer(peerId, { config: { iceServers: ICE_SERVERS } })
+        : new global.Peer({ config: { iceServers: ICE_SERVERS } });
 
       let settled = false;
-      const fail = (errCode) => {
+      const timer = setTimeout(() => {
+        if (!settled) {
+          settled = true;
+          try { peer.destroy(); } catch (_) {}
+          const err = new Error('p2p_timeout');
+          err.code = 'p2p_timeout';
+          reject(err);
+        }
+      }, 10000);
+
+      peer.on('open', () => {
         if (settled) return;
         settled = true;
         clearTimeout(timer);
-        cleanup();
-        const err = new Error(errCode);
-        err.code = errCode;
-        reject(err);
+        resolve(peer);
+      });
+
+      peer.on('error', (err) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        try { peer.destroy(); } catch (_) {}
+        const e = new Error(err && err.type ? err.type : 'p2p_failed');
+        e.code = err && err.type ? err.type : 'p2p_failed';
+        reject(e);
+      });
+    });
+  }
+
+  async function openHostPeerWithRetry(attempt = 0) {
+    const code = generate8DigitCode();
+    try {
+      const peer = await openPeerWithId(peerIdForEpoch(code, 0));
+      return { peer, code };
+    } catch (err) {
+      if (err.code === 'unavailable-id' && attempt < 5) {
+        return openHostPeerWithRetry(attempt + 1);
+      }
+      throw err;
+    }
+  }
+
+  async function createRoom({ playerName, packId = 'mixed', winTarget = 2 }) {
+    intentionalLeave = false;
+    cleanup();
+    const { peer, code } = await openHostPeerWithRetry(0);
+
+    const playerId = 'p_' + randHex(8);
+    const token = randHex(24);
+    const hostPlayer = {
+      id: playerId,
+      token,
+      name: String(playerName || '').trim().slice(0, 24),
+      isBot: false,
+      color: B.PLAYER_COLORS[0],
+      wordObj: null,
+      solved: false,
+      solvedTurn: null,
+      solveRank: null,
+      wordConfirmed: false,
+      justReplaced: false,
+    };
+
+    hostRoom = {
+      code,
+      hostId: playerId,
+      epoch: 0,
+      status: 'lobby',
+      packId: packId === 'mixed' || B.WORD_PACKS[packId] ? packId : 'mixed',
+      winTarget: Math.max(1, Math.min(Number(winTarget) || 2, MAX_PLAYERS)),
+      solvedCount: 0,
+      players: [hostPlayer],
+      observers: [],
+      turns: [],
+      currentTurnIndex: 0,
+      usedWords: new Set(),
+      prepareRound: 1,
+      prepareVotes: {},
+      prepareSubmitted: {},
+      lastEvent: null,
+      version: 1,
+    };
+
+    activePeer = peer;
+    role = 'host';
+    attachHostPeerListeners(peer);
+
+    return {
+      roomCode: code,
+      playerId,
+      token,
+      epoch: 0,
+      state: serializeRoomForPlayer(hostRoom, playerId),
+    };
+  }
+
+  function startGuestHeartbeat(conn) {
+    stopHeartbeat();
+    lastPongAt = Date.now();
+    heartbeatTimer = setInterval(() => {
+      if (role !== 'guest' || !conn || !conn.open) return;
+      if (Date.now() - lastPongAt > HEARTBEAT_TIMEOUT_MS) {
+        stopHeartbeat();
+        triggerHostFailover();
+        return;
+      }
+      try { conn.send({ type: 'ping' }); } catch (_) {}
+    }, HEARTBEAT_INTERVAL_MS);
+  }
+
+  function bindGuestConnectionHandlers(conn, peer) {
+    guestConn = conn;
+    startGuestHeartbeat(conn);
+
+    conn.on('data', (msg) => {
+      if (!msg || typeof msg !== 'object') return;
+      if (msg.type === 'pong') {
+        lastPongAt = Date.now();
+        return;
+      }
+      if (msg.type === 'state') {
+        lastPongAt = Date.now();
+        if (msg.backup) latestBackup = msg.backup;
+        if (typeof msg.epoch === 'number' && guestSession) {
+          guestSession.epoch = msg.epoch;
+        }
+        if (stateCallback) stateCallback(msg.state);
+      }
+    });
+
+    conn.on('close', () => {
+      if (guestConn !== conn) return;
+      stopHeartbeat();
+      if (!intentionalLeave && !failoverInProgress) {
+        triggerHostFailover();
+      }
+    });
+
+    conn.on('error', () => {
+      if (guestConn !== conn) return;
+      stopHeartbeat();
+      if (!intentionalLeave && !failoverInProgress) {
+        triggerHostFailover();
+      }
+    });
+
+    // Also monitor WebRTC ICE disconnect for abrupt sleep/network drop
+    if (conn.peerConnection) {
+      conn.peerConnection.addEventListener('iceconnectionstatechange', () => {
+        if (guestConn !== conn) return;
+        const st = conn.peerConnection.iceConnectionState;
+        if (st === 'failed' && !intentionalLeave && !failoverInProgress) {
+          stopHeartbeat();
+          triggerHostFailover();
+        }
+      });
+    }
+  }
+
+  function connectAndHandshake(targetPeerId, handshakeMsg, timeoutMs = 8000) {
+    return new Promise(async (resolve, reject) => {
+      let peer = null;
+      let settled = false;
+      const fail = (code) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        if (peer) {
+          try { peer.destroy(); } catch (_) {}
+        }
+        const e = new Error(code);
+        e.code = code;
+        reject(e);
       };
 
-      const timer = setTimeout(() => fail('room_not_found'), 12000);
+      const timer = setTimeout(() => fail('room_not_found'), timeoutMs);
 
-      peer.on('open', () => {
-        const conn = peer.connect(PEER_PREFIX + code, { reliable: true });
-        guestConn = conn;
+      try {
+        peer = await openPeerWithId(null);
+      } catch (err) {
+        fail(err.code || 'p2p_failed');
+        return;
+      }
 
-        conn.on('open', () => {
-          conn.send({ type: 'join', playerName });
-        });
+      if (settled) {
+        try { peer.destroy(); } catch (_) {}
+        return;
+      }
 
-        conn.on('data', (msg) => {
-          if (!msg || typeof msg !== 'object') return;
-          if (msg.type === 'error' && !settled) {
-            fail(msg.error || 'room_not_found');
-            return;
+      const conn = peer.connect(targetPeerId, { reliable: true });
+
+      conn.on('open', () => {
+        try { conn.send(handshakeMsg); } catch (_) { fail('room_not_found'); }
+      });
+
+      conn.on('data', (msg) => {
+        if (settled || !msg || typeof msg !== 'object') return;
+        if (msg.type === 'error') {
+          fail(msg.error || 'room_not_found');
+          return;
+        }
+        if (msg.type === 'joined' || msg.type === 'rejoined') {
+          settled = true;
+          clearTimeout(timer);
+          resolve({ peer, conn, msg });
+        }
+      });
+
+      conn.on('close', () => {
+        if (!settled) fail('room_not_found');
+      });
+      conn.on('error', () => {
+        if (!settled) fail('room_not_found');
+      });
+      peer.on('error', (err) => {
+        if (!settled) {
+          fail(err && err.type === 'peer-unavailable' ? 'room_not_found' : 'p2p_failed');
+        }
+      });
+    });
+  }
+
+  async function joinRoom(code, { playerName, startEpoch = 0 }) {
+    intentionalLeave = false;
+    cleanup();
+    // Try startEpoch first; if unavailable, probe next 2 epochs in case lobby already failed over
+    let lastErr = null;
+    for (let ep = startEpoch; ep <= startEpoch + 2; ep++) {
+      try {
+        const { peer, conn, msg } = await connectAndHandshake(
+          peerIdForEpoch(code, ep),
+          { type: 'join', playerName },
+          ep === startEpoch ? 9000 : 4000
+        );
+        activePeer = peer;
+        role = 'guest';
+        guestSession = {
+          roomCode: msg.roomCode,
+          playerId: msg.playerId,
+          token: msg.token,
+          epoch: msg.epoch || ep,
+        };
+        if (msg.backup) latestBackup = msg.backup;
+        bindGuestConnectionHandlers(conn, peer);
+        return {
+          roomCode: msg.roomCode,
+          playerId: msg.playerId,
+          token: msg.token,
+          epoch: guestSession.epoch,
+          state: msg.state,
+        };
+      } catch (err) {
+        lastErr = err;
+        if (err.code !== 'room_not_found') throw err;
+      }
+    }
+    throw lastErr || Object.assign(new Error('room_not_found'), { code: 'room_not_found' });
+  }
+
+  async function rejoinRoom(code, playerId, token, startEpoch = 0) {
+    intentionalLeave = false;
+    cleanup();
+    // Probe current epoch first (instant for guest refresh), then wait briefly and
+    // probe subsequent epochs (catches an old host refreshing while failover promotes).
+    const probePlan = [
+      { ep: startEpoch, delayMs: 0 },
+      { ep: startEpoch + 1, delayMs: 1000 },
+      { ep: startEpoch + 1, delayMs: 1600 },
+      { ep: startEpoch + 2, delayMs: 400 },
+      { ep: startEpoch + 3, delayMs: 400 },
+    ];
+    let lastErr = null;
+    for (const step of probePlan) {
+      if (intentionalLeave) {
+        throw Object.assign(new Error('cancelled'), { code: 'cancelled' });
+      }
+      if (step.delayMs > 0) {
+        await new Promise((r) => setTimeout(r, step.delayMs));
+      }
+      try {
+        const { peer, conn, msg } = await connectAndHandshake(
+          peerIdForEpoch(code, step.ep),
+          { type: 'rejoin', playerId, token },
+          4000
+        );
+        activePeer = peer;
+        role = 'guest';
+        guestSession = {
+          roomCode: msg.roomCode,
+          playerId: msg.playerId,
+          token: msg.token,
+          epoch: msg.epoch || step.ep,
+        };
+        if (msg.backup) latestBackup = msg.backup;
+        bindGuestConnectionHandlers(conn, peer);
+        return {
+          roomCode: msg.roomCode,
+          playerId: msg.playerId,
+          token: msg.token,
+          epoch: guestSession.epoch,
+          state: msg.state,
+        };
+      } catch (err) {
+        lastErr = err;
+        if (err.code !== 'room_not_found') throw err;
+      }
+    }
+    throw lastErr || Object.assign(new Error('room_not_found'), { code: 'room_not_found' });
+  }
+
+  async function triggerHostFailover() {
+    if (failoverInProgress || intentionalLeave) return;
+    if (!guestSession) {
+      cleanup();
+      if (disconnectCallback) disconnectCallback();
+      return;
+    }
+
+    failoverInProgress = true;
+    stopHeartbeat();
+
+    // Tear down dead guest connection/peer while keeping backup & session
+    const savedBackup = latestBackup;
+    const savedSession = Object.assign({}, guestSession);
+    if (guestConn) {
+      try { guestConn.close(); } catch (_) {}
+      guestConn = null;
+    }
+    if (activePeer) {
+      try { activePeer.destroy(); } catch (_) {}
+      activePeer = null;
+    }
+
+    // Observers never receive the secret backup snapshot, so they simply reconnect to the next epoch host
+    if (!savedBackup) {
+      if (failoverCallback) {
+        failoverCallback({ stage: 'reconnecting', candidateName: '' });
+      }
+      const baseEp = savedSession.epoch || 0;
+      const probePlan = [
+        { ep: baseEp + 1, delayMs: 900 },
+        { ep: baseEp + 1, delayMs: 1400 },
+        { ep: baseEp + 1, delayMs: 1600 },
+        { ep: baseEp + 2, delayMs: 900 },
+        { ep: baseEp + 2, delayMs: 1400 },
+        { ep: baseEp + 3, delayMs: 900 },
+      ];
+      for (const step of probePlan) {
+        if (intentionalLeave) return;
+        await new Promise((r) => setTimeout(r, step.delayMs));
+        try {
+          const { peer, conn, msg } = await connectAndHandshake(
+            peerIdForEpoch(savedSession.roomCode, step.ep),
+            {
+              type: 'rejoin',
+              playerId: savedSession.playerId,
+              token: savedSession.token,
+            },
+            3500
+          );
+          activePeer = peer;
+          role = 'guest';
+          guestSession = {
+            roomCode: msg.roomCode,
+            playerId: msg.playerId,
+            token: msg.token,
+            epoch: msg.epoch || step.ep,
+          };
+          if (msg.backup) latestBackup = msg.backup;
+          failoverInProgress = false;
+          bindGuestConnectionHandlers(conn, peer);
+          if (failoverCallback) {
+            failoverCallback({
+              stage: 'reconnected',
+              isMe: false,
+              newHostName: '',
+              epoch: guestSession.epoch,
+            });
           }
-          if (msg.type === 'joined' && !settled) {
-            settled = true;
-            clearTimeout(timer);
+          if (stateCallback) stateCallback(msg.state);
+          return;
+        } catch (_) {}
+      }
+      cleanup();
+      if (disconnectCallback) disconnectCallback();
+      return;
+    }
+
+    const candidates = computeFailoverCandidates(savedBackup);
+    if (!candidates.length) {
+      cleanup();
+      if (disconnectCallback) disconnectCallback();
+      return;
+    }
+
+    const baseEpoch = savedBackup.epoch || 0;
+
+    for (let step = 0; step < candidates.length; step++) {
+      if (intentionalLeave) return;
+      const cand = candidates[step];
+      const targetEpoch = baseEpoch + 1 + step;
+      const targetPeerId = peerIdForEpoch(savedBackup.code, targetEpoch);
+
+      if (cand.id === savedSession.playerId) {
+        // I am elected as the new Host!
+        if (failoverCallback) {
+          failoverCallback({ stage: 'promoting', candidateName: B.I18N.pickText(cand.name) });
+        }
+        try {
+          const newPeer = await openPeerWithId(targetPeerId);
+          hostRoom = restoreBackup(savedBackup, savedSession.playerId, targetEpoch);
+          activePeer = newPeer;
+          role = 'host';
+          hostConns.clear();
+          guestSession = null;
+          latestBackup = null;
+          failoverInProgress = false;
+          attachHostPeerListeners(newPeer);
+          if (failoverCallback) {
+            failoverCallback({
+              stage: 'promoted',
+              isMe: true,
+              newHostName: B.I18N.pickText(cand.name),
+              epoch: targetEpoch,
+            });
+          }
+          broadcastHostRoom();
+          return;
+        } catch (_) {
+          // Could not bind host peer; fail through
+        }
+      } else {
+        // Another player is elected new Host — wait briefly and reconnect to them
+        if (failoverCallback) {
+          failoverCallback({
+            stage: 'reconnecting',
+            candidateName: B.I18N.pickText(cand.name),
+          });
+        }
+        // Try connecting up to 4 times over ~5.5s+ to give the new host time to register
+        const retryDelays = [800, 1200, 1500, 1800];
+        for (let attempt = 0; attempt < retryDelays.length; attempt++) {
+          if (intentionalLeave) return;
+          await new Promise((r) => setTimeout(r, retryDelays[attempt]));
+          try {
+            const { peer, conn, msg } = await connectAndHandshake(
+              targetPeerId,
+              {
+                type: 'rejoin',
+                playerId: savedSession.playerId,
+                token: savedSession.token,
+              },
+              3500
+            );
+            activePeer = peer;
+            role = 'guest';
             guestSession = {
               roomCode: msg.roomCode,
               playerId: msg.playerId,
               token: msg.token,
+              epoch: msg.epoch || targetEpoch,
             };
-            resolve({
-              roomCode: msg.roomCode,
-              playerId: msg.playerId,
-              token: msg.token,
-              state: msg.state,
-            });
-            return;
-          }
-          if (msg.type === 'state' && settled) {
+            if (msg.backup) latestBackup = msg.backup;
+            failoverInProgress = false;
+            bindGuestConnectionHandlers(conn, peer);
+            if (failoverCallback) {
+              failoverCallback({
+                stage: 'reconnected',
+                isMe: false,
+                newHostName: B.I18N.pickText(cand.name),
+                epoch: guestSession.epoch,
+              });
+            }
             if (stateCallback) stateCallback(msg.state);
-          }
-        });
-
-        conn.on('close', () => {
-          if (!settled) {
-            fail('room_not_found');
-          } else {
-            cleanup();
-            if (disconnectCallback) disconnectCallback();
-          }
-        });
-
-        conn.on('error', () => {
-          if (!settled) fail('room_not_found');
-        });
-      });
-
-      peer.on('error', (err) => {
-        if (!settled) {
-          if (err && err.type === 'peer-unavailable') {
-            fail('room_not_found');
-          } else {
-            fail('p2p_failed');
+            return;
+          } catch (_) {
+            // retry or advance to next candidate
           }
         }
-      });
-    });
+      }
+    }
+
+    // All failover candidates failed
+    cleanup();
+    if (disconnectCallback) disconnectCallback();
   }
 
   async function sendAction(action, payload) {
@@ -1143,6 +1886,7 @@
   }
 
   async function leaveRoom() {
+    intentionalLeave = true;
     if (role === 'guest' && guestConn && guestConn.open && guestSession) {
       try {
         guestConn.send({
@@ -1161,13 +1905,17 @@
     setCallbacks,
     createRoom,
     joinRoom,
+    rejoinRoom,
     sendAction,
     leaveRoom,
     cleanup,
-    // Exported for unit testing
     _internal: {
+      peerIdForEpoch,
       generate8DigitCode,
       serializeRoomForPlayer,
+      serializeBackup,
+      restoreBackup,
+      computeFailoverCandidates,
       applyActionToRoom,
     },
   };
