@@ -569,6 +569,12 @@
         <p id="headerSub">11 vocabulary tables tagged with Longman 9000 (Lm3k/Lm6k/Lm9k) &amp; Oxford 3000/5000 (Of3k/Of5k).</p>
       </div>
       <div class="header-actions">
+        <button class="btn active" id="randomBtn" type="button" title="Pick 10 random words from the current list & filters">
+          ↻ Shuffle 10
+        </button>
+        <button class="btn" id="showFullListBtn" type="button" title="Exit Random 10 and browse the full table">
+          Show Full List
+        </button>
         <button class="btn" id="studyToggleBtn" type="button" title="Blur definitions & examples until hovered or tapped">
           Hide Definitions
         </button>
@@ -679,6 +685,7 @@
 
       const LEVEL_ORDER = { A1: 1, A2: 2, B1: 3, B2: 4, C1: 5, C2: 6 };
       const LABEL_ORDER = ['Lm3k', 'Lm6k', 'Lm9k', 'Of3k', 'Of5k'];
+      const RANDOM_COUNT = 10;
 
       const dataByTable = {};
       let allRowsCache = null;
@@ -693,6 +700,8 @@
       let page = 1;
       let pageSize = 100;
       let studyMode = false;
+      let randomMode = true;
+      let randomSample = [];
 
       const els = {
         posTabs: document.getElementById('posTabs'),
@@ -708,6 +717,8 @@
         pageInfo: document.getElementById('pageInfo'),
         prevPageBtn: document.getElementById('prevPageBtn'),
         nextPageBtn: document.getElementById('nextPageBtn'),
+        randomBtn: document.getElementById('randomBtn'),
+        showFullListBtn: document.getElementById('showFullListBtn'),
         studyToggleBtn: document.getElementById('studyToggleBtn'),
         downloadCsvBtn: document.getElementById('downloadCsvBtn'),
         sortHeaders: document.querySelectorAll('thead th.sortable'),
@@ -905,11 +916,34 @@
         els.verbBaseOnlyBtn.textContent = verbBaseOnly ? '✓ Original Form Only' : 'Original Form Only';
       }
 
+      function pickRandomRows(pool, count) {
+        const n = Math.min(count, pool.length);
+        const copy = pool.slice();
+        for (let i = 0; i < n; i++) {
+          const j = i + Math.floor(Math.random() * (copy.length - i));
+          const tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy.slice(0, n);
+      }
+
+      function rollRandomSample() {
+        const rows = getFilteredSortedRows();
+        randomSample = pickRandomRows(rows, RANDOM_COUNT);
+      }
+
+      function renderModeControls() {
+        els.randomBtn.classList.toggle('active', randomMode);
+        els.randomBtn.textContent = randomMode ? '↻ Shuffle 10' : '🎲 Random 10';
+        els.showFullListBtn.style.display = randomMode ? 'inline-flex' : 'none';
+      }
+
       function renderSortHeaders() {
         const labels = { rank: 'Rank', word: 'Word', level: 'Level' };
         els.sortHeaders.forEach((th) => {
           const col = th.dataset.sort;
-          const isSorted = col === sortCol;
+          const isSorted = !randomMode && col === sortCol;
           th.classList.toggle('sorted', isSorted);
           th.textContent = isSorted
             ? `${labels[col]} ${sortDir === 'asc' ? '▲' : '▼'}`
@@ -923,16 +957,25 @@
         const totalPages = Math.max(1, Math.ceil(total / pageSize));
         if (page > totalPages) page = totalPages;
 
-        const startIdx = (page - 1) * pageSize;
-        const slice = rows.slice(startIdx, startIdx + pageSize);
+        let slice;
+        if (randomMode) {
+          slice = randomSample;
+        } else {
+          const startIdx = (page - 1) * pageSize;
+          slice = rows.slice(startIdx, startIdx + pageSize);
+        }
 
-        const activeLabel =
+        const activeTabLabel =
           activeTab === 'all'
             ? 'All Combined'
             : (TABLES.find((t) => t.id === activeTab) || {}).label || activeTab;
         const verbSuffix = activeTab === 'verb' && verbBaseOnly ? ' (original form only)' : '';
 
-        els.resultSummary.textContent = `Showing ${slice.length.toLocaleString()} of ${total.toLocaleString()} matching words in ${activeLabel}${verbSuffix}`;
+        if (randomMode) {
+          els.resultSummary.textContent = `Showing ${slice.length.toLocaleString()} random words from ${total.toLocaleString()} matching words in ${activeTabLabel}${verbSuffix}`;
+        } else {
+          els.resultSummary.textContent = `Showing ${slice.length.toLocaleString()} of ${total.toLocaleString()} matching words in ${activeTabLabel}${verbSuffix}`;
+        }
 
         if (slice.length === 0) {
           els.tableBody.innerHTML = `<tr><td colspan="7" class="empty-state">No words match your filter.</td></tr>`;
@@ -978,9 +1021,19 @@
             .join('');
         }
 
-        els.pageInfo.textContent = `Page ${page} of ${totalPages}`;
-        els.prevPageBtn.disabled = page <= 1;
-        els.nextPageBtn.disabled = page >= totalPages;
+        if (randomMode) {
+          els.pageInfo.textContent = `Random ${slice.length} of ${total.toLocaleString()} words`;
+          els.prevPageBtn.style.display = 'none';
+          els.nextPageBtn.style.display = 'none';
+        } else {
+          els.pageInfo.textContent = `Page ${page} of ${totalPages}`;
+          els.prevPageBtn.style.display = 'inline-flex';
+          els.nextPageBtn.style.display = 'inline-flex';
+          els.prevPageBtn.disabled = page <= 1;
+          els.nextPageBtn.disabled = page >= totalPages;
+        }
+        renderModeControls();
+        renderSortHeaders();
       }
 
       function switchTab(tabId, updateHash = true) {
@@ -989,6 +1042,7 @@
         if (updateHash) {
           try { window.history.replaceState(null, '', '#' + tabId); } catch (_) {}
         }
+        if (randomMode) rollRandomSample();
         renderTabs();
         renderTable();
       }
@@ -1003,6 +1057,7 @@
       els.searchInput.addEventListener('input', (e) => {
         searchQuery = e.target.value;
         els.clearSearchBtn.classList.toggle('visible', Boolean(searchQuery));
+        if (searchQuery.trim()) randomMode = false;
         page = 1;
         renderTable();
       });
@@ -1024,6 +1079,7 @@
           b.classList.toggle('active', b === btn);
         });
         page = 1;
+        if (randomMode) rollRandomSample();
         renderTable();
       });
 
@@ -1035,33 +1091,48 @@
           b.classList.toggle('active', b === btn);
         });
         page = 1;
+        if (randomMode) rollRandomSample();
         renderTable();
       });
 
       els.verbBaseOnlyBtn.addEventListener('click', () => {
         verbBaseOnly = !verbBaseOnly;
         page = 1;
+        if (randomMode) rollRandomSample();
         renderTabs();
+        renderTable();
+      });
+
+      els.randomBtn.addEventListener('click', () => {
+        randomMode = true;
+        rollRandomSample();
+        renderTable();
+      });
+
+      els.showFullListBtn.addEventListener('click', () => {
+        randomMode = false;
+        page = 1;
         renderTable();
       });
 
       els.sortHeaders.forEach((th) => {
         th.addEventListener('click', () => {
           const col = th.dataset.sort;
-          if (sortCol === col) {
+          if (!randomMode && sortCol === col) {
             sortDir = sortDir === 'asc' ? 'desc' : 'asc';
           } else {
             sortCol = col;
             sortDir = 'asc';
           }
+          randomMode = false;
           page = 1;
-          renderSortHeaders();
           renderTable();
         });
       });
 
       els.pageSizeSelect.addEventListener('change', (e) => {
         pageSize = Number(e.target.value) || 100;
+        randomMode = false;
         page = 1;
         renderTable();
       });
@@ -1119,8 +1190,8 @@
             })
           );
           allRowsCache = null;
+          if (randomMode) rollRandomSample();
           renderTabs();
-          renderSortHeaders();
           renderTable();
         } catch (err) {
           els.tableBody.innerHTML = `<tr><td colspan="7" class="empty-state">Failed to load CSV tables (${escapeHtml(err.message)}).</td></tr>`;
