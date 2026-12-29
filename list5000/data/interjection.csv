@@ -1,16 +1,28 @@
-rank,word,definition,part_of_speech,origin,level,example
-456,yes,a word of agreement,interjection,,A1,"Yes, of course."
-1236,welcome,a greeting to someone arriving; or to receive gladly,"interjection, verb",,A1,Welcome to our home!
-1374,yeah,"yes, in casual speech",interjection,,A2,"Yeah, that sounds good."
-1632,hey,a call to get attention or say hello,interjection,,A2,"Hey, wait for me!"
-1670,okay,"all right, acceptable","adjective, interjection",,A1,Is everything okay with you?
-2206,hello,a word said when greeting someone,interjection,,A1,"Hello, how are you?"
-2756,shit,a very rude word said when angry; or body waste,"noun, interjection",,B2,"Oh shit, I forgot my keys!"
-3535,damn,a rude word showing anger or annoyance,"interjection, adjective",,B2,"Damn, I missed the bus!"
-3566,goodbye,what you say when you leave someone,"interjection, noun",,A1,She said goodbye and left.
-3682,hi,a friendly word of greeting,interjection,,A1,"Hi, how are you?"
-4053,fuck,a very rude swear word showing anger,"interjection, verb",,C1,"Oh fuck, I forgot my keys!"
-4091,wow,said to show surprise or admiration,interjection,,A2,"Wow, what a beautiful view!"
-4121,ha,a sound showing triumph or laughter,interjection,,A2,Ha! I knew you would say that.
-4198,bye,said when leaving someone,interjection,,A1,"Bye, see you tomorrow!"
-4680,cheers,said when lifting a glass to drink together; or thanks,interjection,,A2,Cheers! Happy birthday!
+rank,word,definition,part_of_speech,origin,level,example,labels
+456,yes,a word of agreement,interjection,,A1,"Yes, of course.","Lm3k, Of3k"
+1236,welcome,a greeting to someone arriving; or to receive gladly,"interjection, verb",,A1,Welcome to our home!,"Lm3k, Lm6k, Of3k"
+1374,yeah,"yes, in casual speech",interjection,,A2,"Yeah, that sounds good.","Lm3k, Of3k"
+1632,hey,a call to get attention or say hello,interjection,,A2,"Hey, wait for me!","Lm6k, Of3k"
+1670,okay,"all right, acceptable","adjective, interjection",,A1,Is everything okay with you?,
+2206,hello,a word said when greeting someone,interjection,,A1,"Hello, how are you?","Lm3k, Of3k"
+2756,shit,a very rude word said when angry; or body waste,"noun, interjection",,B2,"Oh shit, I forgot my keys!",
+3535,damn,a rude word showing anger or annoyance,"interjection, adjective",,B2,"Damn, I missed the bus!",
+3566,goodbye,what you say when you leave someone,"interjection, noun",,A1,She said goodbye and left.,"Lm3k, Of3k"
+3682,hi,a friendly word of greeting,interjection,,A1,"Hi, how are you?","Lm3k, Of3k"
+4053,fuck,a very rude swear word showing anger,"interjection, verb",,C1,"Oh fuck, I forgot my keys!",
+4091,wow,said to show surprise or admiration,interjection,,A2,"Wow, what a beautiful view!","Lm9k, Of3k"
+4121,ha,a sound showing triumph or laughter,interjection,,A2,Ha! I knew you would say that.,
+4198,bye,said when leaving someone,interjection,,A1,"Bye, see you tomorrow!","Lm3k, Of3k"
+4680,cheers,said when lifting a glass to drink together; or thanks,interjection,,A2,Cheers! Happy birthday!,
+,ah,,interjection,,,,Of3k
+,all right,,"adjective, adverb, interjection",,,,Lm3k
+,good afternoon,,interjection,,,,Lm3k
+,good evening,,interjection,,,,Lm3k
+,good morning,,interjection,,,,Lm3k
+,good night,,interjection,,,,Lm3k
+,hooray,,interjection,,,,Lm9k
+,oh,,interjection,,,,Of3k
+,OK,,"adjective, adverb, interjection",,,,"Lm3k, Of3k"
+,pardon,,"interjection, noun, verb",,,,Lm3k
+,thank you,,interjection,,,,Lm3k
+,whoops,,interjection,,,,Lm9k

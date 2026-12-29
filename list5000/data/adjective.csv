@@ -1,805 +1,1859 @@
-rank,word,definition,part_of_speech,origin,level,example
-62,first,coming before all others,"adjective, adverb",,A1,This is my first visit.
-65,other,different from the one named,adjective,,A1,The other door is open.
-71,new,made or begun recently,adjective,,A1,I bought a new phone.
-74,only,and nothing else,"adverb, adjective",,A1,Only one seat was free.
-94,right,correct; or the side opposite left,"adjective, adverb",,A1,That is the right answer.
-109,good,of high quality,adjective,,A1,That was a good film.
-115,last,final; or most recent,"adjective, adverb",,A1,This is the last train.
-138,same,not different at all,adjective,,A1,We took the same train.
-143,long,measuring a lot end to end,adjective,,A1,It was a long journey.
-144,great,"very large, or very fine",adjective,,A1,That is a great idea.
-147,own,belonging to oneself,"adjective, verb",,A2,She has her own car.
-148,little,small in size,adjective,,A1,We have a little time.
-165,second,coming after the first; a sixtieth of a minute,"adjective, noun",,A1,Take the second street.
-169,next,coming immediately after,"adjective, adverb",,A1,The next bus is at six.
-180,high,reaching far above the ground,adjective,,A1,The wall is very high.
-184,best,of the highest quality of all,adjective,good,A1,This is the best bread in town.
-190,different,not alike,adjective,,A1,This one is different.
-196,better,of higher quality than another,adjective,good,A1,I feel better today.
-198,old,having lived a long time,adjective,,A1,This is an old photograph.
-232,important,mattering a great deal,adjective,,A1,This is an important letter.
-235,early,near the start of a period,"adjective, adverb",,A1,We left early.
-237,big,large in size,adjective,,A1,They live in a big house.
-242,open,not shut; to make so,"verb, adjective",,A1,The shop is open.
-254,real,actually existing,adjective,,A1,Is this real gold?
-256,public,open to everyone,"adjective, noun",,A2,The park is open to the public.
-258,able,having the skill or chance to,adjective,,A2,I was not able to come.
-262,late,after the expected time,"adjective, adverb",,A1,"Sorry, I am late."
-264,small,little in size,adjective,,A1,It is a small village.
-265,young,having lived only a short while,adjective,,A1,She is very young.
-281,free,costing nothing; not held captive,adjective,,A1,The museum is free on Sunday.
-304,top,the highest part,"noun, adjective",,A1,The book is on the top shelf.
-314,kind,a sort or type; considerate,"noun, adjective",,A1,What kind of music do you like?
-316,black,of the darkest colour,adjective,,A1,She wore a black coat.
-319,close,to shut; or near,"verb, adjective",,A1,Please close the window.
-322,general,affecting all; not detailed,adjective,,B1,The general feeling was good.
-324,national,belonging to a whole country,adjective,,A2,Monday is a national holiday.
-332,possible,able to happen,adjective,,A2,Is it possible to change the date?
-336,full,holding as much as it can,adjective,,A1,The bus was full.
-341,south,the direction opposite north,"noun, adjective",,A1,They live in the south.
-346,following,coming next after,adjective,,B1,The following day was sunny.
-350,hard,firm to the touch; difficult,"adjective, adverb",,A1,The exam was hard.
-351,major,"greater, or more serious",adjective,,B1,That is a major problem.
-352,due,"owed, or expected to arrive",adjective,,B1,The rent is due on Friday.
-356,white,of the lightest colour,adjective,,A1,She painted the door white.
-358,light,brightness; or weighing little,"noun, adjective",,A1,Turn on the light.
-359,whole,"complete, with nothing left out",adjective,,A2,We spent the whole day there.
-361,human,belonging to our own species,"adjective, noun",,B1,It was a human error.
-362,local,belonging to a small nearby area,adjective,,A2,We shop at the local market.
-368,special,better or different from the usual,adjective,,A2,Today is a special day.
-374,sure,certain,adjective,,A1,Are you sure about the time?
-375,main,"chief, or most important",adjective,,A2,The main door is locked.
-377,north,the direction opposite south,"noun, adjective",,A1,They drove north for an hour.
-383,true,agreeing with the facts,adjective,,A1,Is that story true?
-386,further,to a greater distance or extent,"adverb, adjective",,B1,The village is further up the hill.
-392,large,of great size,adjective,,A1,They ordered a large pizza.
-397,third,coming after the second,adjective,,A1,This is my third coffee.
-411,strong,having great physical power,adjective,,A2,He is very strong.
-416,front,the side that faces forward,"noun, adjective",,A1,Wait at the front door.
-417,red,of the colour of blood,adjective,,A1,She has a red bicycle.
-421,dead,no longer alive,adjective,,A2,The battery is dead.
-429,single,"one only, not a pair",adjective,,B1,Not a single seat was free.
-431,clear,easy to see through or understand,"adjective, verb",,A2,The sky is clear today.
-446,west,the direction the sun sets,"noun, adjective",,A1,The wind came from the west.
-451,near,a short distance away,"preposition, adjective",,A1,We live near the station.
-452,final,coming at the very end,adjective,,A2,This is the final call.
-455,bad,of poor quality; not good,adjective,,A1,The weather was bad.
-461,social,to do with people living together,adjective,,B1,It is a social problem.
-472,longer,for a greater time,"adverb, adjective",long,A2,I cannot wait any longer.
-486,short,small in length or height,adjective,,A1,It was a short walk.
-506,military,to do with armed forces,adjective,,B1,He wore a military uniform.
-510,low,close to the ground,adjective,,A2,The prices are low here.
-511,common,happening often; shared by many,adjective,,A2,It is a common mistake.
-518,alone,with nobody else,"adjective, adverb",,A2,She lives alone.
-520,total,the whole amount,"adjective, noun",,B1,The total came to fifty euros.
-524,certain,sure beyond doubt,adjective,,B1,I am certain she agreed.
-531,political,to do with governing,adjective,,B1,It was a political decision.
-535,international,between nations,adjective,,A2,She works for an international company.
-543,present,here now; a gift,"adjective, noun",,B1,Everyone was present.
-544,fine,very good; or thin and delicate,adjective,,A1,The weather is fine today.
-545,former,the earlier of two,adjective,,B1,She is a former teacher.
-546,private,not open to everyone,adjective,,B1,It is a private garden.
-551,ready,prepared and able to act,adjective,,A1,Dinner is ready.
-552,available,there to be had,adjective,,B1,No rooms are available.
-555,chief,highest in rank,"adjective, noun",,B1,That is the chief reason.
-557,difficult,hard to do,adjective,,A1,The exam was difficult.
-558,wrong,not correct,adjective,,A1,You have the wrong number.
-563,east,the direction the sun rises,"noun, adjective",,A1,The sun rises in the east.
-566,personal,belonging to one particular individual; private,adjective,,A2,These are personal papers.
-568,worth,having a stated value,adjective,,B1,The trip is worth the money.
-580,involved,"taking part, or bound up in",adjective,,B1,Three cars were involved.
-583,original,the first; not copied,adjective,,B1,This is the original key.
-588,entire,"whole, with none left out",adjective,,B1,The entire village came.
-591,easy,needing little effort,adjective,,A1,The test was easy.
-598,higher,further above the ground,adjective,high,A2,Prices are higher this year.
-599,simple,"plain, and easy to grasp",adjective,,A2,It is a simple question.
-608,married,joined as husband and wife,adjective,,A2,They got married in June.
-617,serious,"grave, and not to be joked about",adjective,,A2,It is a serious problem.
-618,middle,the point equally far from the edges,"noun, adjective",,A2,Sit in the middle row.
-621,current,belonging to the present time,adjective,,B1,The current price is lower.
-631,happy,feeling pleased,adjective,,A1,She looks very happy.
-632,average,"the usual, or the middle value","adjective, noun",,B1,The average price is high.
-647,green,of the colour of grass,adjective,,A1,The door is green.
-660,natural,existing in the world without being made by people,adjective,,A2,It is a natural colour.
-665,likely,probable,"adjective, adverb",,B1,Rain is likely tonight.
-670,blue,of the colour of a clear sky,adjective,,A1,She wore a blue dress.
-672,poor,having very little money,adjective,,A2,The family was very poor.
-677,popular,liked by many,adjective,,A2,The beach is popular in summer.
-686,similar,"alike, but not identical",adjective,,A2,The two houses are similar.
-694,medical,to do with treating illness,adjective,,B1,She needs medical help.
-697,complete,having every part,"adjective, verb",,A2,The work is complete.
-698,lower,nearer the ground than another,"adjective, verb",low,A2,Prices are lower in winter.
-700,central,at or near the middle,adjective,,A2,The hotel is very central.
-701,hot,at a high temperature,adjective,,A1,The soup is too hot.
-708,recent,having happened a short time ago,adjective,,B1,That is recent news.
-715,round,shaped like a circle,"adjective, noun",,A2,The table is round.
-720,gold,the precious yellow metal,"noun, adjective",,A2,The ring is gold.
-728,safe,free from harm,adjective,,A2,The money is safe here.
-750,perfect,with nothing at all wrong,adjective,,A2,The weather was perfect.
-765,modern,of the present age,adjective,,A2,It is a modern building.
-769,beautiful,very pleasing to look at,adjective,,A1,What a beautiful garden.
-773,official,approved by those in authority,"adjective, noun",,B1,This is the official result.
-795,financial,to do with money,adjective,,B1,They had financial problems.
-797,legal,"to do with the law, or allowed by it",adjective,,B1,It is a legal question.
-808,foreign,belonging to another country,adjective,,A2,She speaks three foreign languages.
-817,normal,"usual, and as expected",adjective,,A2,It is normal to feel tired.
-820,fast,moving at speed,"adjective, adverb",,A1,The train is very fast.
-823,deep,going a long way down,adjective,,A2,The water is deep here.
-827,cold,at a low temperature,adjective,,A1,The water was very cold.
-836,dark,with little or no light,adjective,,A1,It gets dark early.
-847,federal,belonging to a union of states,adjective,,B2,It is a federal law.
-850,closed,"shut, or no longer open","adjective, verb",close,A1,The shop is closed.
-861,various,of several different kinds,adjective,,B1,We tried various keys.
-864,leading,"most important, or out in front",adjective,,B1,She is the leading candidate.
-870,potential,what might come to be,"noun, adjective",,B1,The plan has real potential.
-874,pretty,fairly; or pleasant to look at,"adverb, adjective",,A2,The garden is pretty.
-881,particular,this one and no other,adjective,,B1,Is there a particular reason?
-892,heavy,weighing a great deal,adjective,,A1,This bag is very heavy.
-901,huge,extremely large,adjective,,A2,They live in a huge house.
-912,necessary,"needed, and not to be done without",adjective,,B1,Is a visa necessary?
-913,nice,pleasant or agreeable,adjective,,A1,That is a nice hat.
-925,fun,enjoyment and amusement,"noun, adjective",,A1,We had a lot of fun.
-926,straight,going without a bend,"adjective, adverb",,A2,Go straight on.
-956,secret,kept from other people,"noun, adjective",,A2,It is a secret.
-960,royal,belonging to a king or queen,adjective,,B1,It is a royal palace.
-963,positive,saying yes; hopeful and constructive,adjective,,B1,The answer was positive.
-974,prime,first in rank or quality,adjective,,B2,It is a prime example.
-976,older,further on in age than another,adjective,old,A1,My older sister is a nurse.
-977,grand,large and impressive,adjective,,B2,It is a grand old house.
-978,fourth,coming after the third,adjective,,A1,This is my fourth visit.
-981,fair,just and even-handed; light in colour,adjective,,A2,That does not seem fair.
-986,physical,to do with the body or with matter,adjective,,B1,It is physical work.
-989,significant,large enough to matter,adjective,,B2,There was a significant delay.
-993,double,twice as much,"adjective, verb",,A2,We booked a double room.
-999,additional,"extra, on top of what is there",adjective,,B1,There is an additional charge.
-1005,western,in or from the part where the sun sets,adjective,,A2,They live in western France.
-1013,powerful,having great strength or control,adjective,,B1,He is a very powerful man.
-1017,responsible,"having the duty of dealing with something, and the blame",adjective,,B1,Who is responsible for this mess?
-1020,successful,achieving what was hoped for,adjective,,B1,Her business is very successful.
-1026,regular,"happening often, at fixed times",adjective,,B1,He is a regular customer here.
-1033,missing,"lost, or not where it should be",adjective,,B1,My keys are missing.
-1049,economic,"to do with money, trade and industry",adjective,,B1,The country faces economic problems.
-1052,previous,coming just before this one,adjective,,B1,The previous owner left the furniture.
-1053,super,very good; excellent,adjective,,B1,We had a super time.
-1067,standard,a level of quality; or normal and usual,"noun, adjective",,B1,The food was of a high standard.
-1069,famous,known by very many people,adjective,,A1,She is a famous singer.
-1073,dangerous,likely to cause harm,adjective,,A2,The road is dangerous at night.
-1074,female,of the sex that can have babies or lay eggs,"adjective, noun",,B1,The female bird sits on the eggs.
-1076,professional,"doing a job for money, with training and skill","adjective, noun",,B1,She is a professional photographer.
-1082,brown,of the colour of earth or chocolate,adjective,,A1,She has brown eyes.
-1102,specific,"exact and particular, not general",adjective,,B1,Do you have a specific date in mind?
-1103,related,connected in some way,adjective,,B1,The two problems are closely related.
-1104,largest,superlative of large,adjective,large,A2,It is the largest city in the country.
-1124,wide,measuring a lot from side to side,adjective,,A2,The river is very wide here.
-1125,cool,slightly cold; or fashionable and good,adjective,,A2,It is cool in the evening.
-1127,extra,more than usual or needed,"adjective, adverb",,A2,Can I have an extra blanket?
-1128,quick,taking little time,adjective,,A2,Can I ask you a quick question?
-1129,online,on the internet,"adjective, adverb",,A2,I bought the tickets online.
-1131,global,affecting the whole world,adjective,,B2,Climate change is a global problem.
-1137,individual,for one person or thing on its own,"adjective, noun",,B1,Each student gets individual help.
-1138,multiple,"many, or more than one",adjective,,B2,He suffered multiple injuries.
-1155,greater,comparative of great,adjective,great,B1,The risk is greater than we thought.
-1169,direct,"going straight, without stopping or turning","adjective, verb",,B1,Is there a direct flight to Rome?
-1173,limited,small in amount; or past of limit,"adjective, verb",limit,B1,We have limited time.
-1177,rich,having a lot of money,adjective,,A1,He is a rich man.
-1185,unique,being the only one of its kind,adjective,,B2,Every person is unique.
-1189,interested,wanting to know or learn more about something,adjective,,A2,Are you interested in art?
-1198,alive,"living, not dead",adjective,,B1,Is the fish still alive?
-1200,clean,free from dirt,"adjective, verb",,A1,The kitchen is clean.
-1204,northern,in or from the part nearest the Arctic,adjective,,B1,They live in northern Italy.
-1207,broken,damaged and not working; past participle of break,"adjective, verb",break,A2,The window is broken.
-1210,southern,in or from the part nearest the Antarctic,adjective,,B1,We drove through southern Spain.
-1211,mass,a large amount or crowd; or a church service,"noun, adjective",,B2,A mass of people filled the square.
-1218,male,of the sex that cannot have babies,"adjective, noun",,B1,The male bird has bright feathers.
-1220,civil,"relating to ordinary citizens, not the army or church",adjective,,B2,They fought a long civil war.
-1225,separate,not joined; apart from each other,"adjective, verb",,B1,They sleep in separate rooms.
-1238,slow,not fast,adjective,,A1,The bus was very slow.
-1242,fit,to be the right size; or healthy and strong,"verb, adjective",,A2,These shoes do not fit.
-1246,criminal,a person who breaks the law,"noun, adjective",,B1,The police caught the criminal.
-1254,square,an open space in a town; or a shape with four equal sides,"noun, adjective",,A2,We met in the main square.
-1255,traditional,following customs that have existed for a long time,adjective,,B1,We ate a traditional meal.
-1266,daily,happening every day,"adjective, adverb",,B1,She reads the daily newspaper.
-1267,biggest,superlative of big,adjective,big,A1,This is the biggest room.
-1274,complex,made of many parts and hard to understand,adjective,,B2,The problem is very complex.
-1278,firm,a business company; or solid and not soft,"noun, adjective",,B2,She works for a law firm.
-1302,sexual,to do with sex,adjective,,B2,The law protects against sexual harassment.
-1313,wild,"living in nature, not kept by people",adjective,,B1,Wild animals live in the forest.
-1320,senior,higher in rank or older,adjective,,B2,She is a senior manager.
-1329,commercial,to do with buying and selling; or an advert on TV,"adjective, noun",,B2,The film was a commercial success.
-1331,impossible,not able to happen or be done,adjective,,A2,It is impossible to sleep here.
-1340,fresh,newly made or picked,adjective,,A2,We buy fresh bread every day.
-1343,greatest,superlative of great,adjective,great,B1,He was the greatest player of his time.
-1355,concerned,worried about something,adjective,,B1,I am concerned about her health.
-1356,interesting,holding your attention; not boring,adjective,,A1,This is an interesting book.
-1370,primary,most important; or first in order,adjective,,B2,Safety is our primary concern.
-1371,highest,superlative of high,adjective,high,A2,It is the highest mountain in Europe.
-1372,negative,"bad, or expecting the worst",adjective,,B1,She has a very negative attitude.
-1373,sorry,feeling bad about something you did,adjective,,A1,I am sorry I am late.
-1380,worse,comparative of bad,adjective,bad,A2,The weather is getting worse.
-1388,prepared,ready for something; or past of prepare,"adjective, verb",prepare,B1,Are you prepared for the exam?
-1394,critical,very important; or saying what is wrong with something,adjective,,B2,This is a critical moment.
-1406,smaller,comparative of small,adjective,small,A1,I need a smaller size.
-1416,magic,special powers that make impossible things happen,"noun, adjective",,B1,He did a magic trick.
-1417,active,busy and doing a lot,adjective,,B1,She is very active for her age.
-1420,larger,comparative of large,adjective,large,A2,We need a larger room.
-1424,religious,believing in a god and following a faith,adjective,,B1,She is very religious.
-1447,closer,comparative of close,"adjective, adverb",close,B1,Come a little closer.
-1451,mental,to do with the mind,adjective,,B2,Exercise is good for your mental health.
-1453,sweet,tasting of sugar,adjective,,A2,This cake is too sweet.
-1454,independent,free from control by others,adjective,,B1,The country became independent in 1960.
-1455,ancient,very old; from long ago,adjective,,B1,We visited an ancient temple.
-1460,executive,a senior person in charge in a company,"noun, adjective",,B2,She is a senior executive at a bank.
-1467,fellow,being in the same group or situation as you,"adjective, noun",,B2,She thanked her fellow workers.
-1475,basic,simple; at the simplest level,adjective,,B1,You need basic computer skills.
-1479,electric,running on power from a battery or the mains,adjective,,B1,She drives an electric car.
-1502,holy,connected with God or religion,adjective,,B1,Jerusalem is a holy city for many people.
-1505,expensive,costing a lot of money,adjective,,A1,That watch is very expensive.
-1506,dry,without water or wetness,"adjective, verb",,A1,The towels are dry now.
-1512,aware,knowing that something exists or is happening,adjective,,B1,Are you aware of the risks?
-1524,nuclear,using energy released by splitting atoms,adjective,,B2,The country built a nuclear power station.
-1525,hurt,to cause pain or injury,"verb, adjective",,A2,Did you hurt your leg?
-1530,annual,happening once every year,adjective,,B1,The annual meeting is in June.
-1544,guilty,"having done wrong, or feeling bad about it",adjective,,B1,I feel guilty about lying to her.
-1548,correct,"right, with no mistakes","adjective, verb",,A1,That answer is correct.
-1550,prior,happening or existing before something else,adjective,,B2,No prior experience is needed.
-1553,younger,of fewer years than another,adjective,young,A1,My younger brother is ten.
-1554,easier,less difficult than another,adjective,easy,A2,This test is easier than the last one.
-1557,worst,of the lowest quality of all,adjective,bad,A2,It was the worst day of my life.
-1558,faster,at greater speed than before,"adverb, adjective",fast,A2,Can you walk a bit faster?
-1565,evil,very wicked and cruel,"adjective, noun",,B1,The film is about an evil king.
-1567,fixed,past of fix; or not changing,"verb, adjective",fix,B1,He fixed my bike in ten minutes.
-1568,armed,carrying a gun or other weapon,adjective,,B2,The guards were armed.
-1573,rare,not often found or seen,adjective,,B1,This bird is very rare.
-1591,patient,a person receiving medical care,"noun, adjective",,B1,The patient is feeling better.
-1600,silver,a shiny grey precious metal,"noun, adjective",,A2,She wore a silver ring.
-1606,massive,extremely large,adjective,,B2,There was a massive crowd outside.
-1616,actual,"real, not just expected or imagined",adjective,,B2,The actual cost was much higher.
-1629,warm,"fairly hot, in a pleasant way",adjective,,A1,It is warm outside today.
-1633,effective,working well and producing the result wanted,adjective,,B1,This medicine is very effective.
-1638,latest,"most recent, newest",adjective,late,B1,Have you heard the latest news?
-1642,digital,using computer technology to store and send data,adjective,,B1,I bought a digital camera.
-1650,eastern,in or from the part where the sun rises,adjective,,B1,They live in eastern Europe.
-1654,proper,right or suitable for the purpose,adjective,,B1,You need proper shoes for hiking.
-1667,golden,bright yellow and shiny like a precious metal,adjective,,B1,She has long golden hair.
-1670,okay,"all right, acceptable","adjective, interjection",,A1,Is everything okay with you?
-1674,core,the central or most important part,"noun, adjective",,B2,The core of the problem is money.
-1685,favorite,liked more than any other,"adjective, noun",,A1,What is your favorite song?
-1687,solid,"hard and firm, not liquid or gas","adjective, noun",,B1,The lake was frozen solid.
-1688,afraid,frightened or worried,adjective,,A1,She is afraid of spiders.
-1691,equal,"the same in amount, size or value","adjective, verb",,B1,All people are equal before the law.
-1692,remaining,still left after the rest have gone,"adjective, verb",remain,B1,The remaining guests left at midnight.
-1695,mobile,able to be moved or carried easily,"adjective, noun",,A2,My mobile phone is broken.
-1696,determined,having firmly decided to do something,"adjective, verb",determine,B1,She is determined to win.
-1702,native,belonging to the place where you were born,"adjective, noun",,B1,English is her native language.
-1703,unable,not having the power or chance to do something,adjective,,B1,I was unable to sleep last night.
-1705,secure,safe and protected from danger or harm,"adjective, verb",,B2,Keep your passwords in a secure place.
-1711,flat,"level and smooth, with no hills or bumps","adjective, noun",,A2,The land here is very flat.
-1715,quiet,making little or no noise,adjective,,A1,The library is very quiet.
-1723,excellent,extremely good,adjective,,A1,The food was excellent.
-1724,classic,"of lasting high quality, admired for a long time","adjective, noun",,B1,It is a classic film from the 1950s.
-1730,amazing,extremely surprising or very good,adjective,,A2,The view from the top was amazing.
-1737,busy,having a lot to do,adjective,,A1,I am busy right now.
-1740,proud,pleased about something you or others have done,adjective,,A2,I am proud of my daughter.
-1759,usual,happening or done most of the time,adjective,,A2,We met at the usual place.
-1762,tough,difficult to do or deal with,adjective,,B1,It was a tough decision.
-1777,illegal,not allowed by law,adjective,,B1,It is illegal to park here.
-1780,willing,happy or ready to do something,adjective,,B1,Are you willing to help?
-1781,sick,"ill, not in good health",adjective,,A1,She stayed home because she was sick.
-1786,internal,"inside an organisation, country or body",adjective,,B2,This is an internal report.
-1787,joint,shared by two or more people; or where bones meet,"adjective, noun",,B2,It was a joint effort.
-1792,experienced,having skill from doing something for a long time,"adjective, verb",experience,B1,She is an experienced teacher.
-1805,capable,having the ability to do something,adjective,,B2,She is capable of doing much better.
-1808,empty,with nothing inside,"adjective, verb",,A2,The fridge is empty.
-1809,musical,connected with sounds made by singing or playing,"adjective, noun",,B1,Do you play any musical instruments?
-1810,vice,"second in rank, acting for the head when needed","adjective, noun",,B2,She was elected vice president.
-1834,overall,including everything; in general,"adjective, adverb",,B2,The overall cost was lower than expected.
-1845,strange,unusual and hard to understand,adjective,,A2,I heard a strange noise.
-1856,smart,clever and quick to learn; or neat and stylish,adjective,,B1,She is a very smart student.
-1857,advanced,at a high level; modern and highly developed,adjective,,B1,She is taking an advanced English course.
-1876,wonderful,extremely good; very enjoyable,adjective,,A1,We had a wonderful time.
-1878,useful,helping you to do or get something,adjective,,A2,This is a very useful book.
-1880,nearby,not far away,"adjective, adverb",,B1,We stayed at a nearby hotel.
-1881,excited,very happy and eager about something,adjective,,A2,The children are excited about the trip.
-1900,initial,happening at the beginning,adjective,,B2,My initial reaction was surprise.
-1905,unknown,not identified or familiar to anyone,adjective,,B1,The cause of the fire is unknown.
-1908,focused,past of focus,"verb, adjective",focus,B2,She focused on her studies.
-1921,yellow,the colour of lemons or the sun,"adjective, noun",,A1,She wore a yellow dress.
-1940,alternative,another choice or possibility,"noun, adjective",,B1,Is there an alternative to driving?
-1945,careful,giving attention to avoid harm or mistakes,adjective,,A2,Be careful when you cross the road.
-1949,adult,a fully grown person,"noun, adjective",,A2,Tickets cost ten euros for an adult.
-1951,bigger,larger in size than another,adjective,big,A1,We need a bigger house.
-1952,funny,making you laugh,adjective,,A1,He told a funny story.
-1953,crazy,very foolish or mad,adjective,,A2,That is a crazy idea.
-1957,minor,small and not very important,adjective,,B2,It was only a minor problem.
-1958,soft,not hard or firm; smooth to touch,adjective,,A2,The bed is very soft.
-1971,giant,extremely large; or a huge imaginary person,"adjective, noun",,B1,There is a giant screen in the square.
-1974,cultural,"connected with art, music and the customs of a society",adjective,,B1,The city has many cultural events.
-1975,scientific,based on careful testing and the study of nature,adjective,,B1,They did a scientific study.
-1977,gay,attracted to people of the same sex,adjective,,B2,He is openly gay.
-1980,upper,higher in position,adjective,,B2,She lives on an upper floor.
-1982,weak,not physically strong,adjective,,A2,She felt weak after the illness.
-2001,familiar,well known to you because seen or heard before,adjective,,B1,Her face looks familiar to me.
-2002,lucky,having good things happen by chance,adjective,,A2,You were lucky to find a seat.
-2003,mixed,made of different kinds put together,adjective,,B1,I have mixed feelings about the move.
-2022,engaged,having promised to marry someone,adjective,,B1,They got engaged last summer.
-2030,false,not true or correct,adjective,,A2,The story turned out to be false.
-2031,domestic,inside one country; or to do with the home,adjective,,B2,Most domestic flights leave from here.
-2033,healthy,well and free from illness,adjective,,A1,Eat more fruit to stay healthy.
-2034,industrial,to do with factories and making goods,adjective,,B1,This is an old industrial town.
-2036,bright,full of light; or clever,adjective,,A2,The room is bright and sunny.
-2049,solar,to do with the sun or its energy,adjective,,B1,We put solar panels on the roof.
-2052,injured,hurt in an accident or attack,adjective,,B1,Two people were injured in the crash.
-2054,technical,"to do with machines, methods or practical skills",adjective,,B1,We had a technical problem with the sound.
-2067,opposite,facing across from; or completely different,"preposition, adjective",,A2,The bank is opposite the station.
-2089,stronger,comparative of strong,adjective,strong,A2,He is stronger than his brother.
-2090,dedicated,giving a lot of time and effort to something,adjective,,B2,She is a dedicated teacher.
-2104,obvious,easy to see or understand,adjective,,B1,The answer seems obvious to me.
-2105,historical,to do with the past,adjective,,B1,The film is based on historical events.
-2114,worried,anxious that something bad may happen,adjective,,A2,I am worried about my exam.
-2116,severe,very serious or harsh,adjective,,B2,There was severe damage to the roof.
-2126,typical,having the usual features of its kind,adjective,,B1,This is a typical English breakfast.
-2128,extreme,"very great or severe, far beyond the usual",adjective,,B2,The region has extreme weather.
-2131,fat,having too much weight on the body,"adjective, noun",,A2,The cat is getting fat.
-2135,exact,correct in every detail,adjective,,B1,What is the exact time?
-2138,emotional,showing or causing strong feelings,adjective,,B1,It was an emotional goodbye.
-2146,stable,steady and not likely to change,adjective,,B2,His condition is now stable.
-2155,numerous,very many,adjective,,B2,She has won numerous awards.
-2158,calm,quiet and not worried or excited,adjective,,B1,Try to stay calm.
-2164,junior,lower in rank or younger,adjective,,B2,He is a junior doctor at the hospital.
-2165,constant,happening all the time without stopping,adjective,,B2,The baby needs constant attention.
-2166,permanent,lasting for a long time or for ever,adjective,,B1,She is looking for a permanent job.
-2175,pure,not mixed with anything else,adjective,,B2,The ring is made of pure gold.
-2204,dear,loved; or used to begin a letter,adjective,,A1,"Dear Maria, thank you for your letter."
-2205,surprised,feeling shock because something was not expected,adjective,,A2,I was surprised to see him there.
-2207,regional,belonging to one part of a country,adjective,,B2,She works for a regional newspaper.
-2209,essential,absolutely necessary,adjective,,B1,Water is essential for life.
-2227,appropriate,suitable for a particular situation,adjective,,B2,Jeans are not appropriate for a wedding.
-2234,maximum,the largest amount allowed or possible,"adjective, noun",,B1,The maximum speed here is fifty.
-2248,terrible,very bad or unpleasant,adjective,,A2,The food was terrible.
-2251,tight,fitting very closely to the body,adjective,,B1,These jeans are too tight.
-2253,creative,good at making new and original things,adjective,,B1,She is a very creative designer.
-2262,orange,a round sweet fruit with a thick skin,"noun, adjective",,A1,I had an orange for breakfast.
-2270,complicated,having many parts and hard to understand,adjective,,B1,The rules are too complicated.
-2273,principal,most important; or the head of a school,"adjective, noun",,B2,The principal reason is cost.
-2286,immediate,"happening at once, without delay",adjective,,B2,We need an immediate answer.
-2296,pregnant,having a baby growing inside the body,adjective,,B1,She is six months pregnant.
-2302,unusual,not common or normal,adjective,,B1,It is unusual for her to be late.
-2308,angry,feeling strongly annoyed,adjective,,A1,My father was angry with me.
-2319,violent,using force to hurt or kill,adjective,,B1,He was arrested for violent behaviour.
-2347,upset,unhappy or worried because of something bad,adjective,,B1,She was upset about the news.
-2349,comfortable,pleasant to sit in or wear,adjective,,A2,This chair is very comfortable.
-2351,dramatic,sudden and very great or exciting,adjective,,B2,There has been a dramatic rise in prices.
-2358,mad,very angry; or mentally ill,adjective,,B1,My mom will be mad at me.
-2366,surrounding,all around a place,adjective,,B2,We explored the surrounding countryside.
-2376,environmental,to do with nature and the natural world,adjective,,B2,Pollution is a serious environmental problem.
-2380,democratic,based on rule by the people through free votes,adjective,,B2,The country held its first democratic elections.
-2389,brief,lasting only a short time,adjective,,B2,She gave a brief speech.
-2410,minimum,the smallest amount allowed or possible,"adjective, noun",,B1,What is the minimum age to vote?
-2414,sharp,having a thin edge that cuts easily,adjective,,B1,"Be careful, the knife is sharp."
-2415,innocent,not guilty of a crime,adjective,,B2,The jury decided he was innocent.
-2423,ordinary,not special or different in any way,adjective,,B1,It was just an ordinary day.
-2426,romantic,to do with love between two people,adjective,,B1,We had a romantic dinner.
-2429,honest,telling the truth and not cheating,adjective,,B1,Please be honest with me.
-2430,nervous,worried and a little afraid,adjective,,A2,I always feel nervous before exams.
-2435,vast,extremely large,adjective,,B2,They own a vast area of land.
-2454,ideal,"perfect, or the best possible",adjective,,B1,This is an ideal place for a picnic.
-2457,chemical,made by or to do with the science of substances,"adjective, noun",,B2,The factory produces chemical waste.
-2458,tiny,extremely small,adjective,,A2,They live in a tiny flat.
-2459,existing,already there or in use now,adjective,,B2,The new road will replace the existing one.
-2460,marine,to do with the sea,adjective,,B2,The area is rich in marine life.
-2461,friendly,kind and pleasant to others,adjective,,A1,The staff are very friendly.
-2471,harder,comparative of hard,adjective,hard,A2,The second test was harder.
-2482,tired,needing rest or sleep,adjective,,A1,I am too tired to go out.
-2487,valuable,"worth a lot of money, or very useful",adjective,,B1,The painting is very valuable.
-2496,tall,of more than average height,adjective,,A1,He is very tall for his age.
-2500,plastic,a light man-made material used for bags and bottles,"noun, adjective",,A2,The bottle is made of plastic.
-2501,retired,no longer working because of age; past of retire,"adjective, verb",retire,B1,My father is a retired teacher.
-2506,fantastic,extremely good; wonderful,adjective,,A2,We had a fantastic holiday.
-2510,ill,not well in body; sick,adjective,,A2,She was ill for a week.
-2534,remote,far away from towns and people,adjective,,B1,They live in a remote village.
-2539,organized,arranged or planned in advance; tidy and efficient,"verb, adjective",,B1,The trip was well organized.
-2542,formal,"serious and following accepted rules, not casual",adjective,,B1,Wear formal clothes to the dinner.
-2543,blind,unable to see,adjective,,B1,The old dog is blind.
-2574,incredible,amazing; very hard to believe,adjective,,B1,The view was incredible.
-2575,absolute,"complete and total, with no limit",adjective,,B2,I have absolute trust in her.
-2577,attached,fixed or joined to something; or fond of,"verb, adjective",,B1,A photo is attached to the email.
-2580,temporary,lasting only for a short time,adjective,,B1,She has a temporary job.
-2584,wet,covered in water or another liquid,adjective,,A2,My shoes are wet.
-2585,urban,of a town or city,adjective,,B2,Most people live in urban areas.
-2592,brilliant,extremely clever or very good; very bright,adjective,,B1,She had a brilliant idea.
-2596,corporate,relating to large companies,adjective,,B2,She works in corporate finance.
-2600,pro,"someone paid to do a sport or job, not an amateur","noun, adjective",,B2,He turned pro at eighteen.
-2602,offensive,rude and likely to upset people; or a military attack,"adjective, noun",,B2,His joke was offensive.
-2607,exposed,left without cover or protection; or made known,"verb, adjective",,B2,Their skin was exposed to the sun.
-2615,intense,very strong or extreme,adjective,,B2,The heat was intense.
-2617,electronic,using microchips and computer technology,adjective,,B1,Please sign the electronic form.
-2624,impressive,"causing admiration because of size, skill or quality",adjective,,B1,Her results are impressive.
-2634,sad,feeling unhappy or sorry,adjective,,A1,The film made me sad.
-2636,practical,useful and sensible in real situations,adjective,,B1,We need a practical solution.
-2640,convinced,completely sure; past of convince,adjective,convince,B2,I am convinced that he is lying.
-2655,bound,certain to happen; or required by law or duty,adjective,,C1,He is bound to win.
-2663,sensitive,easily upset or hurt; quick to react,adjective,,B1,She is very sensitive to criticism.
-2666,moral,about right and wrong behaviour,"adjective, noun",,B2,It was a difficult moral choice.
-2667,dressed,wearing clothes of a particular kind; past of dress,"adjective, verb",dress,A2,She was dressed in blue.
-2668,sudden,happening quickly and without warning,adjective,,B1,There was a sudden noise.
-2677,rough,not smooth or calm; or not exact,adjective,,B1,The sea was rough today.
-2681,vital,absolutely necessary or very important,adjective,,B2,Water is vital for all living things.
-2695,gross,"total, before anything is taken away; or disgusting",adjective,,C1,Their gross income rose last year.
-2698,dated,past participle of date; or old-fashioned,"verb, adjective",date,B2,The letter was dated June 1945.
-2717,opposed,against something; disagreeing with it,adjective,,B2,Many people are opposed to the plan.
-2735,fake,not real; made to look like something genuine,"adjective, noun",,B1,The passport was fake.
-2738,presidential,relating to the head of state or that office,adjective,,C1,The presidential election is in November.
-2740,broad,wide; or covering many things,adjective,,B2,The river is broad here.
-2742,memorial,a monument built to remember people who died,"noun, adjective",,B2,They built a memorial to the soldiers.
-2745,visual,relating to seeing or sight,adjective,,B2,Art is a visual language.
-2746,conservative,preferring traditional ways and opposing sudden change,"adjective, noun",,B2,My parents are very conservative.
-2758,historic,so important that it will be remembered for a long time,adjective,,B1,This is a historic moment.
-2760,worldwide,across every country on earth,"adjective, adverb",,B2,The song was a worldwide hit.
-2779,crucial,extremely important and deciding the outcome,adjective,,B2,Water is crucial for survival.
-2781,cheap,costing little money,adjective,,A1,This shirt was very cheap.
-2784,loose,not firmly fixed; or not tight,adjective,,B1,This screw is loose.
-2795,wounded,injured by a weapon; past of wound,"adjective, verb",wound,B2,Two soldiers were wounded.
-2805,solo,"done alone, without anyone else; or a piece for one performer","adjective, adverb, noun",,B2,She sailed solo around the world.
-2809,thin,not thick; or having little fat on the body,adjective,,A2,She is tall and thin.
-2825,underground,below the surface of the earth,"adjective, adverb, noun",,B1,The car park is underground.
-2826,consistent,always behaving or happening in the same way,adjective,,B2,Her work is always consistent.
-2835,oldest,superlative of old,adjective,old,A2,She is the oldest child.
-2845,silent,making no sound; quiet,adjective,,B1,The room was silent.
-2849,vulnerable,"easily hurt, attacked or harmed",adjective,,B2,Old people are vulnerable to the cold.
-2856,ultimate,coming at the very end; or the greatest,adjective,,B2,Their ultimate aim is peace.
-2860,loud,making a lot of noise,adjective,,A2,The music is too loud.
-2863,pleased,happy and satisfied,adjective,,A2,I am pleased to meet you.
-2870,exciting,making you feel very interested and eager,adjective,,A1,It was an exciting game.
-2878,ongoing,still happening and not yet finished,adjective,,C1,The investigation is ongoing.
-2879,valued,considered important and useful; past of value,"adjective, verb",value,B2,She is a valued member of the team.
-2881,visible,able to be seen,adjective,,B2,The mountain is visible from here.
-2883,glad,pleased and happy about something,adjective,,A2,I am glad you came.
-2900,superior,better in quality; or higher in rank,"adjective, noun",,B2,This product is superior to that one.
-2906,attractive,pleasant to look at; or appealing,adjective,,B1,She is a very attractive woman.
-2913,inner,on the inside; close to the centre,adjective,,B2,The inner door was locked.
-2928,raw,not cooked; or in a natural state,adjective,,B1,You can eat this fish raw.
-2935,defensive,quick to protect yourself from criticism; or used to resist attack,adjective,,B2,He became defensive when asked.
-2939,pink,of a pale red colour,adjective,,A1,She wore a pink dress.
-2948,stupid,showing a lack of good sense,adjective,,A2,That was a stupid mistake.
-2954,alleged,"said to have happened or be true, but not proven",adjective,,C1,The alleged attack took place at night.
-2962,gray,of the colour between black and white,adjective,,A1,He has gray hair.
-2966,comic,funny; or a magazine of picture stories,"adjective, noun",,B1,He reads comic books.
-2967,extensive,large in amount or area,adjective,,B2,The house needs extensive repairs.
-2968,grave,a place in the ground where a dead person is buried,"noun, adjective",,B2,They visited her grave.
-2969,medium,of middle size or amount,adjective,,A2,I would like a medium coffee.
-2975,liquid,"a substance that flows freely, like water","noun, adjective",,B1,Water is a liquid.
-2977,academic,"relating to schools, universities and study",adjective,,B2,The academic year starts in September.
-2979,secondary,for pupils aged about 11 to 18; or less important,adjective,,B1,She teaches at a secondary school.
-2982,spiritual,"relating to the soul and religion, not the body",adjective,,B2,He is a deeply spiritual man.
-2986,rapid,happening very quickly,adjective,,B2,The city saw rapid growth.
-2988,odd,strange or unusual,adjective,,B1,That is an odd thing to say.
-2992,aged,having lived for a given number of years,adjective,,B2,She has two children aged five and seven.
-2998,audio,relating to recorded or broadcast sound,"adjective, noun",,B2,The audio quality is poor.
-3009,bloody,"bleeding, or involving much killing and wounding",adjective,,B2,He had a bloody nose after the fight.
-3010,representative,a person chosen to act or speak for others,"noun, adjective",,B2,She is the union's representative.
-3011,efficient,working well without wasting time or energy,adjective,,B2,The new engine is more efficient.
-3013,universal,"true or shared everywhere, by everyone",adjective,,B2,Music is a universal language.
-3018,rural,in or of the countryside,adjective,,B2,They live in a rural area.
-3020,weird,very strange,adjective,,B1,That was a weird dream.
-3024,random,"chosen by chance, without a plan",adjective,,B1,Pick a random number.
-3025,everyday,"ordinary, and happening often",adjective,,B1,These are everyday problems.
-3029,strategic,part of a long-term plan to win or succeed,adjective,,B2,It was a strategic decision.
-3038,interior,the inside part of something,"noun, adjective",,B2,The interior of the car is leather.
-3041,concrete,"a hard building material of cement and stones; or real, specific","noun, adjective",,B2,The floor is made of concrete.
-3042,confused,unable to think clearly or understand,adjective,,A2,I am confused by the instructions.
-3045,dirty,not clean,adjective,,A1,Your shoes are dirty.
-3051,impressed,admiring someone or something greatly,adjective,,B1,I was impressed by her speech.
-3061,extraordinary,very unusual and remarkable,adjective,,B2,She has an extraordinary voice.
-3065,relevant,connected with what is being discussed,adjective,,B2,Is this information relevant?
-3079,steady,"firm, regular and not changing much",adjective,,B2,He has a steady job.
-3085,competitive,involving rivalry; or keen to win,adjective,,B2,Prices here are very competitive.
-3093,electrical,relating to power carried by wires,adjective,,B1,The fire was caused by an electrical fault.
-3097,thick,wide between opposite sides; not thin,adjective,,B1,The walls are very thick.
-3098,accurate,correct in every detail,adjective,,B1,The report is accurate.
-3100,drunk,affected by having had too much alcohol,adjective,,B1,He was too drunk to drive.
-3107,smooth,"even, with no rough parts",adjective,,B1,The road was smooth and flat.
-3113,reasonable,fair and sensible,adjective,,B1,The price is reasonable.
-3118,resulting,happening as an effect of something else,adjective,,B2,The storm and the resulting floods caused damage.
-3119,artificial,"made by people, not natural",adjective,,B2,The drink contains artificial colours.
-3130,rear,the back part,"noun, adjective",,B2,Sit at the rear of the bus.
-3134,external,on or from the outside,adjective,,B2,The building has external stairs.
-3146,lovely,very pleasant or beautiful,adjective,,A1,What a lovely day!
-3186,detailed,full of small facts and points,adjective,,B1,She gave a detailed description.
-3194,entitled,having the right to something,adjective,,B2,You are entitled to a refund.
-3207,remarkable,unusual and worth noticing,adjective,,B1,She made a remarkable recovery.
-3213,enormous,very large,adjective,,B1,They live in an enormous house.
-3215,suitable,right for a purpose or person,adjective,,B1,This film is not suitable for children.
-3224,beloved,much loved,adjective,,C1,He returned to his beloved city.
-3231,exclusive,limited to a few people; expensive and select,adjective,,B2,It's an exclusive club.
-3232,foster,to care for a child who is not your own; or encourage,"verb, adjective",,C1,They foster children in need.
-3260,equivalent,"the same in value, amount or meaning","noun, adjective",,C1,One dollar is roughly equivalent to one euro.
-3283,neutral,not supporting either side,adjective,,B2,Switzerland stayed neutral.
-3286,unlikely,probably not going to happen,adjective,,B1,It is unlikely to rain today.
-3287,scared,afraid,adjective,,A2,She is scared of spiders.
-3289,spare,"extra, kept in case it is needed",adjective,,B1,Do you have a spare key?
-3296,narrow,small from one side to the other,adjective,,B1,The street is very narrow.
-3297,plain,"simple, without decoration",adjective,,B1,She wore a plain white dress.
-3301,classified,officially secret,adjective,,C1,The documents are classified.
-3302,organic,grown without man-made chemicals,adjective,,B1,We buy organic vegetables.
-3303,classical,"traditional and serious in style, like the music of Mozart",adjective,,B1,She loves classical music.
-3307,reliable,able to be trusted to work well,adjective,,B1,My car is very reliable.
-3308,favourite,liked more than all others,"adjective, noun",,A1,Blue is my favourite colour.
-3326,civilian,a person who is not in the armed forces,"noun, adjective",,B2,A civilian was hurt in the attack.
-3338,aggressive,ready to attack; angry and forceful,adjective,,B2,The dog was aggressive.
-3346,deeper,comparative of deep,adjective,deep,B1,The water gets deeper here.
-3348,occupied,"in use, or being lived in; also busy",adjective,,B2,The seat is occupied.
-3352,desperate,feeling there is little hope and ready to try anything,adjective,,B2,He was desperate for help.
-3361,employed,having a paid job,adjective,,B1,She is employed as a teacher.
-3362,alert,quick to notice danger; watchful,"adjective, verb",,B2,Stay alert while driving.
-3365,confident,sure of yourself or of success,adjective,,B1,She feels confident about the exam.
-3366,grey,between black and white in colour,adjective,,A1,The sky was grey all day.
-3368,liberal,open to new ideas and accepting of others' freedom,adjective,,C1,She has liberal views.
-3370,fundamental,forming the basic and most important part,adjective,,C1,There is a fundamental problem.
-3378,outstanding,extremely good; or still unpaid,adjective,,B2,She is an outstanding student.
-3394,peaceful,calm and without violence,adjective,,B1,It was a peaceful protest.
-3397,sacred,holy and respected for religious reasons,adjective,,C1,The temple is a sacred place.
-3400,sufficient,enough for a need,adjective,,B2,We have sufficient food.
-3415,loving,showing great warmth and affection,adjective,,B1,She comes from a loving family.
-3423,grateful,feeling or showing thanks,adjective,,B1,I am grateful for your help.
-3434,latter,the second of two things mentioned,"noun, adjective",,C1,"Of tea and coffee, I prefer the latter."
-3444,imperial,of an empire or emperor,adjective,,C1,They visited the imperial palace.
-3452,naked,wearing no clothes,adjective,,B2,The baby was naked.
-3461,strict,demanding that rules are obeyed,adjective,,B1,Her parents are very strict.
-3463,lowest,superlative of low,adjective,low,B1,This is the lowest price.
-3467,hungry,wanting or needing food,adjective,,A1,"I'm hungry, so let's eat."
-3499,operational,working and ready for use,adjective,,C1,The new airport will be operational next year.
-3503,substantial,large in amount or importance,adjective,,B2,They made a substantial profit this year.
-3511,loyal,"faithful, always supporting someone",adjective,,B2,He has always been a loyal friend.
-3513,isolated,far from other places or people,adjective,,B2,They live in an isolated village.
-3514,disappointed,sad because something was not as good as hoped,adjective,,A2,She was disappointed with her results.
-3525,genetic,relating to features inherited through DNA,adjective,,B2,The disease has a genetic cause.
-3530,dynamic,full of energy and new ideas,adjective,,B2,She is a dynamic young leader.
-3532,folk,"traditional, from the ordinary people of a region","adjective, noun",,B2,She loves traditional folk music.
-3535,damn,a rude word showing anger or annoyance,"interjection, adjective",,B2,"Damn, I missed the bus!"
-3536,contemporary,"belonging to the present time, modern",adjective,,B2,The gallery shows contemporary art.
-3538,apparent,seeming real or true; or easy to see,adjective,,B2,There was no apparent reason for the delay.
-3549,weekly,happening once every seven days,"adjective, adverb",,B1,We have a weekly meeting on Monday.
-3563,rival,a person or group competing against another,"noun, adjective",,B2,He beat his main rival in the final.
-3572,educational,helping people learn,adjective,,B1,The trip was fun and educational.
-3574,elite,the richest or most powerful group in society,"noun, adjective",,C1,Only the elite can afford to live there.
-3585,wise,showing good judgement from experience,adjective,,B1,That was a wise decision.
-3589,prominent,well known and important,adjective,,C1,She is a prominent member of the party.
-3610,distant,far away in space or time,adjective,,B2,We heard the sound of distant thunder.
-3624,terrorist,a person who uses violence for political aims,"noun, adjective",,B2,The terrorist was arrested at the airport.
-3630,keen,very eager and interested,adjective,,B2,She is keen to learn Spanish.
-3641,brave,ready to face danger without fear,adjective,,A2,The brave firefighter saved the child.
-3645,communist,following the political idea that the state owns all property,"adjective, noun",,B2,The country had a communist government.
-3648,mutual,felt or done equally by both sides,adjective,,B2,They have a mutual respect for each other.
-3659,frozen,turned to ice; past participle of freeze,"adjective, verb",freeze,A2,The lake was frozen all winter.
-3665,challenging,difficult in a way that tests your skill,adjective,,B2,It was a challenging but rewarding job.
-3674,outer,"on the outside, furthest from the centre",adjective,,B2,Remove the outer leaves of the cabbage.
-3683,contrary,the opposite of what was just said,"noun, adjective",,B2,"On the contrary, I loved it."
-3685,divine,coming from or relating to God or a god,adjective,,C1,They believed in divine punishment.
-3690,monthly,happening once in each of the twelve parts of the year,"adjective, adverb",,B1,We pay the rent monthly.
-3714,alien,a being from another planet; or a foreigner,"noun, adjective",,B2,The film is about an alien from Mars.
-3716,virtual,existing on computers or online rather than physically,adjective,,B2,You can take a virtual tour of the museum.
-3729,mysterious,strange and hard to explain or understand,adjective,,B2,A mysterious stranger arrived in town.
-3733,wider,comparative of wide,adjective,wide,B1,The new road is much wider.
-3740,threatening,saying or suggesting that harm will come,adjective,,B2,He received a threatening letter.
-3741,virgin,someone who has never had sex,"noun, adjective",,C1,He was still a virgin at twenty.
-3746,mechanical,relating to machines and how they work,adjective,,B2,The plane had a mechanical problem.
-3750,distinct,clearly noticed; or clearly separate,adjective,,C1,There is a distinct smell of gas.
-3754,closest,superlative of close,adjective,close,B1,She is my closest friend.
-3761,controversial,causing a lot of public disagreement,adjective,,B2,The new law is highly controversial.
-3764,considerable,great enough to matter; fairly large,adjective,,B2,The project cost a considerable amount of money.
-3767,sustained,continuing for a long time without stopping,"adjective, verb",,C1,The company has seen sustained growth.
-3768,diplomatic,relating to official relations between countries,adjective,,B2,The two countries cut diplomatic ties.
-3770,noble,morally fine and generous; or of high social rank,adjective,,B2,It was a noble thing to do.
-3773,premier,the head of a government; or the best or most important,"noun, adjective",,C1,The premier visited the flooded region.
-3774,wooden,made from the material of trees,adjective,,A2,They sat at a wooden table.
-3785,qualified,having passed the exams or training for a job,adjective,,B2,She is a qualified nurse.
-3787,serial,"repeating the same act many times, one after another",adjective,,C1,Police are hunting a serial killer.
-3793,curious,eager to know or learn about something,adjective,,B1,Children are naturally curious.
-3802,precious,very valuable or much loved,adjective,,B2,She wore a precious diamond ring.
-3803,biological,relating to living things; or related by birth,adjective,,B2,She is the child's biological mother.
-3804,intelligent,able to learn and understand things quickly,adjective,,B1,She is a very intelligent student.
-3806,luxury,great comfort and expensive pleasure,"noun, adjective",,B2,They stayed in a luxury hotel.
-3810,stressed,worried and tense because of pressure,adjective,,B1,She feels stressed about her exams.
-3812,collective,shared or done by all members of a group,adjective,,C1,It was a collective decision.
-3817,psychological,relating to the mind and feelings,adjective,,B2,He suffers from psychological problems.
-3827,terminal,a building where passengers arrive and leave; or ending in death,"noun, adjective",,B2,Our flight leaves from Terminal 2.
-3836,mere,"only, and nothing more important",adjective,,C1,It costs a mere ten euros.
-3853,overseas,in or to a foreign country across the sea,"adverb, adjective",,B2,She has worked overseas for years.
-3857,elder,"older, of two people in a family","adjective, noun",,B2,My elder brother lives in Canada.
-3858,wealthy,having a lot of money,adjective,,B2,They come from a wealthy family.
-3862,deadly,able to kill,adjective,,B2,The snake's bite is deadly.
-3864,magical,having special powers; or wonderfully exciting,adjective,,B1,It was a magical evening.
-3865,quantum,relating to the physics of very tiny particles of energy,"adjective, noun",,C2,He studies quantum physics.
-3870,unexpected,not thought likely to happen; surprising,adjective,,B1,We had an unexpected visitor.
-3871,fucking,a very rude word used to add force,"adjective, adverb",,C2,Shut the fucking door!
-3874,shocked,very surprised and upset,adjective,,B1,We were shocked by the news.
-3883,helpful,"useful, or willing to give assistance",adjective,,A2,The staff were very helpful.
-3897,talented,having a natural ability to do something well,adjective,,B1,She is a very talented singer.
-3903,devoted,giving a lot of love and loyalty to someone,adjective,,C1,She is a devoted mother.
-3904,radical,extreme and complete; very new and different,adjective,,C1,The government made radical changes.
-3923,genuine,"real, not false; or honest and sincere",adjective,,B2,Is this a genuine diamond?
-3925,fatal,causing someone's death; or leading to disaster,adjective,,B2,He was in a fatal car accident.
-3943,triple,to become or make three times as much,"verb, adjective",,C1,Sales could triple next year.
-3951,twin,one of two children born at the same time to the same mother,"noun, adjective",,A2,She has a twin brother.
-3957,overnight,for or during the whole night,"adverb, adjective",,B2,We stayed overnight in a hotel.
-3962,toxic,poisonous and harmful to health,adjective,,C1,The factory released toxic chemicals.
-3971,magnetic,able to attract iron and steel,adjective,,C1,The earth has a magnetic field.
-3980,suspicious,seeming wrong or dishonest; or not trusting others,adjective,,B2,Police found a suspicious package.
-3993,parallel,side by side and always the same distance apart,"adjective, noun",,C1,The road runs parallel to the river.
-3996,precise,exact and accurate in every detail,adjective,,B2,Can you give me the precise time?
-4001,slight,small in amount or degree,adjective,,B1,There is a slight problem with the car.
-4002,agricultural,to do with farming,adjective,,B2,Most of the region is agricultural land.
-4003,striking,very noticeable or attractive,adjective,,B2,She has a striking face.
-4007,rocky,full of large stones,adjective,,B2,We walked along a rocky path.
-4008,painful,causing physical hurt,adjective,,B1,The injury was very painful.
-4009,asleep,not awake,adjective,,A2,The baby is asleep upstairs.
-4017,designated,officially chosen for a purpose,adjective,,C1,Smoking is allowed only in designated areas.
-4018,eighth,coming after the seventh,adjective,,A2,This is our eighth year in the city.
-4023,sole,only; one and no other,adjective,,B2,He was the sole survivor of the crash.
-4026,purple,the colour you get by mixing red and blue,adjective,,A2,She wore a purple dress.
-4027,generous,happy to give more than expected,adjective,,B1,He is very generous with his money.
-4033,naval,to do with a country's navy,adjective,,C1,He served as a naval officer.
-4037,accomplished,highly skilled at something,adjective,,C1,She is an accomplished pianist.
-4039,equipped,having the tools or machines needed,adjective,,B2,The kitchen is well equipped.
-4040,satisfied,pleased because your needs are met,adjective,,B1,Are you satisfied with the result?
-4046,clinical,to do with treating patients,adjective,,C1,The drug is still in clinical trials.
-4047,indigenous,living in a place from the earliest times,adjective,,C1,They met with indigenous groups.
-4052,tragic,"very sad, often involving death",adjective,,B2,It was a tragic accident.
-4066,artistic,"showing skill and creativity in painting, music and so on",adjective,,B2,She comes from an artistic family.
-4069,harsh,"cruel, severe or rough",adjective,,B2,The winters here are harsh.
-4109,surprising,"unexpected, and causing wonder",adjective,,B1,The result was surprising.
-4127,shorter,comparative of short,adjective,short,A2,The days are getting shorter.
-4138,urgent,needing attention at once,adjective,,B1,I have an urgent message for you.
-4154,automatic,working by itself without human control,adjective,,B1,The car has an automatic gearbox.
-4156,mature,fully grown; or sensible like an adult,adjective,,B2,She is very mature for her age.
-4168,ridiculous,"very silly, and deserving to be laughed at",adjective,,B1,That is a ridiculous idea.
-4172,continuous,going on without a break,adjective,,B2,There was continuous rain for three days.
-4189,alike,in the same way; very similar,"adverb, adjective",,B2,The twins look alike.
-4192,frequent,happening often,adjective,,B2,She is a frequent visitor here.
-4194,legitimate,allowed by law; or fair and reasonable,adjective,,C1,That is a legitimate question.
-4195,demanding,needing a lot of effort or skill,adjective,,B2,Teaching is a demanding job.
-4203,identical,exactly the same,adjective,,B2,The two houses are identical.
-4204,deceased,"dead, especially not long ago",adjective,,C1,The deceased man had no family.
-4208,longest,superlative of long,adjective,long,A2,This is the longest river in Europe.
-4210,bitter,sharp and unpleasant in taste; or angry and hurt,adjective,,B2,The coffee tastes bitter.
-4213,earliest,superlative of early,adjective,early,B1,The earliest flight leaves at six.
-4217,decent,good enough; or honest and respectable,adjective,,B2,He earns a decent salary.
-4223,southeast,the compass point halfway between S and E,"noun, adjective",,B1,The storm is moving to the southeast.
-4234,diverse,very different from each other; varied,adjective,,B2,London has a diverse population.
-4250,homeless,living on the streets with no house,adjective,,B1,Many homeless people sleep in the park.
-4252,blessed,holy; or lucky to have something good,adjective,,C1,We were blessed with good weather.
-4253,bold,brave and confident; or strong and clear in colour,adjective,,B2,It was a bold decision.
-4259,desired,wanted or hoped for,adjective,,C1,The plan had the desired effect.
-4266,cheaper,comparative of cheap,adjective,cheap,A2,The train is cheaper than the plane.
-4268,elementary,basic and simple; or for young children at school,adjective,,B2,This is an elementary mistake.
-4276,restricted,"limited, or open only to some people",adjective,,B2,This is a restricted area.
-4278,promising,likely to be successful in future,adjective,,B2,She is a promising young singer.
-4279,revolutionary,bringing great change; or fighting to overthrow a government,adjective,,C1,It was a revolutionary idea.
-4290,silly,"foolish, not sensible",adjective,,A2,Do not be silly.
-4304,northwest,the compass point halfway between N and W,"noun, adjective",,B1,The town lies to the northwest.
-4310,valid,legally acceptable; or reasonable,adjective,,B2,Your ticket is valid for one month.
-4315,constitutional,to do with the basic laws of a country,adjective,,C1,It is a constitutional right.
-4317,intellectual,to do with thinking and the mind,adjective,,C1,He enjoys intellectual challenges.
-4320,administrative,to do with running an office or organisation,adjective,,C1,She does administrative work.
-4332,ugly,unpleasant to look at,adjective,,A2,That is an ugly building.
-4333,subsequent,coming after something else,adjective,,C1,Subsequent tests showed no problem.
-4338,lighter,comparative of light,adjective,light,B1,This bag is lighter than that one.
-4343,manual,done with the hands; or a book of instructions,"adjective, noun",,B2,He does manual work on a farm.
-4345,convenient,"easy to use, or suiting your plans",adjective,,B1,Is Monday convenient for you?
-4351,instrumental,playing a key part in causing something,adjective,,C1,She was instrumental in the success of the project.
-4364,epic,"very long and impressive, like a great story",adjective,,C1,It was an epic journey across Asia.
-4366,strongest,superlative of strong,adjective,strong,A2,He is the strongest man in the village.
-4373,widespread,found or happening in many places,adjective,,C1,There is widespread fear of war.
-4385,delighted,very pleased,adjective,,B1,I am delighted to meet you.
-4414,instant,happening at once,adjective,,B2,The film was an instant success.
-4426,infected,having germs that cause disease,adjective,,B2,The wound became infected.
-4435,conventional,traditional and ordinary,adjective,,C1,They prefer conventional medicine.
-4445,respected,admired by many people for good qualities,adjective,,B2,He is a highly respected doctor.
-4447,residential,having houses rather than shops or offices,adjective,,C1,They live in a quiet residential area.
-4457,gentle,"kind and calm, not rough",adjective,,B1,He spoke in a gentle voice.
-4479,ethnic,to do with a group sharing culture and origins,adjective,,C1,The city has many ethnic groups.
-4482,legendary,very famous and admired for a long time,adjective,,C1,He was a legendary football player.
-4484,worthy,deserving respect or attention,adjective,,C1,The cause is worthy of support.
-4485,logical,following clear reasoning; sensible,adjective,,B2,That is the logical next step.
-4492,sophisticated,advanced and complex; or elegant and experienced,adjective,,C1,The system uses sophisticated technology.
-4501,explosive,able to blow up violently,"adjective, noun",,B2,The police found an explosive device.
-4511,martial,connected with fighting or war,adjective,,C1,He teaches martial arts.
-4513,clever,quick to learn and understand,adjective,,A2,She is a very clever girl.
-4514,safer,comparative of safe,adjective,safe,B1,The roads are safer at night.
-4523,amateur,"doing something for pleasure, not for pay","adjective, noun",,B2,He is an amateur photographer.
-4525,shy,nervous and quiet with other people,adjective,,A2,He is too shy to sing.
-4531,teenage,aged between thirteen and nineteen,adjective,,B1,She has two teenage sons.
-4532,unclear,not easy to understand or know,adjective,,B2,The reason is still unclear.
-4534,dependent,needing someone or something for support,adjective,,B1,The town is dependent on tourism.
-4536,literary,connected with books and writing,adjective,,C1,She won a literary prize.
-4537,anonymous,with a name that is not known or given,adjective,,B2,The letter was anonymous.
-4542,tribal,connected with a social group sharing family ties and culture,adjective,,C1,They follow old tribal customs.
-4545,ambitious,wanting very much to succeed,adjective,,B1,She is an ambitious young lawyer.
-4548,tremendous,very great in amount or degree,adjective,,B2,They made tremendous progress.
-4549,swift,happening or moving quickly,adjective,,C1,We need a swift decision.
-4562,dominant,more powerful or noticeable than others,adjective,,C1,He was the dominant player in the team.
-4565,organised,arranged or planned,"verb, adjective",,B1,She organised a party for him.
-4574,divorced,"no longer married, by law",adjective,,B1,My parents are divorced.
-4577,acceptable,good enough to be allowed or agreed to,adjective,,B2,Is this price acceptable to you?
-4578,vocal,of the voice; or expressing opinions openly,adjective,,C1,She has been very vocal about the problem.
-4585,modest,not talking proudly about yourself; or not large,adjective,,B2,He is very modest about his success.
-4594,fancy,expensive and decorated; or to want something,"adjective, verb",,B1,We ate at a fancy restaurant.
-4607,encouraging,giving hope or confidence,adjective,,B2,The results are very encouraging.
-4615,awful,very bad or unpleasant,adjective,,A2,The weather was awful yesterday.
-4622,modified,changed in a small way,"verb, adjective",,B2,The design was modified slightly.
-4638,exceptional,unusually good,adjective,,B2,She is an exceptional student.
-4640,sandy,covered with tiny grains of rock,adjective,,B1,We walked along a sandy beach.
-4641,eligible,allowed to do or receive something,adjective,,C1,You are eligible for a refund.
-4642,atomic,connected with nuclear energy or weapons,adjective,,B2,They feared an atomic war.
-4644,insane,seriously mentally ill; or very foolish,adjective,,B2,That is an insane idea.
-4646,hostile,unfriendly and ready to fight or argue,adjective,,C1,The crowd was hostile to the speaker.
-4647,influential,having a strong effect on others,adjective,,C1,She is a very influential writer.
-4654,youngest,superlative of young,adjective,young,A2,She is the youngest of four children.
-4657,horrible,very unpleasant,adjective,,A2,What a horrible smell!
-4662,upcoming,happening soon,adjective,,B2,Are you ready for the upcoming exams?
-4671,outdoor,"happening or used outside, not in a building",adjective,,B1,She loves outdoor sports.
-4672,pleasant,nice and enjoyable,adjective,,A2,We had a pleasant evening.
-4673,accessible,"easy to reach, enter or use",adjective,,B2,The building is accessible by wheelchair.
-4675,progressive,in favour of new ideas and change; or gradual,adjective,,C1,The party has progressive ideas.
-4682,bronze,a brown metal; or the medal for third place,"noun, adjective",,B1,She won a bronze medal.
-4684,tense,nervous and unable to relax; or a verb form showing time,"adjective, noun",,B2,The atmosphere was very tense.
-4686,integrated,combined into one working whole,"adjective, verb",,C1,We need an integrated transport system.
-4694,faithful,loyal and keeping your promises,adjective,,B2,The dog was faithful to its owner.
-4697,elderly,"old, used politely",adjective,,B2,She looks after her elderly mother.
-4703,tropical,"of the hot, wet regions near the equator",adjective,,B2,They live in a tropical climate.
-4708,educated,having learned a lot at school or university,adjective,,B1,She is a highly educated woman.
-4711,finest,superlative of fine,adjective,fine,B2,They serve the finest food in town.
-4716,freezing,extremely cold,adjective,,B1,It is freezing outside today.
-4722,experimental,new and still being tested,adjective,,B2,The drug is still experimental.
-4725,fiscal,connected with public money and taxes,adjective,,C1,The fiscal year ends in April.
-4738,lonely,sad because you have no friends or company,adjective,,B1,She felt lonely in the big city.
-4751,skilled,having the ability to do something well,adjective,,B1,He is a skilled carpenter.
-4755,fastest,superlative of fast,adjective,fast,A2,He is the fastest runner in the school.
-4756,coastal,on or near the sea shore,adjective,,B2,We visited a small coastal town.
-4757,unconscious,"not awake, after an injury or illness",adjective,,B2,He was unconscious for two hours.
-4759,preliminary,coming before the main part; early,adjective,,C1,These are only preliminary results.
-4762,moderate,neither too much nor too little,adjective,,B2,Take moderate exercise every day.
-4780,matching,of the same colour or pattern as another thing,adjective,,B2,She wore a matching hat and scarf.
-4783,useless,having no purpose or value,adjective,,B1,This old phone is useless.
-4787,wireless,working without cables,adjective,,B1,Is there wireless internet here?
-4791,scattered,spread over a wide area,"adjective, verb",,B2,Toys were scattered across the floor.
-4792,unhappy,sad or not satisfied,adjective,,A2,She is unhappy at her new school.
-4798,eager,wanting very much to do something,adjective,,B2,The children were eager to help.
-4801,eternal,lasting forever,adjective,,C1,They swore eternal love.
-4803,notable,important or interesting enough to be noticed,adjective,,C1,This is a notable exception.
-4808,partial,not complete,adjective,,C1,The plan was only a partial success.
-4814,comprehensive,including everything,adjective,,C1,The book gives a comprehensive guide.
-4817,racial,connected with people's ethnic group,adjective,,C1,The law bans racial discrimination.
-4819,mild,not strong or severe; not very cold,adjective,,B1,The winter has been mild.
-4827,immune,protected from catching a disease,adjective,,C1,I am immune to the disease.
-4836,brutal,very cruel and violent,adjective,,B2,It was a brutal attack.
-4843,forbidden,not allowed,adjective,,B2,Smoking is forbidden in the building.
-4848,distinguished,famous and respected,adjective,,C1,He is a distinguished professor.
-4849,cruel,causing pain on purpose,adjective,,B1,It is cruel to hurt animals.
-4869,judicial,connected with courts and judges,adjective,,C1,The country needs judicial reform.
-4872,southwest,the direction halfway between the bottom and the left of a map,"noun, adjective",,B1,The wind came from the southwest.
-4874,protective,meant to keep someone or something safe from harm,adjective,,B2,Wear protective clothing.
-4875,uncomfortable,not pleasant to wear or sit on; or uneasy,adjective,,B1,These shoes are uncomfortable.
-4895,emerging,just starting to exist or grow,adjective,,C1,They invest in emerging markets.
-4902,meaningful,"serious, important or useful",adjective,,B2,We had a meaningful conversation.
-4904,spectacular,very impressive to look at,adjective,,B2,The view from the top is spectacular.
-4909,default,the setting used if no other is chosen,"noun, adjective",,C1,The default language is English.
-4921,lasting,continuing for a long time,adjective,,B2,They hope for a lasting peace.
-4922,foul,an act against the rules of a sport; or very unpleasant,"noun, adjective",,C1,The referee gave a foul.
-4924,boring,not interesting at all,adjective,,A1,The film was really boring.
-4935,awesome,very impressive; or very good,adjective,,B1,The concert was awesome!
-4938,slower,comparative of slow,adjective,slow,A2,The bus is slower than the train.
-4949,conscious,awake and aware of what is around you,adjective,,B2,He was conscious after the fall.
-4962,consecutive,following one after another without a break,adjective,,C1,It rained for five consecutive days.
-4975,alternate,every second one; or to take turns,"adjective, verb",,C1,We meet on alternate Mondays.
-4976,realistic,sensible and possible to achieve,adjective,,B1,We need a realistic plan.
-4979,sunny,bright with light from the sun,adjective,,A1,It is a sunny day.
-4980,sporting,connected with games and athletic competitions,adjective,,B2,It was a great sporting event.
-4985,athletic,"strong, fit and good at sport",adjective,,B2,He has an athletic build.
-4986,incoming,arriving or about to arrive,adjective,,B2,I have three incoming calls.
-4987,intimate,very close and personal,adjective,,C1,They had an intimate dinner for two.
-4994,devastating,causing great damage or shock,adjective,,C1,The news was devastating.
-4995,disabled,having a condition that limits movement or other activity,adjective,,B1,The hotel has rooms for disabled guests.
-4996,unnecessary,not needed,adjective,,B1,Do not take unnecessary risks.
-4997,exhausted,extremely tired,adjective,,B1,I am exhausted after the trip.
+rank,word,definition,part_of_speech,origin,level,example,labels
+62,first,coming before all others,"adjective, adverb",,A1,This is my first visit.,"Lm3k, Of3k"
+65,other,different from the one named,adjective,,A1,The other door is open.,"Lm3k, Of3k"
+71,new,made or begun recently,adjective,,A1,I bought a new phone.,"Lm3k, Of3k"
+74,only,and nothing else,"adverb, adjective",,A1,Only one seat was free.,"Lm3k, Lm9k, Of3k"
+94,right,correct; or the side opposite left,"adjective, adverb",,A1,That is the right answer.,"Lm3k, Of3k"
+109,good,of high quality,adjective,,A1,That was a good film.,"Lm3k, Of3k"
+115,last,final; or most recent,"adjective, adverb",,A1,This is the last train.,"Lm3k, Of3k"
+138,same,not different at all,adjective,,A1,We took the same train.,"Lm3k, Of3k"
+143,long,measuring a lot end to end,adjective,,A1,It was a long journey.,"Lm3k, Lm6k, Of3k"
+144,great,"very large, or very fine",adjective,,A1,That is a great idea.,"Lm3k, Of3k"
+147,own,belonging to oneself,"adjective, verb",,A2,She has her own car.,"Lm3k, Of3k"
+148,little,small in size,adjective,,A1,We have a little time.,"Lm3k, Of3k"
+165,second,coming after the first; a sixtieth of a minute,"adjective, noun",,A1,Take the second street.,"Lm3k, Of3k"
+169,next,coming immediately after,"adjective, adverb",,A1,The next bus is at six.,"Lm3k, Of3k"
+180,high,reaching far above the ground,adjective,,A1,The wall is very high.,"Lm3k, Lm9k, Of3k"
+184,best,of the highest quality of all,adjective,good,A1,This is the best bread in town.,"Lm3k, Of3k"
+190,different,not alike,adjective,,A1,This one is different.,"Lm3k, Of3k"
+196,better,of higher quality than another,adjective,good,A1,I feel better today.,"Lm3k, Lm6k, Of3k"
+198,old,having lived a long time,adjective,,A1,This is an old photograph.,"Lm3k, Of3k"
+232,important,mattering a great deal,adjective,,A1,This is an important letter.,"Lm3k, Of3k"
+235,early,near the start of a period,"adjective, adverb",,A1,We left early.,"Lm3k, Of3k"
+237,big,large in size,adjective,,A1,They live in a big house.,"Lm3k, Of3k"
+242,open,not shut; to make so,"verb, adjective",,A1,The shop is open.,"Lm3k, Of3k"
+254,real,actually existing,adjective,,A1,Is this real gold?,"Lm3k, Of3k"
+256,public,open to everyone,"adjective, noun",,A2,The park is open to the public.,"Lm3k, Of3k"
+258,able,having the skill or chance to,adjective,,A2,I was not able to come.,"Lm3k, Of3k"
+262,late,after the expected time,"adjective, adverb",,A1,"Sorry, I am late.","Lm3k, Of3k"
+264,small,little in size,adjective,,A1,It is a small village.,"Lm3k, Of3k"
+265,young,having lived only a short while,adjective,,A1,She is very young.,"Lm3k, Of3k"
+281,free,costing nothing; not held captive,adjective,,A1,The museum is free on Sunday.,"Lm3k, Of3k"
+304,top,the highest part,"noun, adjective",,A1,The book is on the top shelf.,"Lm3k, Lm9k, Of3k, Of5k"
+314,kind,a sort or type; considerate,"noun, adjective",,A1,What kind of music do you like?,"Lm3k, Of3k"
+316,black,of the darkest colour,adjective,,A1,She wore a black coat.,"Lm3k, Of3k"
+319,close,to shut; or near,"verb, adjective",,A1,Please close the window.,"Lm3k, Lm9k, Of3k"
+322,general,affecting all; not detailed,adjective,,B1,The general feeling was good.,"Lm3k, Of3k"
+324,national,belonging to a whole country,adjective,,A2,Monday is a national holiday.,"Lm3k, Of3k"
+332,possible,able to happen,adjective,,A2,Is it possible to change the date?,"Lm3k, Of3k"
+336,full,holding as much as it can,adjective,,A1,The bus was full.,"Lm3k, Of3k"
+341,south,the direction opposite north,"noun, adjective",,A1,They live in the south.,"Lm3k, Of3k"
+346,following,coming next after,adjective,,B1,The following day was sunny.,"Lm3k, Lm6k, Of3k"
+350,hard,firm to the touch; difficult,"adjective, adverb",,A1,The exam was hard.,"Lm3k, Of3k"
+351,major,"greater, or more serious",adjective,,B1,That is a major problem.,"Lm3k, Lm9k, Of3k"
+352,due,"owed, or expected to arrive",adjective,,B1,The rent is due on Friday.,"Lm3k, Lm6k, Of3k"
+356,white,of the lightest colour,adjective,,A1,She painted the door white.,"Lm3k, Of3k"
+358,light,brightness; or weighing little,"noun, adjective",,A1,Turn on the light.,"Lm3k, Of3k"
+359,whole,"complete, with nothing left out",adjective,,A2,We spent the whole day there.,"Lm3k, Of3k"
+361,human,belonging to our own species,"adjective, noun",,B1,It was a human error.,"Lm3k, Of3k"
+362,local,belonging to a small nearby area,adjective,,A2,We shop at the local market.,"Lm3k, Of3k"
+368,special,better or different from the usual,adjective,,A2,Today is a special day.,"Lm3k, Of3k"
+374,sure,certain,adjective,,A1,Are you sure about the time?,"Lm3k, Of3k"
+375,main,"chief, or most important",adjective,,A2,The main door is locked.,"Lm3k, Of3k"
+377,north,the direction opposite south,"noun, adjective",,A1,They drove north for an hour.,"Lm3k, Of3k"
+383,true,agreeing with the facts,adjective,,A1,Is that story true?,"Lm3k, Of3k"
+386,further,to a greater distance or extent,"adverb, adjective",,B1,The village is further up the hill.,"Lm6k, Lm9k, Of3k"
+392,large,of great size,adjective,,A1,They ordered a large pizza.,"Lm3k, Of3k"
+397,third,coming after the second,adjective,,A1,This is my third coffee.,"Lm3k, Of3k"
+411,strong,having great physical power,adjective,,A2,He is very strong.,"Lm3k, Of3k"
+416,front,the side that faces forward,"noun, adjective",,A1,Wait at the front door.,"Lm3k, Of3k"
+417,red,of the colour of blood,adjective,,A1,She has a red bicycle.,"Lm3k, Of3k"
+421,dead,no longer alive,adjective,,A2,The battery is dead.,"Lm3k, Of3k"
+429,single,"one only, not a pair",adjective,,B1,Not a single seat was free.,"Lm3k, Lm6k, Of3k"
+431,clear,easy to see through or understand,"adjective, verb",,A2,The sky is clear today.,"Lm3k, Lm6k, Of3k"
+446,west,the direction the sun sets,"noun, adjective",,A1,The wind came from the west.,"Lm3k, Of3k"
+451,near,a short distance away,"preposition, adjective",,A1,We live near the station.,"Lm3k, Lm6k, Of3k"
+452,final,coming at the very end,adjective,,A2,This is the final call.,"Lm3k, Lm6k, Of3k"
+455,bad,of poor quality; not good,adjective,,A1,The weather was bad.,"Lm3k, Of3k"
+461,social,to do with people living together,adjective,,B1,It is a social problem.,"Lm3k, Of3k"
+472,longer,for a greater time,"adverb, adjective",long,A2,I cannot wait any longer.,
+486,short,small in length or height,adjective,,A1,It was a short walk.,"Lm3k, Lm6k, Lm9k, Of3k"
+506,military,to do with armed forces,adjective,,B1,He wore a military uniform.,"Lm3k, Lm6k, Of3k"
+510,low,close to the ground,adjective,,A2,The prices are low here.,"Lm3k, Lm9k, Of3k"
+511,common,happening often; shared by many,adjective,,A2,It is a common mistake.,"Lm3k, Lm6k, Of3k"
+518,alone,with nobody else,"adjective, adverb",,A2,She lives alone.,"Lm3k, Of3k"
+520,total,the whole amount,"adjective, noun",,B1,The total came to fifty euros.,"Lm3k, Lm6k, Of3k, Of5k"
+524,certain,sure beyond doubt,adjective,,B1,I am certain she agreed.,"Lm3k, Of3k"
+531,political,to do with governing,adjective,,B1,It was a political decision.,"Lm3k, Of3k"
+535,international,between nations,adjective,,A2,She works for an international company.,"Lm3k, Of3k"
+543,present,here now; a gift,"adjective, noun",,B1,Everyone was present.,"Lm3k, Of3k"
+544,fine,very good; or thin and delicate,adjective,,A1,The weather is fine today.,"Lm3k, Lm6k, Of3k, Of5k"
+545,former,the earlier of two,adjective,,B1,She is a former teacher.,"Lm3k, Of3k"
+546,private,not open to everyone,adjective,,B1,It is a private garden.,"Lm3k, Of3k"
+551,ready,prepared and able to act,adjective,,A1,Dinner is ready.,"Lm3k, Of3k"
+552,available,there to be had,adjective,,B1,No rooms are available.,"Lm3k, Of3k"
+555,chief,highest in rank,"adjective, noun",,B1,That is the chief reason.,"Lm3k, Of3k"
+557,difficult,hard to do,adjective,,A1,The exam was difficult.,"Lm3k, Of3k"
+558,wrong,not correct,adjective,,A1,You have the wrong number.,"Lm3k, Lm6k, Of3k"
+563,east,the direction the sun rises,"noun, adjective",,A1,The sun rises in the east.,"Lm3k, Of3k"
+566,personal,belonging to one particular individual; private,adjective,,A2,These are personal papers.,"Lm3k, Of3k"
+568,worth,having a stated value,adjective,,B1,The trip is worth the money.,"Lm3k, Of3k"
+580,involved,"taking part, or bound up in",adjective,,B1,Three cars were involved.,"Lm3k, Of3k"
+583,original,the first; not copied,adjective,,B1,This is the original key.,"Lm3k, Lm6k, Of3k"
+588,entire,"whole, with none left out",adjective,,B1,The entire village came.,"Lm3k, Of3k"
+591,easy,needing little effort,adjective,,A1,The test was easy.,"Lm3k, Of3k"
+598,higher,further above the ground,adjective,high,A2,Prices are higher this year.,
+599,simple,"plain, and easy to grasp",adjective,,A2,It is a simple question.,"Lm3k, Of3k"
+608,married,joined as husband and wife,adjective,,A2,They got married in June.,"Lm3k, Of3k"
+617,serious,"grave, and not to be joked about",adjective,,A2,It is a serious problem.,"Lm3k, Of3k"
+618,middle,the point equally far from the edges,"noun, adjective",,A2,Sit in the middle row.,"Lm3k, Of3k"
+621,current,belonging to the present time,adjective,,B1,The current price is lower.,"Lm3k, Lm6k, Of3k"
+631,happy,feeling pleased,adjective,,A1,She looks very happy.,"Lm3k, Of3k"
+632,average,"the usual, or the middle value","adjective, noun",,B1,The average price is high.,"Lm3k, Lm6k, Of3k"
+647,green,of the colour of grass,adjective,,A1,The door is green.,"Lm3k, Of3k"
+660,natural,existing in the world without being made by people,adjective,,A2,It is a natural colour.,"Lm3k, Of3k"
+665,likely,probable,"adjective, adverb",,B1,Rain is likely tonight.,"Lm3k, Of3k"
+670,blue,of the colour of a clear sky,adjective,,A1,She wore a blue dress.,"Lm3k, Of3k"
+672,poor,having very little money,adjective,,A2,The family was very poor.,"Lm3k, Of3k"
+677,popular,liked by many,adjective,,A2,The beach is popular in summer.,"Lm3k, Of3k"
+686,similar,"alike, but not identical",adjective,,A2,The two houses are similar.,"Lm3k, Of3k"
+694,medical,to do with treating illness,adjective,,B1,She needs medical help.,"Lm3k, Of3k"
+697,complete,having every part,"adjective, verb",,A2,The work is complete.,"Lm3k, Of3k"
+698,lower,nearer the ground than another,"adjective, verb",low,A2,Prices are lower in winter.,"Lm3k, Of3k"
+700,central,at or near the middle,adjective,,A2,The hotel is very central.,"Lm3k, Of3k"
+701,hot,at a high temperature,adjective,,A1,The soup is too hot.,"Lm3k, Of3k"
+708,recent,having happened a short time ago,adjective,,B1,That is recent news.,"Lm3k, Of3k"
+715,round,shaped like a circle,"adjective, noun",,A2,The table is round.,"Lm3k, Lm9k, Of3k"
+720,gold,the precious yellow metal,"noun, adjective",,A2,The ring is gold.,"Lm3k, Of3k"
+728,safe,free from harm,adjective,,A2,The money is safe here.,"Lm3k, Lm9k, Of3k"
+750,perfect,with nothing at all wrong,adjective,,A2,The weather was perfect.,"Lm3k, Lm9k, Of3k"
+765,modern,of the present age,adjective,,A2,It is a modern building.,"Lm3k, Of3k"
+769,beautiful,very pleasing to look at,adjective,,A1,What a beautiful garden.,"Lm3k, Of3k"
+773,official,approved by those in authority,"adjective, noun",,B1,This is the official result.,"Lm3k, Of3k"
+795,financial,to do with money,adjective,,B1,They had financial problems.,"Lm3k, Of3k"
+797,legal,"to do with the law, or allowed by it",adjective,,B1,It is a legal question.,"Lm3k, Of3k"
+808,foreign,belonging to another country,adjective,,A2,She speaks three foreign languages.,"Lm3k, Of3k"
+817,normal,"usual, and as expected",adjective,,A2,It is normal to feel tired.,"Lm3k, Of3k"
+820,fast,moving at speed,"adjective, adverb",,A1,The train is very fast.,"Lm3k, Of3k"
+823,deep,going a long way down,adjective,,A2,The water is deep here.,"Lm3k, Of3k"
+827,cold,at a low temperature,adjective,,A1,The water was very cold.,"Lm3k, Of3k"
+836,dark,with little or no light,adjective,,A1,It gets dark early.,"Lm3k, Of3k"
+847,federal,belonging to a union of states,adjective,,B2,It is a federal law.,"Lm3k, Of3k"
+850,closed,"shut, or no longer open","adjective, verb",close,A1,The shop is closed.,"Lm3k, Of3k"
+861,various,of several different kinds,adjective,,B1,We tried various keys.,"Lm3k, Of3k"
+864,leading,"most important, or out in front",adjective,,B1,She is the leading candidate.,"Lm6k, Of3k"
+870,potential,what might come to be,"noun, adjective",,B1,The plan has real potential.,"Lm3k, Of3k"
+874,pretty,fairly; or pleasant to look at,"adverb, adjective",,A2,The garden is pretty.,"Lm3k, Of3k"
+881,particular,this one and no other,adjective,,B1,Is there a particular reason?,"Lm3k, Lm6k, Of3k"
+892,heavy,weighing a great deal,adjective,,A1,This bag is very heavy.,"Lm3k, Of3k"
+901,huge,extremely large,adjective,,A2,They live in a huge house.,"Lm3k, Of3k"
+912,necessary,"needed, and not to be done without",adjective,,B1,Is a visa necessary?,"Lm3k, Of3k"
+913,nice,pleasant or agreeable,adjective,,A1,That is a nice hat.,"Lm3k, Of3k"
+925,fun,enjoyment and amusement,"noun, adjective",,A1,We had a lot of fun.,"Lm3k, Of3k"
+926,straight,going without a bend,"adjective, adverb",,A2,Go straight on.,"Lm3k, Of3k"
+956,secret,kept from other people,"noun, adjective",,A2,It is a secret.,"Lm3k, Of3k"
+960,royal,belonging to a king or queen,adjective,,B1,It is a royal palace.,"Lm3k, Of3k"
+963,positive,saying yes; hopeful and constructive,adjective,,B1,The answer was positive.,"Lm3k, Of3k"
+974,prime,first in rank or quality,adjective,,B2,It is a prime example.,"Lm9k, Of3k"
+976,older,further on in age than another,adjective,old,A1,My older sister is a nurse.,
+977,grand,large and impressive,adjective,,B2,It is a grand old house.,"Lm6k, Of3k"
+978,fourth,coming after the third,adjective,,A1,This is my fourth visit.,"Lm3k, Of3k"
+981,fair,just and even-handed; light in colour,adjective,,A2,That does not seem fair.,"Lm3k, Lm6k, Of3k"
+986,physical,to do with the body or with matter,adjective,,B1,It is physical work.,"Lm3k, Of3k"
+989,significant,large enough to matter,adjective,,B2,There was a significant delay.,"Lm3k, Of3k"
+993,double,twice as much,"adjective, verb",,A2,We booked a double room.,"Lm3k, Lm6k, Of3k"
+999,additional,"extra, on top of what is there",adjective,,B1,There is an additional charge.,"Lm6k, Of3k"
+1005,western,in or from the part where the sun sets,adjective,,A2,They live in western France.,"Lm3k, Of3k"
+1013,powerful,having great strength or control,adjective,,B1,He is a very powerful man.,"Lm3k, Of3k"
+1017,responsible,"having the duty of dealing with something, and the blame",adjective,,B1,Who is responsible for this mess?,"Lm3k, Of3k"
+1020,successful,achieving what was hoped for,adjective,,B1,Her business is very successful.,"Lm3k, Of3k"
+1026,regular,"happening often, at fixed times",adjective,,B1,He is a regular customer here.,"Lm3k, Of3k"
+1033,missing,"lost, or not where it should be",adjective,,B1,My keys are missing.,"Lm6k, Of3k"
+1049,economic,"to do with money, trade and industry",adjective,,B1,The country faces economic problems.,"Lm3k, Of3k"
+1052,previous,coming just before this one,adjective,,B1,The previous owner left the furniture.,"Lm3k, Of3k"
+1053,super,very good; excellent,adjective,,B1,We had a super time.,"Lm3k, Of5k"
+1067,standard,a level of quality; or normal and usual,"noun, adjective",,B1,The food was of a high standard.,"Lm3k, Of3k"
+1069,famous,known by very many people,adjective,,A1,She is a famous singer.,"Lm3k, Of3k"
+1073,dangerous,likely to cause harm,adjective,,A2,The road is dangerous at night.,"Lm3k, Of3k"
+1074,female,of the sex that can have babies or lay eggs,"adjective, noun",,B1,The female bird sits on the eggs.,"Lm3k, Of3k"
+1076,professional,"doing a job for money, with training and skill","adjective, noun",,B1,She is a professional photographer.,"Lm3k, Of3k"
+1082,brown,of the colour of earth or chocolate,adjective,,A1,She has brown eyes.,"Lm3k, Of3k"
+1102,specific,"exact and particular, not general",adjective,,B1,Do you have a specific date in mind?,"Lm3k, Of3k"
+1103,related,connected in some way,adjective,,B1,The two problems are closely related.,"Lm3k, Of3k"
+1104,largest,superlative of large,adjective,large,A2,It is the largest city in the country.,
+1124,wide,measuring a lot from side to side,adjective,,A2,The river is very wide here.,"Lm3k, Of3k"
+1125,cool,slightly cold; or fashionable and good,adjective,,A2,It is cool in the evening.,"Lm3k, Lm6k, Of3k"
+1127,extra,more than usual or needed,"adjective, adverb",,A2,Can I have an extra blanket?,"Lm3k, Of3k"
+1128,quick,taking little time,adjective,,A2,Can I ask you a quick question?,"Lm3k, Lm6k, Of3k"
+1129,online,on the internet,"adjective, adverb",,A2,I bought the tickets online.,"Lm3k, Of3k"
+1131,global,affecting the whole world,adjective,,B2,Climate change is a global problem.,"Lm6k, Of3k"
+1137,individual,for one person or thing on its own,"adjective, noun",,B1,Each student gets individual help.,"Lm6k, Of3k"
+1138,multiple,"many, or more than one",adjective,,B2,He suffered multiple injuries.,"Lm6k, Of3k"
+1155,greater,comparative of great,adjective,great,B1,The risk is greater than we thought.,
+1169,direct,"going straight, without stopping or turning","adjective, verb",,B1,Is there a direct flight to Rome?,"Lm3k, Of3k"
+1173,limited,small in amount; or past of limit,"adjective, verb",limit,B1,We have limited time.,"Lm3k, Of3k"
+1177,rich,having a lot of money,adjective,,A1,He is a rich man.,"Lm3k, Of3k"
+1185,unique,being the only one of its kind,adjective,,B2,Every person is unique.,"Lm3k, Of3k"
+1189,interested,wanting to know or learn more about something,adjective,,A2,Are you interested in art?,"Lm3k, Of3k"
+1198,alive,"living, not dead",adjective,,B1,Is the fish still alive?,"Lm3k, Of3k"
+1200,clean,free from dirt,"adjective, verb",,A1,The kitchen is clean.,"Lm3k, Of3k"
+1204,northern,in or from the part nearest the Arctic,adjective,,B1,They live in northern Italy.,"Lm3k, Of3k"
+1207,broken,damaged and not working; past participle of break,"adjective, verb",break,A2,The window is broken.,"Lm3k, Of3k"
+1210,southern,in or from the part nearest the Antarctic,adjective,,B1,We drove through southern Spain.,"Lm3k, Of3k"
+1211,mass,a large amount or crowd; or a church service,"noun, adjective",,B2,A mass of people filled the square.,"Lm6k, Of3k"
+1218,male,of the sex that cannot have babies,"adjective, noun",,B1,The male bird has bright feathers.,"Lm3k, Of3k"
+1220,civil,"relating to ordinary citizens, not the army or church",adjective,,B2,They fought a long civil war.,"Lm6k, Of3k"
+1225,separate,not joined; apart from each other,"adjective, verb",,B1,They sleep in separate rooms.,"Lm3k, Of3k"
+1238,slow,not fast,adjective,,A1,The bus was very slow.,"Lm3k, Of3k"
+1242,fit,to be the right size; or healthy and strong,"verb, adjective",,A2,These shoes do not fit.,"Lm3k, Lm6k, Of3k, Of5k"
+1246,criminal,a person who breaks the law,"noun, adjective",,B1,The police caught the criminal.,"Lm3k, Of3k"
+1254,square,an open space in a town; or a shape with four equal sides,"noun, adjective",,A2,We met in the main square.,"Lm3k, Of3k"
+1255,traditional,following customs that have existed for a long time,adjective,,B1,We ate a traditional meal.,"Lm3k, Of3k"
+1266,daily,happening every day,"adjective, adverb",,B1,She reads the daily newspaper.,"Lm3k, Of3k"
+1267,biggest,superlative of big,adjective,big,A1,This is the biggest room.,
+1274,complex,made of many parts and hard to understand,adjective,,B2,The problem is very complex.,"Lm6k, Of3k"
+1278,firm,a business company; or solid and not soft,"noun, adjective",,B2,She works for a law firm.,"Lm3k, Of5k"
+1302,sexual,to do with sex,adjective,,B2,The law protects against sexual harassment.,"Lm3k, Of3k"
+1313,wild,"living in nature, not kept by people",adjective,,B1,Wild animals live in the forest.,"Lm3k, Of3k"
+1320,senior,higher in rank or older,adjective,,B2,She is a senior manager.,"Lm3k, Lm9k, Of3k"
+1329,commercial,to do with buying and selling; or an advert on TV,"adjective, noun",,B2,The film was a commercial success.,"Lm6k, Of3k"
+1331,impossible,not able to happen or be done,adjective,,A2,It is impossible to sleep here.,"Lm3k, Of3k"
+1340,fresh,newly made or picked,adjective,,A2,We buy fresh bread every day.,"Lm3k, Of3k"
+1343,greatest,superlative of great,adjective,great,B1,He was the greatest player of his time.,
+1355,concerned,worried about something,adjective,,B1,I am concerned about her health.,"Lm3k, Of3k"
+1356,interesting,holding your attention; not boring,adjective,,A1,This is an interesting book.,"Lm3k, Of3k"
+1370,primary,most important; or first in order,adjective,,B2,Safety is our primary concern.,"Lm6k, Of3k"
+1371,highest,superlative of high,adjective,high,A2,It is the highest mountain in Europe.,
+1372,negative,"bad, or expecting the worst",adjective,,B1,She has a very negative attitude.,"Lm3k, Of3k"
+1373,sorry,feeling bad about something you did,adjective,,A1,I am sorry I am late.,"Lm3k, Of3k"
+1380,worse,comparative of bad,adjective,bad,A2,The weather is getting worse.,"Lm3k, Of3k"
+1388,prepared,ready for something; or past of prepare,"adjective, verb",prepare,B1,Are you prepared for the exam?,"Lm6k, Of3k"
+1394,critical,very important; or saying what is wrong with something,adjective,,B2,This is a critical moment.,"Lm6k, Of3k"
+1406,smaller,comparative of small,adjective,small,A1,I need a smaller size.,
+1416,magic,special powers that make impossible things happen,"noun, adjective",,B1,He did a magic trick.,"Lm3k, Of3k"
+1417,active,busy and doing a lot,adjective,,B1,She is very active for her age.,"Lm3k, Of3k"
+1420,larger,comparative of large,adjective,large,A2,We need a larger room.,
+1424,religious,believing in a god and following a faith,adjective,,B1,She is very religious.,"Lm3k, Of3k"
+1447,closer,comparative of close,"adjective, adverb",close,B1,Come a little closer.,
+1451,mental,to do with the mind,adjective,,B2,Exercise is good for your mental health.,"Lm3k, Of3k"
+1453,sweet,tasting of sugar,adjective,,A2,This cake is too sweet.,"Lm3k, Of3k"
+1454,independent,free from control by others,adjective,,B1,The country became independent in 1960.,"Lm3k, Of3k"
+1455,ancient,very old; from long ago,adjective,,B1,We visited an ancient temple.,"Lm3k, Of3k"
+1460,executive,a senior person in charge in a company,"noun, adjective",,B2,She is a senior executive at a bank.,"Lm6k, Of3k"
+1467,fellow,being in the same group or situation as you,"adjective, noun",,B2,She thanked her fellow workers.,"Lm6k, Of3k"
+1475,basic,simple; at the simplest level,adjective,,B1,You need basic computer skills.,"Lm3k, Of3k"
+1479,electric,running on power from a battery or the mains,adjective,,B1,She drives an electric car.,"Lm3k, Of3k"
+1502,holy,connected with God or religion,adjective,,B1,Jerusalem is a holy city for many people.,"Lm3k, Of3k"
+1505,expensive,costing a lot of money,adjective,,A1,That watch is very expensive.,"Lm3k, Of3k"
+1506,dry,without water or wetness,"adjective, verb",,A1,The towels are dry now.,"Lm3k, Of3k"
+1512,aware,knowing that something exists or is happening,adjective,,B1,Are you aware of the risks?,"Lm3k, Of3k"
+1524,nuclear,using energy released by splitting atoms,adjective,,B2,The country built a nuclear power station.,"Lm6k, Of3k"
+1525,hurt,to cause pain or injury,"verb, adjective",,A2,Did you hurt your leg?,"Lm3k, Lm9k, Of3k"
+1530,annual,happening once every year,adjective,,B1,The annual meeting is in June.,"Lm6k, Of3k"
+1544,guilty,"having done wrong, or feeling bad about it",adjective,,B1,I feel guilty about lying to her.,"Lm3k, Of3k"
+1548,correct,"right, with no mistakes","adjective, verb",,A1,That answer is correct.,"Lm3k, Of3k"
+1550,prior,happening or existing before something else,adjective,,B2,No prior experience is needed.,"Lm6k, Of5k"
+1553,younger,of fewer years than another,adjective,young,A1,My younger brother is ten.,
+1554,easier,less difficult than another,adjective,easy,A2,This test is easier than the last one.,
+1557,worst,of the lowest quality of all,adjective,bad,A2,It was the worst day of my life.,"Lm3k, Of3k"
+1558,faster,at greater speed than before,"adverb, adjective",fast,A2,Can you walk a bit faster?,
+1565,evil,very wicked and cruel,"adjective, noun",,B1,The film is about an evil king.,"Lm6k, Of3k"
+1567,fixed,past of fix; or not changing,"verb, adjective",fix,B1,He fixed my bike in ten minutes.,"Lm6k, Of3k"
+1568,armed,carrying a gun or other weapon,adjective,,B2,The guards were armed.,"Lm6k, Of3k"
+1573,rare,not often found or seen,adjective,,B1,This bird is very rare.,"Lm3k, Of3k"
+1591,patient,a person receiving medical care,"noun, adjective",,B1,The patient is feeling better.,"Lm3k, Of3k"
+1600,silver,a shiny grey precious metal,"noun, adjective",,A2,She wore a silver ring.,"Lm3k, Of3k"
+1606,massive,extremely large,adjective,,B2,There was a massive crowd outside.,"Lm3k, Of3k"
+1616,actual,"real, not just expected or imagined",adjective,,B2,The actual cost was much higher.,"Lm3k, Of3k"
+1629,warm,"fairly hot, in a pleasant way",adjective,,A1,It is warm outside today.,"Lm3k, Lm6k, Of3k"
+1633,effective,working well and producing the result wanted,adjective,,B1,This medicine is very effective.,"Lm3k, Of3k"
+1638,latest,"most recent, newest",adjective,late,B1,Have you heard the latest news?,"Lm3k, Of3k"
+1642,digital,using computer technology to store and send data,adjective,,B1,I bought a digital camera.,"Lm6k, Of3k"
+1650,eastern,in or from the part where the sun rises,adjective,,B1,They live in eastern Europe.,"Lm3k, Of3k"
+1654,proper,right or suitable for the purpose,adjective,,B1,You need proper shoes for hiking.,"Lm3k, Of3k"
+1667,golden,bright yellow and shiny like a precious metal,adjective,,B1,She has long golden hair.,"Lm3k, Of5k"
+1670,okay,"all right, acceptable","adjective, interjection",,A1,Is everything okay with you?,
+1674,core,the central or most important part,"noun, adjective",,B2,The core of the problem is money.,"Lm6k, Of3k"
+1685,favorite,liked more than any other,"adjective, noun",,A1,What is your favorite song?,Of3k
+1687,solid,"hard and firm, not liquid or gas","adjective, noun",,B1,The lake was frozen solid.,"Lm3k, Of3k"
+1688,afraid,frightened or worried,adjective,,A1,She is afraid of spiders.,"Lm3k, Of3k"
+1691,equal,"the same in amount, size or value","adjective, verb",,B1,All people are equal before the law.,"Lm3k, Lm9k, Of3k"
+1692,remaining,still left after the rest have gone,"adjective, verb",remain,B1,The remaining guests left at midnight.,Lm6k
+1695,mobile,able to be moved or carried easily,"adjective, noun",,A2,My mobile phone is broken.,"Lm6k, Of5k"
+1696,determined,having firmly decided to do something,"adjective, verb",determine,B1,She is determined to win.,"Lm6k, Of3k"
+1702,native,belonging to the place where you were born,"adjective, noun",,B1,English is her native language.,"Lm6k, Of3k"
+1703,unable,not having the power or chance to do something,adjective,,B1,I was unable to sleep last night.,"Lm3k, Of3k"
+1705,secure,safe and protected from danger or harm,"adjective, verb",,B2,Keep your passwords in a secure place.,"Lm6k, Of3k"
+1711,flat,"level and smooth, with no hills or bumps","adjective, noun",,A2,The land here is very flat.,"Lm3k, Lm6k, Of3k"
+1715,quiet,making little or no noise,adjective,,A1,The library is very quiet.,"Lm3k, Of3k"
+1723,excellent,extremely good,adjective,,A1,The food was excellent.,"Lm3k, Of3k"
+1724,classic,"of lasting high quality, admired for a long time","adjective, noun",,B1,It is a classic film from the 1950s.,"Lm6k, Of3k"
+1730,amazing,extremely surprising or very good,adjective,,A2,The view from the top was amazing.,"Lm3k, Of3k"
+1737,busy,having a lot to do,adjective,,A1,I am busy right now.,"Lm3k, Of3k"
+1740,proud,pleased about something you or others have done,adjective,,A2,I am proud of my daughter.,"Lm3k, Of3k"
+1759,usual,happening or done most of the time,adjective,,A2,We met at the usual place.,"Lm3k, Of3k"
+1762,tough,difficult to do or deal with,adjective,,B1,It was a tough decision.,"Lm3k, Of3k"
+1777,illegal,not allowed by law,adjective,,B1,It is illegal to park here.,"Lm3k, Of3k"
+1780,willing,happy or ready to do something,adjective,,B1,Are you willing to help?,"Lm3k, Of3k"
+1781,sick,"ill, not in good health",adjective,,A1,She stayed home because she was sick.,"Lm3k, Of3k"
+1786,internal,"inside an organisation, country or body",adjective,,B2,This is an internal report.,"Lm6k, Of3k"
+1787,joint,shared by two or more people; or where bones meet,"adjective, noun",,B2,It was a joint effort.,"Lm6k, Of5k"
+1792,experienced,having skill from doing something for a long time,"adjective, verb",experience,B1,She is an experienced teacher.,"Lm6k, Of3k"
+1805,capable,having the ability to do something,adjective,,B2,She is capable of doing much better.,"Lm6k, Of3k"
+1808,empty,with nothing inside,"adjective, verb",,A2,The fridge is empty.,"Lm3k, Of3k"
+1809,musical,connected with sounds made by singing or playing,"adjective, noun",,B1,Do you play any musical instruments?,"Lm3k, Of3k"
+1810,vice,"second in rank, acting for the head when needed","adjective, noun",,B2,She was elected vice president.,Of5k
+1834,overall,including everything; in general,"adjective, adverb",,B2,The overall cost was lower than expected.,"Lm6k, Of3k"
+1845,strange,unusual and hard to understand,adjective,,A2,I heard a strange noise.,"Lm3k, Of3k"
+1856,smart,clever and quick to learn; or neat and stylish,adjective,,B1,She is a very smart student.,"Lm3k, Of3k"
+1857,advanced,at a high level; modern and highly developed,adjective,,B1,She is taking an advanced English course.,"Lm3k, Of3k"
+1876,wonderful,extremely good; very enjoyable,adjective,,A1,We had a wonderful time.,"Lm3k, Of3k"
+1878,useful,helping you to do or get something,adjective,,A2,This is a very useful book.,"Lm3k, Of3k"
+1880,nearby,not far away,"adjective, adverb",,B1,We stayed at a nearby hotel.,"Lm3k, Of5k"
+1881,excited,very happy and eager about something,adjective,,A2,The children are excited about the trip.,"Lm3k, Of3k"
+1900,initial,happening at the beginning,adjective,,B2,My initial reaction was surprise.,"Lm6k, Of3k"
+1905,unknown,not identified or familiar to anyone,adjective,,B1,The cause of the fire is unknown.,"Lm3k, Of3k"
+1908,focused,past of focus,"verb, adjective",focus,B2,She focused on her studies.,Lm9k
+1921,yellow,the colour of lemons or the sun,"adjective, noun",,A1,She wore a yellow dress.,"Lm3k, Of3k"
+1940,alternative,another choice or possibility,"noun, adjective",,B1,Is there an alternative to driving?,"Lm6k, Of3k"
+1945,careful,giving attention to avoid harm or mistakes,adjective,,A2,Be careful when you cross the road.,"Lm3k, Of3k"
+1949,adult,a fully grown person,"noun, adjective",,A2,Tickets cost ten euros for an adult.,"Lm3k, Of3k"
+1951,bigger,larger in size than another,adjective,big,A1,We need a bigger house.,
+1952,funny,making you laugh,adjective,,A1,He told a funny story.,"Lm3k, Of3k"
+1953,crazy,very foolish or mad,adjective,,A2,That is a crazy idea.,"Lm3k, Of3k"
+1957,minor,small and not very important,adjective,,B2,It was only a minor problem.,"Lm3k, Lm9k, Of3k"
+1958,soft,not hard or firm; smooth to touch,adjective,,A2,The bed is very soft.,"Lm3k, Of3k"
+1971,giant,extremely large; or a huge imaginary person,"adjective, noun",,B1,There is a giant screen in the square.,"Lm3k, Of3k"
+1974,cultural,"connected with art, music and the customs of a society",adjective,,B1,The city has many cultural events.,"Lm3k, Of3k"
+1975,scientific,based on careful testing and the study of nature,adjective,,B1,They did a scientific study.,"Lm3k, Of3k"
+1977,gay,attracted to people of the same sex,adjective,,B2,He is openly gay.,"Lm6k, Lm9k, Of5k"
+1980,upper,higher in position,adjective,,B2,She lives on an upper floor.,"Lm3k, Of3k"
+1982,weak,not physically strong,adjective,,A2,She felt weak after the illness.,"Lm3k, Of3k"
+2001,familiar,well known to you because seen or heard before,adjective,,B1,Her face looks familiar to me.,"Lm6k, Of3k"
+2002,lucky,having good things happen by chance,adjective,,A2,You were lucky to find a seat.,"Lm3k, Of3k"
+2003,mixed,made of different kinds put together,adjective,,B1,I have mixed feelings about the move.,"Lm6k, Of3k"
+2022,engaged,having promised to marry someone,adjective,,B1,They got engaged last summer.,"Lm6k, Of3k"
+2030,false,not true or correct,adjective,,A2,The story turned out to be false.,"Lm3k, Of3k"
+2031,domestic,inside one country; or to do with the home,adjective,,B2,Most domestic flights leave from here.,"Lm6k, Of3k"
+2033,healthy,well and free from illness,adjective,,A1,Eat more fruit to stay healthy.,"Lm3k, Of3k"
+2034,industrial,to do with factories and making goods,adjective,,B1,This is an old industrial town.,"Lm3k, Of3k"
+2036,bright,full of light; or clever,adjective,,A2,The room is bright and sunny.,"Lm3k, Of3k"
+2049,solar,to do with the sun or its energy,adjective,,B1,We put solar panels on the roof.,"Lm6k, Of3k"
+2052,injured,hurt in an accident or attack,adjective,,B1,Two people were injured in the crash.,"Lm6k, Of3k"
+2054,technical,"to do with machines, methods or practical skills",adjective,,B1,We had a technical problem with the sound.,"Lm3k, Of3k"
+2067,opposite,facing across from; or completely different,"preposition, adjective",,A2,The bank is opposite the station.,"Lm3k, Lm6k, Of3k"
+2089,stronger,comparative of strong,adjective,strong,A2,He is stronger than his brother.,
+2090,dedicated,giving a lot of time and effort to something,adjective,,B2,She is a dedicated teacher.,"Lm9k, Of5k"
+2104,obvious,easy to see or understand,adjective,,B1,The answer seems obvious to me.,"Lm3k, Of3k"
+2105,historical,to do with the past,adjective,,B1,The film is based on historical events.,"Lm6k, Of3k"
+2114,worried,anxious that something bad may happen,adjective,,A2,I am worried about my exam.,"Lm3k, Of3k"
+2116,severe,very serious or harsh,adjective,,B2,There was severe damage to the roof.,"Lm3k, Of3k"
+2126,typical,having the usual features of its kind,adjective,,B1,This is a typical English breakfast.,"Lm3k, Of3k"
+2128,extreme,"very great or severe, far beyond the usual",adjective,,B2,The region has extreme weather.,"Lm6k, Of3k"
+2131,fat,having too much weight on the body,"adjective, noun",,A2,The cat is getting fat.,"Lm3k, Of3k"
+2135,exact,correct in every detail,adjective,,B1,What is the exact time?,"Lm3k, Of3k"
+2138,emotional,showing or causing strong feelings,adjective,,B1,It was an emotional goodbye.,"Lm3k, Of3k"
+2146,stable,steady and not likely to change,adjective,,B2,His condition is now stable.,"Lm6k, Of3k"
+2155,numerous,very many,adjective,,B2,She has won numerous awards.,"Lm6k, Of3k"
+2158,calm,quiet and not worried or excited,adjective,,B1,Try to stay calm.,"Lm3k, Lm6k, Of3k"
+2164,junior,lower in rank or younger,adjective,,B2,He is a junior doctor at the hospital.,"Lm3k, Lm9k, Of3k"
+2165,constant,happening all the time without stopping,adjective,,B2,The baby needs constant attention.,"Lm6k, Lm9k, Of3k"
+2166,permanent,lasting for a long time or for ever,adjective,,B1,She is looking for a permanent job.,"Lm3k, Of3k"
+2175,pure,not mixed with anything else,adjective,,B2,The ring is made of pure gold.,"Lm3k, Of3k"
+2204,dear,loved; or used to begin a letter,adjective,,A1,"Dear Maria, thank you for your letter.","Lm3k, Lm6k, Of3k"
+2205,surprised,feeling shock because something was not expected,adjective,,A2,I was surprised to see him there.,"Lm3k, Of3k"
+2207,regional,belonging to one part of a country,adjective,,B2,She works for a regional newspaper.,"Lm3k, Of3k"
+2209,essential,absolutely necessary,adjective,,B1,Water is essential for life.,"Lm3k, Of3k"
+2227,appropriate,suitable for a particular situation,adjective,,B2,Jeans are not appropriate for a wedding.,"Lm3k, Of3k"
+2234,maximum,the largest amount allowed or possible,"adjective, noun",,B1,The maximum speed here is fifty.,"Lm3k, Of3k"
+2248,terrible,very bad or unpleasant,adjective,,A2,The food was terrible.,"Lm3k, Of3k"
+2251,tight,fitting very closely to the body,adjective,,B1,These jeans are too tight.,"Lm3k, Of3k"
+2253,creative,good at making new and original things,adjective,,B1,She is a very creative designer.,"Lm6k, Of3k"
+2262,orange,a round sweet fruit with a thick skin,"noun, adjective",,A1,I had an orange for breakfast.,"Lm3k, Of3k"
+2270,complicated,having many parts and hard to understand,adjective,,B1,The rules are too complicated.,"Lm3k, Of3k"
+2273,principal,most important; or the head of a school,"adjective, noun",,B2,The principal reason is cost.,"Lm6k, Of3k, Of5k"
+2286,immediate,"happening at once, without delay",adjective,,B2,We need an immediate answer.,"Lm3k, Of3k"
+2296,pregnant,having a baby growing inside the body,adjective,,B1,She is six months pregnant.,"Lm6k, Of3k"
+2302,unusual,not common or normal,adjective,,B1,It is unusual for her to be late.,"Lm3k, Of3k"
+2308,angry,feeling strongly annoyed,adjective,,A1,My father was angry with me.,"Lm3k, Of3k"
+2319,violent,using force to hurt or kill,adjective,,B1,He was arrested for violent behaviour.,"Lm3k, Of3k"
+2347,upset,unhappy or worried because of something bad,adjective,,B1,She was upset about the news.,"Lm3k, Of3k"
+2349,comfortable,pleasant to sit in or wear,adjective,,A2,This chair is very comfortable.,"Lm3k, Of3k"
+2351,dramatic,sudden and very great or exciting,adjective,,B2,There has been a dramatic rise in prices.,"Lm6k, Of3k"
+2358,mad,very angry; or mentally ill,adjective,,B1,My mom will be mad at me.,"Lm3k, Of3k"
+2366,surrounding,all around a place,adjective,,B2,We explored the surrounding countryside.,"Lm6k, Of3k"
+2376,environmental,to do with nature and the natural world,adjective,,B2,Pollution is a serious environmental problem.,"Lm3k, Of3k"
+2380,democratic,based on rule by the people through free votes,adjective,,B2,The country held its first democratic elections.,"Lm6k, Of5k"
+2389,brief,lasting only a short time,adjective,,B2,She gave a brief speech.,"Lm3k, Lm9k, Of3k"
+2410,minimum,the smallest amount allowed or possible,"adjective, noun",,B1,What is the minimum age to vote?,"Lm3k, Of3k"
+2414,sharp,having a thin edge that cuts easily,adjective,,B1,"Be careful, the knife is sharp.","Lm3k, Of3k"
+2415,innocent,not guilty of a crime,adjective,,B2,The jury decided he was innocent.,"Lm6k, Of3k"
+2423,ordinary,not special or different in any way,adjective,,B1,It was just an ordinary day.,"Lm3k, Of3k"
+2426,romantic,to do with love between two people,adjective,,B1,We had a romantic dinner.,"Lm6k, Of3k"
+2429,honest,telling the truth and not cheating,adjective,,B1,Please be honest with me.,"Lm3k, Of3k"
+2430,nervous,worried and a little afraid,adjective,,A2,I always feel nervous before exams.,"Lm3k, Of3k"
+2435,vast,extremely large,adjective,,B2,They own a vast area of land.,"Lm6k, Of3k"
+2454,ideal,"perfect, or the best possible",adjective,,B1,This is an ideal place for a picnic.,"Lm6k, Of3k"
+2457,chemical,made by or to do with the science of substances,"adjective, noun",,B2,The factory produces chemical waste.,"Lm3k, Of3k"
+2458,tiny,extremely small,adjective,,A2,They live in a tiny flat.,"Lm3k, Of3k"
+2459,existing,already there or in use now,adjective,,B2,The new road will replace the existing one.,Lm6k
+2460,marine,to do with the sea,adjective,,B2,The area is rich in marine life.,"Lm6k, Of5k"
+2461,friendly,kind and pleasant to others,adjective,,A1,The staff are very friendly.,"Lm3k, Of3k"
+2471,harder,comparative of hard,adjective,hard,A2,The second test was harder.,
+2482,tired,needing rest or sleep,adjective,,A1,I am too tired to go out.,"Lm3k, Of3k"
+2487,valuable,"worth a lot of money, or very useful",adjective,,B1,The painting is very valuable.,"Lm3k, Of3k"
+2496,tall,of more than average height,adjective,,A1,He is very tall for his age.,"Lm3k, Of3k"
+2500,plastic,a light man-made material used for bags and bottles,"noun, adjective",,A2,The bottle is made of plastic.,"Lm3k, Of3k"
+2501,retired,no longer working because of age; past of retire,"adjective, verb",retire,B1,My father is a retired teacher.,"Lm6k, Of3k"
+2506,fantastic,extremely good; wonderful,adjective,,A2,We had a fantastic holiday.,"Lm3k, Of3k"
+2510,ill,not well in body; sick,adjective,,A2,She was ill for a week.,"Lm3k, Of3k"
+2534,remote,far away from towns and people,adjective,,B1,They live in a remote village.,"Lm6k, Of3k"
+2539,organized,arranged or planned in advance; tidy and efficient,"verb, adjective",,B1,The trip was well organized.,"Lm6k, Of3k"
+2542,formal,"serious and following accepted rules, not casual",adjective,,B1,Wear formal clothes to the dinner.,"Lm3k, Of3k"
+2543,blind,unable to see,adjective,,B1,The old dog is blind.,"Lm3k, Lm6k, Of3k"
+2574,incredible,amazing; very hard to believe,adjective,,B1,The view was incredible.,"Lm6k, Of3k"
+2575,absolute,"complete and total, with no limit",adjective,,B2,I have absolute trust in her.,"Lm6k, Of3k"
+2577,attached,fixed or joined to something; or fond of,"verb, adjective",,B1,A photo is attached to the email.,
+2580,temporary,lasting only for a short time,adjective,,B1,She has a temporary job.,"Lm3k, Of3k"
+2584,wet,covered in water or another liquid,adjective,,A2,My shoes are wet.,"Lm3k, Lm6k, Of3k"
+2585,urban,of a town or city,adjective,,B2,Most people live in urban areas.,"Lm6k, Of3k"
+2592,brilliant,extremely clever or very good; very bright,adjective,,B1,She had a brilliant idea.,"Lm3k, Of3k"
+2596,corporate,relating to large companies,adjective,,B2,She works in corporate finance.,"Lm6k, Of3k"
+2600,pro,"someone paid to do a sport or job, not an amateur","noun, adjective",,B2,He turned pro at eighteen.,Lm6k
+2602,offensive,rude and likely to upset people; or a military attack,"adjective, noun",,B2,His joke was offensive.,"Lm6k, Of3k"
+2607,exposed,left without cover or protection; or made known,"verb, adjective",,B2,Their skin was exposed to the sun.,
+2615,intense,very strong or extreme,adjective,,B2,The heat was intense.,"Lm6k, Of3k"
+2617,electronic,using microchips and computer technology,adjective,,B1,Please sign the electronic form.,"Lm3k, Of3k"
+2624,impressive,"causing admiration because of size, skill or quality",adjective,,B1,Her results are impressive.,"Lm6k, Of3k"
+2634,sad,feeling unhappy or sorry,adjective,,A1,The film made me sad.,"Lm3k, Of3k"
+2636,practical,useful and sensible in real situations,adjective,,B1,We need a practical solution.,"Lm3k, Of3k"
+2640,convinced,completely sure; past of convince,adjective,convince,B2,I am convinced that he is lying.,"Lm6k, Of3k"
+2655,bound,certain to happen; or required by law or duty,adjective,,C1,He is bound to win.,"Lm6k, Of5k"
+2663,sensitive,easily upset or hurt; quick to react,adjective,,B1,She is very sensitive to criticism.,"Lm6k, Of3k"
+2666,moral,about right and wrong behaviour,"adjective, noun",,B2,It was a difficult moral choice.,"Lm6k, Of3k"
+2667,dressed,wearing clothes of a particular kind; past of dress,"adjective, verb",dress,A2,She was dressed in blue.,Of3k
+2668,sudden,happening quickly and without warning,adjective,,B1,There was a sudden noise.,"Lm3k, Of3k"
+2677,rough,not smooth or calm; or not exact,adjective,,B1,The sea was rough today.,"Lm3k, Of3k"
+2681,vital,absolutely necessary or very important,adjective,,B2,Water is vital for all living things.,"Lm3k, Of3k"
+2695,gross,"total, before anything is taken away; or disgusting",adjective,,C1,Their gross income rose last year.,"Lm6k, Of5k"
+2698,dated,past participle of date; or old-fashioned,"verb, adjective",date,B2,The letter was dated June 1945.,Lm9k
+2717,opposed,against something; disagreeing with it,adjective,,B2,Many people are opposed to the plan.,"Lm6k, Of3k"
+2735,fake,not real; made to look like something genuine,"adjective, noun",,B1,The passport was fake.,"Lm6k, Of5k"
+2738,presidential,relating to the head of state or that office,adjective,,C1,The presidential election is in November.,"Lm6k, Of5k"
+2740,broad,wide; or covering many things,adjective,,B2,The river is broad here.,"Lm3k, Of3k"
+2742,memorial,a monument built to remember people who died,"noun, adjective",,B2,They built a memorial to the soldiers.,"Lm6k, Of5k"
+2745,visual,relating to seeing or sight,adjective,,B2,Art is a visual language.,"Lm6k, Of3k"
+2746,conservative,preferring traditional ways and opposing sudden change,"adjective, noun",,B2,My parents are very conservative.,"Lm6k, Of3k"
+2758,historic,so important that it will be remembered for a long time,adjective,,B1,This is a historic moment.,"Lm6k, Of3k"
+2760,worldwide,across every country on earth,"adjective, adverb",,B2,The song was a worldwide hit.,"Lm6k, Of3k"
+2779,crucial,extremely important and deciding the outcome,adjective,,B2,Water is crucial for survival.,"Lm6k, Of3k"
+2781,cheap,costing little money,adjective,,A1,This shirt was very cheap.,"Lm3k, Of3k"
+2784,loose,not firmly fixed; or not tight,adjective,,B1,This screw is loose.,"Lm3k, Of3k"
+2795,wounded,injured by a weapon; past of wound,"adjective, verb",wound,B2,Two soldiers were wounded.,Lm6k
+2805,solo,"done alone, without anyone else; or a piece for one performer","adjective, adverb, noun",,B2,She sailed solo around the world.,"Lm6k, Of5k"
+2809,thin,not thick; or having little fat on the body,adjective,,A2,She is tall and thin.,"Lm3k, Lm6k, Of3k"
+2825,underground,below the surface of the earth,"adjective, adverb, noun",,B1,The car park is underground.,"Lm6k, Of3k"
+2826,consistent,always behaving or happening in the same way,adjective,,B2,Her work is always consistent.,"Lm6k, Of3k"
+2835,oldest,superlative of old,adjective,old,A2,She is the oldest child.,
+2845,silent,making no sound; quiet,adjective,,B1,The room was silent.,"Lm3k, Of3k"
+2849,vulnerable,"easily hurt, attacked or harmed",adjective,,B2,Old people are vulnerable to the cold.,"Lm6k, Of5k"
+2856,ultimate,coming at the very end; or the greatest,adjective,,B2,Their ultimate aim is peace.,"Lm6k, Of5k"
+2860,loud,making a lot of noise,adjective,,A2,The music is too loud.,"Lm3k, Of3k"
+2863,pleased,happy and satisfied,adjective,,A2,I am pleased to meet you.,"Lm3k, Of3k"
+2870,exciting,making you feel very interested and eager,adjective,,A1,It was an exciting game.,"Lm3k, Of3k"
+2878,ongoing,still happening and not yet finished,adjective,,C1,The investigation is ongoing.,"Lm6k, Of5k"
+2879,valued,considered important and useful; past of value,"adjective, verb",value,B2,She is a valued member of the team.,
+2881,visible,able to be seen,adjective,,B2,The mountain is visible from here.,"Lm6k, Of5k"
+2883,glad,pleased and happy about something,adjective,,A2,I am glad you came.,"Lm3k, Of3k"
+2900,superior,better in quality; or higher in rank,"adjective, noun",,B2,This product is superior to that one.,"Lm6k, Of5k"
+2906,attractive,pleasant to look at; or appealing,adjective,,B1,She is a very attractive woman.,"Lm3k, Of3k"
+2913,inner,on the inside; close to the centre,adjective,,B2,The inner door was locked.,"Lm6k, Of3k"
+2928,raw,not cooked; or in a natural state,adjective,,B1,You can eat this fish raw.,"Lm3k, Of3k"
+2935,defensive,quick to protect yourself from criticism; or used to resist attack,adjective,,B2,He became defensive when asked.,"Lm9k, Of5k"
+2939,pink,of a pale red colour,adjective,,A1,She wore a pink dress.,"Lm3k, Of3k"
+2948,stupid,showing a lack of good sense,adjective,,A2,That was a stupid mistake.,"Lm3k, Of3k"
+2954,alleged,"said to have happened or be true, but not proven",adjective,,C1,The alleged attack took place at night.,
+2962,gray,of the colour between black and white,adjective,,A1,He has gray hair.,"Lm3k, Of3k"
+2966,comic,funny; or a magazine of picture stories,"adjective, noun",,B1,He reads comic books.,"Lm6k, Of5k"
+2967,extensive,large in amount or area,adjective,,B2,The house needs extensive repairs.,"Lm6k, Of5k"
+2968,grave,a place in the ground where a dead person is buried,"noun, adjective",,B2,They visited her grave.,"Lm6k, Of5k"
+2969,medium,of middle size or amount,adjective,,A2,I would like a medium coffee.,"Lm3k, Lm9k, Of3k"
+2975,liquid,"a substance that flows freely, like water","noun, adjective",,B1,Water is a liquid.,"Lm6k, Of3k"
+2977,academic,"relating to schools, universities and study",adjective,,B2,The academic year starts in September.,"Lm6k, Lm9k, Of3k"
+2979,secondary,for pupils aged about 11 to 18; or less important,adjective,,B1,She teaches at a secondary school.,"Lm6k, Of3k"
+2982,spiritual,"relating to the soul and religion, not the body",adjective,,B2,He is a deeply spiritual man.,"Lm6k, Of3k"
+2986,rapid,happening very quickly,adjective,,B2,The city saw rapid growth.,"Lm6k, Of3k"
+2988,odd,strange or unusual,adjective,,B1,That is an odd thing to say.,"Lm3k, Of3k"
+2992,aged,having lived for a given number of years,adjective,,B2,She has two children aged five and seven.,"Lm6k, Of5k"
+2998,audio,relating to recorded or broadcast sound,"adjective, noun",,B2,The audio quality is poor.,Of5k
+3009,bloody,"bleeding, or involving much killing and wounding",adjective,,B2,He had a bloody nose after the fight.,
+3010,representative,a person chosen to act or speak for others,"noun, adjective",,B2,She is the union's representative.,"Lm9k, Of3k"
+3011,efficient,working well without wasting time or energy,adjective,,B2,The new engine is more efficient.,"Lm3k, Of3k"
+3013,universal,"true or shared everywhere, by everyone",adjective,,B2,Music is a universal language.,"Lm6k, Of5k"
+3018,rural,in or of the countryside,adjective,,B2,They live in a rural area.,"Lm6k, Of3k"
+3020,weird,very strange,adjective,,B1,That was a weird dream.,"Lm3k, Of5k"
+3024,random,"chosen by chance, without a plan",adjective,,B1,Pick a random number.,"Lm6k, Of5k"
+3025,everyday,"ordinary, and happening often",adjective,,B1,These are everyday problems.,"Lm6k, Of3k"
+3029,strategic,part of a long-term plan to win or succeed,adjective,,B2,It was a strategic decision.,"Lm6k, Of5k"
+3038,interior,the inside part of something,"noun, adjective",,B2,The interior of the car is leather.,"Lm9k, Of5k"
+3041,concrete,"a hard building material of cement and stones; or real, specific","noun, adjective",,B2,The floor is made of concrete.,"Lm6k, Of5k"
+3042,confused,unable to think clearly or understand,adjective,,A2,I am confused by the instructions.,"Lm3k, Of3k"
+3045,dirty,not clean,adjective,,A1,Your shoes are dirty.,"Lm3k, Of3k"
+3051,impressed,admiring someone or something greatly,adjective,,B1,I was impressed by her speech.,Of3k
+3061,extraordinary,very unusual and remarkable,adjective,,B2,She has an extraordinary voice.,"Lm6k, Of3k"
+3065,relevant,connected with what is being discussed,adjective,,B2,Is this information relevant?,"Lm3k, Of3k"
+3079,steady,"firm, regular and not changing much",adjective,,B2,He has a steady job.,"Lm6k, Of3k"
+3085,competitive,involving rivalry; or keen to win,adjective,,B2,Prices here are very competitive.,"Lm6k, Of3k"
+3093,electrical,relating to power carried by wires,adjective,,B1,The fire was caused by an electrical fault.,"Lm6k, Of3k"
+3097,thick,wide between opposite sides; not thin,adjective,,B1,The walls are very thick.,"Lm3k, Of3k"
+3098,accurate,correct in every detail,adjective,,B1,The report is accurate.,"Lm3k, Of3k"
+3100,drunk,affected by having had too much alcohol,adjective,,B1,He was too drunk to drive.,"Lm6k, Of3k"
+3107,smooth,"even, with no rough parts",adjective,,B1,The road was smooth and flat.,"Lm3k, Lm6k, Of3k"
+3113,reasonable,fair and sensible,adjective,,B1,The price is reasonable.,"Lm3k, Of3k"
+3118,resulting,happening as an effect of something else,adjective,,B2,The storm and the resulting floods caused damage.,
+3119,artificial,"made by people, not natural",adjective,,B2,The drink contains artificial colours.,"Lm3k, Of3k"
+3130,rear,the back part,"noun, adjective",,B2,Sit at the rear of the bus.,"Lm6k, Lm9k, Of5k"
+3134,external,on or from the outside,adjective,,B2,The building has external stairs.,"Lm6k, Of3k"
+3146,lovely,very pleasant or beautiful,adjective,,A1,What a lovely day!,Lm3k
+3186,detailed,full of small facts and points,adjective,,B1,She gave a detailed description.,"Lm3k, Of3k"
+3194,entitled,having the right to something,adjective,,B2,You are entitled to a refund.,
+3207,remarkable,unusual and worth noticing,adjective,,B1,She made a remarkable recovery.,"Lm6k, Of5k"
+3213,enormous,very large,adjective,,B1,They live in an enormous house.,"Lm3k, Of3k"
+3215,suitable,right for a purpose or person,adjective,,B1,This film is not suitable for children.,"Lm3k, Of3k"
+3224,beloved,much loved,adjective,,C1,He returned to his beloved city.,Of5k
+3231,exclusive,limited to a few people; expensive and select,adjective,,B2,It's an exclusive club.,"Lm9k, Of5k"
+3232,foster,to care for a child who is not your own; or encourage,"verb, adjective",,C1,They foster children in need.,"Lm9k, Of5k"
+3260,equivalent,"the same in value, amount or meaning","noun, adjective",,C1,One dollar is roughly equivalent to one euro.,"Lm6k, Of5k"
+3283,neutral,not supporting either side,adjective,,B2,Switzerland stayed neutral.,"Lm6k, Of5k"
+3286,unlikely,probably not going to happen,adjective,,B1,It is unlikely to rain today.,"Lm3k, Of3k"
+3287,scared,afraid,adjective,,A2,She is scared of spiders.,"Lm3k, Of3k"
+3289,spare,"extra, kept in case it is needed",adjective,,B1,Do you have a spare key?,"Lm6k, Lm9k, Of5k"
+3296,narrow,small from one side to the other,adjective,,B1,The street is very narrow.,"Lm3k, Lm9k, Of3k"
+3297,plain,"simple, without decoration",adjective,,B1,She wore a plain white dress.,"Lm3k, Lm6k, Of3k"
+3301,classified,officially secret,adjective,,C1,The documents are classified.,Lm9k
+3302,organic,grown without man-made chemicals,adjective,,B1,We buy organic vegetables.,"Lm6k, Of5k"
+3303,classical,"traditional and serious in style, like the music of Mozart",adjective,,B1,She loves classical music.,"Lm6k, Of3k"
+3307,reliable,able to be trusted to work well,adjective,,B1,My car is very reliable.,"Lm6k, Of3k"
+3308,favourite,liked more than all others,"adjective, noun",,A1,Blue is my favourite colour.,Lm3k
+3326,civilian,a person who is not in the armed forces,"noun, adjective",,B2,A civilian was hurt in the attack.,"Lm6k, Of5k"
+3338,aggressive,ready to attack; angry and forceful,adjective,,B2,The dog was aggressive.,"Lm6k, Of3k"
+3346,deeper,comparative of deep,adjective,deep,B1,The water gets deeper here.,
+3348,occupied,"in use, or being lived in; also busy",adjective,,B2,The seat is occupied.,
+3352,desperate,feeling there is little hope and ready to try anything,adjective,,B2,He was desperate for help.,"Lm6k, Of3k"
+3361,employed,having a paid job,adjective,,B1,She is employed as a teacher.,
+3362,alert,quick to notice danger; watchful,"adjective, verb",,B2,Stay alert while driving.,"Lm6k, Of5k"
+3365,confident,sure of yourself or of success,adjective,,B1,She feels confident about the exam.,"Lm3k, Of3k"
+3366,grey,between black and white in colour,adjective,,A1,The sky was grey all day.,"Lm3k, Of3k"
+3368,liberal,open to new ideas and accepting of others' freedom,adjective,,C1,She has liberal views.,"Lm9k, Of5k"
+3370,fundamental,forming the basic and most important part,adjective,,C1,There is a fundamental problem.,"Lm6k, Of3k"
+3378,outstanding,extremely good; or still unpaid,adjective,,B2,She is an outstanding student.,"Lm6k, Of5k"
+3394,peaceful,calm and without violence,adjective,,B1,It was a peaceful protest.,"Lm6k, Of3k"
+3397,sacred,holy and respected for religious reasons,adjective,,C1,The temple is a sacred place.,"Lm6k, Of5k"
+3400,sufficient,enough for a need,adjective,,B2,We have sufficient food.,"Lm6k, Of5k"
+3415,loving,showing great warmth and affection,adjective,,B1,She comes from a loving family.,Lm6k
+3423,grateful,feeling or showing thanks,adjective,,B1,I am grateful for your help.,"Lm6k, Of3k"
+3434,latter,the second of two things mentioned,"noun, adjective",,C1,"Of tea and coffee, I prefer the latter.","Lm9k, Of5k"
+3444,imperial,of an empire or emperor,adjective,,C1,They visited the imperial palace.,
+3452,naked,wearing no clothes,adjective,,B2,The baby was naked.,"Lm3k, Of5k"
+3461,strict,demanding that rules are obeyed,adjective,,B1,Her parents are very strict.,"Lm6k, Of3k"
+3463,lowest,superlative of low,adjective,low,B1,This is the lowest price.,
+3467,hungry,wanting or needing food,adjective,,A1,"I'm hungry, so let's eat.","Lm3k, Of3k"
+3499,operational,working and ready for use,adjective,,C1,The new airport will be operational next year.,"Lm9k, Of5k"
+3503,substantial,large in amount or importance,adjective,,B2,They made a substantial profit this year.,"Lm6k, Of5k"
+3511,loyal,"faithful, always supporting someone",adjective,,B2,He has always been a loyal friend.,"Lm6k, Of5k"
+3513,isolated,far from other places or people,adjective,,B2,They live in an isolated village.,"Lm9k, Of5k"
+3514,disappointed,sad because something was not as good as hoped,adjective,,A2,She was disappointed with her results.,"Lm3k, Of3k"
+3525,genetic,relating to features inherited through DNA,adjective,,B2,The disease has a genetic cause.,"Lm9k, Of5k"
+3530,dynamic,full of energy and new ideas,adjective,,B2,She is a dynamic young leader.,"Lm6k, Lm9k, Of5k"
+3532,folk,"traditional, from the ordinary people of a region","adjective, noun",,B2,She loves traditional folk music.,"Lm3k, Of3k"
+3535,damn,a rude word showing anger or annoyance,"interjection, adjective",,B2,"Damn, I missed the bus!",
+3536,contemporary,"belonging to the present time, modern",adjective,,B2,The gallery shows contemporary art.,"Lm6k, Of3k"
+3538,apparent,seeming real or true; or easy to see,adjective,,B2,There was no apparent reason for the delay.,"Lm6k, Of3k"
+3549,weekly,happening once every seven days,"adjective, adverb",,B1,We have a weekly meeting on Monday.,"Lm3k, Of5k"
+3563,rival,a person or group competing against another,"noun, adjective",,B2,He beat his main rival in the final.,"Lm9k, Of5k"
+3572,educational,helping people learn,adjective,,B1,The trip was fun and educational.,"Lm6k, Of3k"
+3574,elite,the richest or most powerful group in society,"noun, adjective",,C1,Only the elite can afford to live there.,"Lm9k, Of5k"
+3585,wise,showing good judgement from experience,adjective,,B1,That was a wise decision.,"Lm3k, Of3k"
+3589,prominent,well known and important,adjective,,C1,She is a prominent member of the party.,"Lm9k, Of5k"
+3610,distant,far away in space or time,adjective,,B2,We heard the sound of distant thunder.,"Lm6k, Of5k"
+3624,terrorist,a person who uses violence for political aims,"noun, adjective",,B2,The terrorist was arrested at the airport.,"Lm6k, Of5k"
+3630,keen,very eager and interested,adjective,,B2,She is keen to learn Spanish.,"Lm6k, Of5k"
+3641,brave,ready to face danger without fear,adjective,,A2,The brave firefighter saved the child.,"Lm3k, Of3k"
+3645,communist,following the political idea that the state owns all property,"adjective, noun",,B2,The country had a communist government.,"Lm6k, Of5k"
+3648,mutual,felt or done equally by both sides,adjective,,B2,They have a mutual respect for each other.,"Lm9k, Of5k"
+3659,frozen,turned to ice; past participle of freeze,"adjective, verb",freeze,A2,The lake was frozen all winter.,"Lm3k, Of3k"
+3665,challenging,difficult in a way that tests your skill,adjective,,B2,It was a challenging but rewarding job.,"Lm9k, Of5k"
+3674,outer,"on the outside, furthest from the centre",adjective,,B2,Remove the outer leaves of the cabbage.,"Lm6k, Of3k"
+3683,contrary,the opposite of what was just said,"noun, adjective",,B2,"On the contrary, I loved it.","Lm6k, Of5k"
+3685,divine,coming from or relating to God or a god,adjective,,C1,They believed in divine punishment.,"Lm6k, Of5k"
+3690,monthly,happening once in each of the twelve parts of the year,"adjective, adverb",,B1,We pay the rent monthly.,"Lm6k, Of5k"
+3714,alien,a being from another planet; or a foreigner,"noun, adjective",,B2,The film is about an alien from Mars.,"Lm6k, Of5k"
+3716,virtual,existing on computers or online rather than physically,adjective,,B2,You can take a virtual tour of the museum.,"Lm6k, Of3k"
+3729,mysterious,strange and hard to explain or understand,adjective,,B2,A mysterious stranger arrived in town.,"Lm6k, Of3k"
+3733,wider,comparative of wide,adjective,wide,B1,The new road is much wider.,
+3740,threatening,saying or suggesting that harm will come,adjective,,B2,He received a threatening letter.,
+3741,virgin,someone who has never had sex,"noun, adjective",,C1,He was still a virgin at twenty.,
+3746,mechanical,relating to machines and how they work,adjective,,B2,The plane had a mechanical problem.,"Lm6k, Of5k"
+3750,distinct,clearly noticed; or clearly separate,adjective,,C1,There is a distinct smell of gas.,"Lm6k, Of5k"
+3754,closest,superlative of close,adjective,close,B1,She is my closest friend.,
+3761,controversial,causing a lot of public disagreement,adjective,,B2,The new law is highly controversial.,"Lm6k, Of5k"
+3764,considerable,great enough to matter; fairly large,adjective,,B2,The project cost a considerable amount of money.,"Lm6k, Of5k"
+3767,sustained,continuing for a long time without stopping,"adjective, verb",,C1,The company has seen sustained growth.,
+3768,diplomatic,relating to official relations between countries,adjective,,B2,The two countries cut diplomatic ties.,"Lm9k, Of5k"
+3770,noble,morally fine and generous; or of high social rank,adjective,,B2,It was a noble thing to do.,"Lm9k, Of5k"
+3773,premier,the head of a government; or the best or most important,"noun, adjective",,C1,The premier visited the flooded region.,"Lm9k, Of5k"
+3774,wooden,made from the material of trees,adjective,,A2,They sat at a wooden table.,"Lm3k, Of3k"
+3785,qualified,having passed the exams or training for a job,adjective,,B2,She is a qualified nurse.,"Lm6k, Of3k"
+3787,serial,"repeating the same act many times, one after another",adjective,,C1,Police are hunting a serial killer.,Of5k
+3793,curious,eager to know or learn about something,adjective,,B1,Children are naturally curious.,"Lm6k, Of5k"
+3802,precious,very valuable or much loved,adjective,,B2,She wore a precious diamond ring.,"Lm6k, Of5k"
+3803,biological,relating to living things; or related by birth,adjective,,B2,She is the child's biological mother.,"Lm6k, Of5k"
+3804,intelligent,able to learn and understand things quickly,adjective,,B1,She is a very intelligent student.,"Lm3k, Of3k"
+3806,luxury,great comfort and expensive pleasure,"noun, adjective",,B2,They stayed in a luxury hotel.,"Lm6k, Of3k"
+3810,stressed,worried and tense because of pressure,adjective,,B1,She feels stressed about her exams.,
+3812,collective,shared or done by all members of a group,adjective,,C1,It was a collective decision.,"Lm9k, Of5k"
+3817,psychological,relating to the mind and feelings,adjective,,B2,He suffers from psychological problems.,"Lm6k, Of5k"
+3827,terminal,a building where passengers arrive and leave; or ending in death,"noun, adjective",,B2,Our flight leaves from Terminal 2.,"Lm6k, Of5k"
+3836,mere,"only, and nothing more important",adjective,,C1,It costs a mere ten euros.,"Lm9k, Of5k"
+3853,overseas,in or to a foreign country across the sea,"adverb, adjective",,B2,She has worked overseas for years.,"Lm9k, Of3k"
+3857,elder,"older, of two people in a family","adjective, noun",,B2,My elder brother lives in Canada.,Lm6k
+3858,wealthy,having a lot of money,adjective,,B2,They come from a wealthy family.,"Lm6k, Of3k"
+3862,deadly,able to kill,adjective,,B2,The snake's bite is deadly.,"Lm6k, Of5k"
+3864,magical,having special powers; or wonderfully exciting,adjective,,B1,It was a magical evening.,"Lm6k, Of5k"
+3865,quantum,relating to the physics of very tiny particles of energy,"adjective, noun",,C2,He studies quantum physics.,
+3870,unexpected,not thought likely to happen; surprising,adjective,,B1,We had an unexpected visitor.,"Lm6k, Of3k"
+3871,fucking,a very rude word used to add force,"adjective, adverb",,C2,Shut the fucking door!,
+3874,shocked,very surprised and upset,adjective,,B1,We were shocked by the news.,"Lm3k, Of3k"
+3883,helpful,"useful, or willing to give assistance",adjective,,A2,The staff were very helpful.,"Lm3k, Of3k"
+3897,talented,having a natural ability to do something well,adjective,,B1,She is a very talented singer.,"Lm6k, Of3k"
+3903,devoted,giving a lot of love and loyalty to someone,adjective,,C1,She is a devoted mother.,Lm6k
+3904,radical,extreme and complete; very new and different,adjective,,C1,The government made radical changes.,"Lm6k, Lm9k, Of5k"
+3923,genuine,"real, not false; or honest and sincere",adjective,,B2,Is this a genuine diamond?,"Lm6k, Of5k"
+3925,fatal,causing someone's death; or leading to disaster,adjective,,B2,He was in a fatal car accident.,"Lm6k, Of5k"
+3943,triple,to become or make three times as much,"verb, adjective",,C1,Sales could triple next year.,Lm6k
+3951,twin,one of two children born at the same time to the same mother,"noun, adjective",,A2,She has a twin brother.,"Lm6k, Of3k"
+3957,overnight,for or during the whole night,"adverb, adjective",,B2,We stayed overnight in a hotel.,"Lm6k, Of5k"
+3962,toxic,poisonous and harmful to health,adjective,,C1,The factory released toxic chemicals.,"Lm6k, Of5k"
+3971,magnetic,able to attract iron and steel,adjective,,C1,The earth has a magnetic field.,"Lm6k, Of5k"
+3980,suspicious,seeming wrong or dishonest; or not trusting others,adjective,,B2,Police found a suspicious package.,"Lm6k, Of5k"
+3993,parallel,side by side and always the same distance apart,"adjective, noun",,C1,The road runs parallel to the river.,"Lm6k, Of5k"
+3996,precise,exact and accurate in every detail,adjective,,B2,Can you give me the precise time?,"Lm6k, Of5k"
+4001,slight,small in amount or degree,adjective,,B1,There is a slight problem with the car.,"Lm3k, Of3k"
+4002,agricultural,to do with farming,adjective,,B2,Most of the region is agricultural land.,Of5k
+4003,striking,very noticeable or attractive,adjective,,B2,She has a striking face.,"Lm9k, Of5k"
+4007,rocky,full of large stones,adjective,,B2,We walked along a rocky path.,Lm9k
+4008,painful,causing physical hurt,adjective,,B1,The injury was very painful.,"Lm3k, Of3k"
+4009,asleep,not awake,adjective,,A2,The baby is asleep upstairs.,"Lm3k, Of3k"
+4017,designated,officially chosen for a purpose,adjective,,C1,Smoking is allowed only in designated areas.,
+4018,eighth,coming after the seventh,adjective,,A2,This is our eighth year in the city.,Lm3k
+4023,sole,only; one and no other,adjective,,B2,He was the sole survivor of the crash.,"Lm6k, Lm9k, Of5k"
+4026,purple,the colour you get by mixing red and blue,adjective,,A2,She wore a purple dress.,"Lm3k, Of3k"
+4027,generous,happy to give more than expected,adjective,,B1,He is very generous with his money.,"Lm6k, Of3k"
+4033,naval,to do with a country's navy,adjective,,C1,He served as a naval officer.,"Lm9k, Of5k"
+4037,accomplished,highly skilled at something,adjective,,C1,She is an accomplished pianist.,
+4039,equipped,having the tools or machines needed,adjective,,B2,The kitchen is well equipped.,
+4040,satisfied,pleased because your needs are met,adjective,,B1,Are you satisfied with the result?,"Lm3k, Of3k"
+4046,clinical,to do with treating patients,adjective,,C1,The drug is still in clinical trials.,"Lm9k, Of5k"
+4047,indigenous,living in a place from the earliest times,adjective,,C1,They met with indigenous groups.,Of5k
+4052,tragic,"very sad, often involving death",adjective,,B2,It was a tragic accident.,"Lm6k, Of5k"
+4066,artistic,"showing skill and creativity in painting, music and so on",adjective,,B2,She comes from an artistic family.,"Lm6k, Of3k"
+4069,harsh,"cruel, severe or rough",adjective,,B2,The winters here are harsh.,"Lm6k, Of5k"
+4109,surprising,"unexpected, and causing wonder",adjective,,B1,The result was surprising.,"Lm3k, Of3k"
+4127,shorter,comparative of short,adjective,short,A2,The days are getting shorter.,
+4138,urgent,needing attention at once,adjective,,B1,I have an urgent message for you.,"Lm6k, Of5k"
+4154,automatic,working by itself without human control,adjective,,B1,The car has an automatic gearbox.,"Lm6k, Of3k"
+4156,mature,fully grown; or sensible like an adult,adjective,,B2,She is very mature for her age.,"Lm6k, Lm9k, Of5k"
+4168,ridiculous,"very silly, and deserving to be laughed at",adjective,,B1,That is a ridiculous idea.,"Lm6k, Of5k"
+4172,continuous,going on without a break,adjective,,B2,There was continuous rain for three days.,"Lm6k, Of3k"
+4189,alike,in the same way; very similar,"adverb, adjective",,B2,The twins look alike.,"Lm6k, Of5k"
+4192,frequent,happening often,adjective,,B2,She is a frequent visitor here.,"Lm6k, Of5k"
+4194,legitimate,allowed by law; or fair and reasonable,adjective,,C1,That is a legitimate question.,"Lm6k, Of5k"
+4195,demanding,needing a lot of effort or skill,adjective,,B2,Teaching is a demanding job.,Lm6k
+4203,identical,exactly the same,adjective,,B2,The two houses are identical.,"Lm6k, Of5k"
+4204,deceased,"dead, especially not long ago",adjective,,C1,The deceased man had no family.,Lm9k
+4208,longest,superlative of long,adjective,long,A2,This is the longest river in Europe.,
+4210,bitter,sharp and unpleasant in taste; or angry and hurt,adjective,,B2,The coffee tastes bitter.,"Lm6k, Of3k"
+4213,earliest,superlative of early,adjective,early,B1,The earliest flight leaves at six.,
+4217,decent,good enough; or honest and respectable,adjective,,B2,He earns a decent salary.,"Lm6k, Of3k"
+4223,southeast,the compass point halfway between S and E,"noun, adjective",,B1,The storm is moving to the southeast.,Lm6k
+4234,diverse,very different from each other; varied,adjective,,B2,London has a diverse population.,"Lm6k, Of5k"
+4250,homeless,living on the streets with no house,adjective,,B1,Many homeless people sleep in the park.,"Lm6k, Of5k"
+4252,blessed,holy; or lucky to have something good,adjective,,C1,We were blessed with good weather.,
+4253,bold,brave and confident; or strong and clear in colour,adjective,,B2,It was a bold decision.,"Lm6k, Of5k"
+4259,desired,wanted or hoped for,adjective,,C1,The plan had the desired effect.,
+4266,cheaper,comparative of cheap,adjective,cheap,A2,The train is cheaper than the plane.,
+4268,elementary,basic and simple; or for young children at school,adjective,,B2,This is an elementary mistake.,"Lm6k, Of5k"
+4276,restricted,"limited, or open only to some people",adjective,,B2,This is a restricted area.,Lm9k
+4278,promising,likely to be successful in future,adjective,,B2,She is a promising young singer.,"Lm9k, Of5k"
+4279,revolutionary,bringing great change; or fighting to overthrow a government,adjective,,C1,It was a revolutionary idea.,"Lm9k, Of5k"
+4290,silly,"foolish, not sensible",adjective,,A2,Do not be silly.,"Lm3k, Of3k"
+4304,northwest,the compass point halfway between N and W,"noun, adjective",,B1,The town lies to the northwest.,Lm6k
+4310,valid,legally acceptable; or reasonable,adjective,,B2,Your ticket is valid for one month.,"Lm6k, Of5k"
+4315,constitutional,to do with the basic laws of a country,adjective,,C1,It is a constitutional right.,"Lm6k, Of5k"
+4317,intellectual,to do with thinking and the mind,adjective,,C1,He enjoys intellectual challenges.,"Lm6k, Lm9k, Of5k"
+4320,administrative,to do with running an office or organisation,adjective,,C1,She does administrative work.,"Lm6k, Of5k"
+4332,ugly,unpleasant to look at,adjective,,A2,That is an ugly building.,"Lm3k, Of3k"
+4333,subsequent,coming after something else,adjective,,C1,Subsequent tests showed no problem.,"Lm6k, Of5k"
+4338,lighter,comparative of light,adjective,light,B1,This bag is lighter than that one.,
+4343,manual,done with the hands; or a book of instructions,"adjective, noun",,B2,He does manual work on a farm.,Lm6k
+4345,convenient,"easy to use, or suiting your plans",adjective,,B1,Is Monday convenient for you?,"Lm6k, Of3k"
+4351,instrumental,playing a key part in causing something,adjective,,C1,She was instrumental in the success of the project.,Of5k
+4364,epic,"very long and impressive, like a great story",adjective,,C1,It was an epic journey across Asia.,Lm9k
+4366,strongest,superlative of strong,adjective,strong,A2,He is the strongest man in the village.,
+4373,widespread,found or happening in many places,adjective,,C1,There is widespread fear of war.,"Lm6k, Of5k"
+4385,delighted,very pleased,adjective,,B1,I am delighted to meet you.,"Lm6k, Of5k"
+4414,instant,happening at once,adjective,,B2,The film was an instant success.,"Lm6k, Lm9k, Of5k"
+4426,infected,having germs that cause disease,adjective,,B2,The wound became infected.,
+4435,conventional,traditional and ordinary,adjective,,C1,They prefer conventional medicine.,"Lm6k, Of5k"
+4445,respected,admired by many people for good qualities,adjective,,B2,He is a highly respected doctor.,
+4447,residential,having houses rather than shops or offices,adjective,,C1,They live in a quiet residential area.,"Lm6k, Of5k"
+4457,gentle,"kind and calm, not rough",adjective,,B1,He spoke in a gentle voice.,"Lm6k, Of3k"
+4479,ethnic,to do with a group sharing culture and origins,adjective,,C1,The city has many ethnic groups.,"Lm6k, Of5k"
+4482,legendary,very famous and admired for a long time,adjective,,C1,He was a legendary football player.,"Lm6k, Of5k"
+4484,worthy,deserving respect or attention,adjective,,C1,The cause is worthy of support.,"Lm6k, Of5k"
+4485,logical,following clear reasoning; sensible,adjective,,B2,That is the logical next step.,"Lm6k, Of3k"
+4492,sophisticated,advanced and complex; or elegant and experienced,adjective,,C1,The system uses sophisticated technology.,"Lm6k, Of5k"
+4501,explosive,able to blow up violently,"adjective, noun",,B2,The police found an explosive device.,"Lm9k, Of5k"
+4511,martial,connected with fighting or war,adjective,,C1,He teaches martial arts.,Of5k
+4513,clever,quick to learn and understand,adjective,,A2,She is a very clever girl.,"Lm3k, Of3k"
+4514,safer,comparative of safe,adjective,safe,B1,The roads are safer at night.,
+4523,amateur,"doing something for pleasure, not for pay","adjective, noun",,B2,He is an amateur photographer.,"Lm9k, Of5k"
+4525,shy,nervous and quiet with other people,adjective,,A2,He is too shy to sing.,"Lm6k, Of3k"
+4531,teenage,aged between thirteen and nineteen,adjective,,B1,She has two teenage sons.,"Lm6k, Of3k"
+4532,unclear,not easy to understand or know,adjective,,B2,The reason is still unclear.,Lm6k
+4534,dependent,needing someone or something for support,adjective,,B1,The town is dependent on tourism.,"Lm6k, Of5k"
+4536,literary,connected with books and writing,adjective,,C1,She won a literary prize.,"Lm6k, Of5k"
+4537,anonymous,with a name that is not known or given,adjective,,B2,The letter was anonymous.,"Lm9k, Of5k"
+4542,tribal,connected with a social group sharing family ties and culture,adjective,,C1,They follow old tribal customs.,"Lm9k, Of5k"
+4545,ambitious,wanting very much to succeed,adjective,,B1,She is an ambitious young lawyer.,"Lm6k, Of5k"
+4548,tremendous,very great in amount or degree,adjective,,B2,They made tremendous progress.,"Lm6k, Of5k"
+4549,swift,happening or moving quickly,adjective,,C1,We need a swift decision.,Lm9k
+4562,dominant,more powerful or noticeable than others,adjective,,C1,He was the dominant player in the team.,"Lm6k, Of5k"
+4565,organised,arranged or planned,"verb, adjective",,B1,She organised a party for him.,
+4574,divorced,"no longer married, by law",adjective,,B1,My parents are divorced.,"Lm3k, Of3k"
+4577,acceptable,good enough to be allowed or agreed to,adjective,,B2,Is this price acceptable to you?,"Lm6k, Of3k"
+4578,vocal,of the voice; or expressing opinions openly,adjective,,C1,She has been very vocal about the problem.,"Lm9k, Of5k"
+4585,modest,not talking proudly about yourself; or not large,adjective,,B2,He is very modest about his success.,"Lm6k, Of5k"
+4594,fancy,expensive and decorated; or to want something,"adjective, verb",,B1,We ate at a fancy restaurant.,"Lm9k, Of3k"
+4607,encouraging,giving hope or confidence,adjective,,B2,The results are very encouraging.,"Lm6k, Of5k"
+4615,awful,very bad or unpleasant,adjective,,A2,The weather was awful yesterday.,"Lm3k, Of3k"
+4622,modified,changed in a small way,"verb, adjective",,B2,The design was modified slightly.,
+4638,exceptional,unusually good,adjective,,B2,She is an exceptional student.,"Lm6k, Of5k"
+4640,sandy,covered with tiny grains of rock,adjective,,B1,We walked along a sandy beach.,
+4641,eligible,allowed to do or receive something,adjective,,C1,You are eligible for a refund.,"Lm9k, Of5k"
+4642,atomic,connected with nuclear energy or weapons,adjective,,B2,They feared an atomic war.,Lm6k
+4644,insane,seriously mentally ill; or very foolish,adjective,,B2,That is an insane idea.,Lm9k
+4646,hostile,unfriendly and ready to fight or argue,adjective,,C1,The crowd was hostile to the speaker.,"Lm9k, Of5k"
+4647,influential,having a strong effect on others,adjective,,C1,She is a very influential writer.,"Lm6k, Of5k"
+4654,youngest,superlative of young,adjective,young,A2,She is the youngest of four children.,
+4657,horrible,very unpleasant,adjective,,A2,What a horrible smell!,"Lm3k, Of3k"
+4662,upcoming,happening soon,adjective,,B2,Are you ready for the upcoming exams?,"Lm6k, Of5k"
+4671,outdoor,"happening or used outside, not in a building",adjective,,B1,She loves outdoor sports.,"Lm6k, Of3k"
+4672,pleasant,nice and enjoyable,adjective,,A2,We had a pleasant evening.,"Lm6k, Of3k"
+4673,accessible,"easy to reach, enter or use",adjective,,B2,The building is accessible by wheelchair.,"Lm9k, Of5k"
+4675,progressive,in favour of new ideas and change; or gradual,adjective,,C1,The party has progressive ideas.,"Lm9k, Of5k"
+4682,bronze,a brown metal; or the medal for third place,"noun, adjective",,B1,She won a bronze medal.,Lm6k
+4684,tense,nervous and unable to relax; or a verb form showing time,"adjective, noun",,B2,The atmosphere was very tense.,Lm6k
+4686,integrated,combined into one working whole,"adjective, verb",,C1,We need an integrated transport system.,Of5k
+4694,faithful,loyal and keeping your promises,adjective,,B2,The dog was faithful to its owner.,Lm6k
+4697,elderly,"old, used politely",adjective,,B2,She looks after her elderly mother.,"Lm3k, Of3k"
+4703,tropical,"of the hot, wet regions near the equator",adjective,,B2,They live in a tropical climate.,"Lm6k, Of3k"
+4708,educated,having learned a lot at school or university,adjective,,B1,She is a highly educated woman.,"Lm6k, Of3k"
+4711,finest,superlative of fine,adjective,fine,B2,They serve the finest food in town.,
+4716,freezing,extremely cold,adjective,,B1,It is freezing outside today.,"Lm3k, Lm6k"
+4722,experimental,new and still being tested,adjective,,B2,The drug is still experimental.,"Lm6k, Of5k"
+4725,fiscal,connected with public money and taxes,adjective,,C1,The fiscal year ends in April.,Of5k
+4738,lonely,sad because you have no friends or company,adjective,,B1,She felt lonely in the big city.,"Lm3k, Of3k"
+4751,skilled,having the ability to do something well,adjective,,B1,He is a skilled carpenter.,"Lm6k, Of5k"
+4755,fastest,superlative of fast,adjective,fast,A2,He is the fastest runner in the school.,
+4756,coastal,on or near the sea shore,adjective,,B2,We visited a small coastal town.,Of5k
+4757,unconscious,"not awake, after an injury or illness",adjective,,B2,He was unconscious for two hours.,"Lm6k, Of3k"
+4759,preliminary,coming before the main part; early,adjective,,C1,These are only preliminary results.,"Lm9k, Of5k"
+4762,moderate,neither too much nor too little,adjective,,B2,Take moderate exercise every day.,"Lm6k, Of5k"
+4780,matching,of the same colour or pattern as another thing,adjective,,B2,She wore a matching hat and scarf.,"Lm9k, Of3k"
+4783,useless,having no purpose or value,adjective,,B1,This old phone is useless.,"Lm6k, Of5k"
+4787,wireless,working without cables,adjective,,B1,Is there wireless internet here?,Lm6k
+4791,scattered,spread over a wide area,"adjective, verb",,B2,Toys were scattered across the floor.,Of5k
+4792,unhappy,sad or not satisfied,adjective,,A2,She is unhappy at her new school.,"Lm3k, Of3k"
+4798,eager,wanting very much to do something,adjective,,B2,The children were eager to help.,"Lm6k, Of5k"
+4801,eternal,lasting forever,adjective,,C1,They swore eternal love.,"Lm6k, Of5k"
+4803,notable,important or interesting enough to be noticed,adjective,,C1,This is a notable exception.,"Lm6k, Of5k"
+4808,partial,not complete,adjective,,C1,The plan was only a partial success.,"Lm9k, Of5k"
+4814,comprehensive,including everything,adjective,,C1,The book gives a comprehensive guide.,"Lm6k, Of5k"
+4817,racial,connected with people's ethnic group,adjective,,C1,The law bans racial discrimination.,"Lm6k, Of5k"
+4819,mild,not strong or severe; not very cold,adjective,,B1,The winter has been mild.,"Lm6k, Of3k"
+4827,immune,protected from catching a disease,adjective,,C1,I am immune to the disease.,"Lm9k, Of5k"
+4836,brutal,very cruel and violent,adjective,,B2,It was a brutal attack.,"Lm9k, Of5k"
+4843,forbidden,not allowed,adjective,,B2,Smoking is forbidden in the building.,
+4848,distinguished,famous and respected,adjective,,C1,He is a distinguished professor.,Lm6k
+4849,cruel,causing pain on purpose,adjective,,B1,It is cruel to hurt animals.,"Lm3k, Of3k"
+4869,judicial,connected with courts and judges,adjective,,C1,The country needs judicial reform.,Of5k
+4872,southwest,the direction halfway between the bottom and the left of a map,"noun, adjective",,B1,The wind came from the southwest.,Lm6k
+4874,protective,meant to keep someone or something safe from harm,adjective,,B2,Wear protective clothing.,"Lm9k, Of5k"
+4875,uncomfortable,not pleasant to wear or sit on; or uneasy,adjective,,B1,These shoes are uncomfortable.,"Lm3k, Of3k"
+4895,emerging,just starting to exist or grow,adjective,,C1,They invest in emerging markets.,
+4902,meaningful,"serious, important or useful",adjective,,B2,We had a meaningful conversation.,"Lm6k, Of5k"
+4904,spectacular,very impressive to look at,adjective,,B2,The view from the top is spectacular.,"Lm6k, Of5k"
+4909,default,the setting used if no other is chosen,"noun, adjective",,C1,The default language is English.,"Lm9k, Of5k"
+4921,lasting,continuing for a long time,adjective,,B2,They hope for a lasting peace.,Lm9k
+4922,foul,an act against the rules of a sport; or very unpleasant,"noun, adjective",,C1,The referee gave a foul.,Lm6k
+4924,boring,not interesting at all,adjective,,A1,The film was really boring.,"Lm3k, Of3k"
+4935,awesome,very impressive; or very good,adjective,,B1,The concert was awesome!,"Lm6k, Of3k"
+4938,slower,comparative of slow,adjective,slow,A2,The bus is slower than the train.,
+4949,conscious,awake and aware of what is around you,adjective,,B2,He was conscious after the fall.,"Lm6k, Of3k"
+4962,consecutive,following one after another without a break,adjective,,C1,It rained for five consecutive days.,"Lm6k, Of5k"
+4975,alternate,every second one; or to take turns,"adjective, verb",,C1,We meet on alternate Mondays.,Lm9k
+4976,realistic,sensible and possible to achieve,adjective,,B1,We need a realistic plan.,"Lm6k, Of3k"
+4979,sunny,bright with light from the sun,adjective,,A1,It is a sunny day.,Lm3k
+4980,sporting,connected with games and athletic competitions,adjective,,B2,It was a great sporting event.,
+4985,athletic,"strong, fit and good at sport",adjective,,B2,He has an athletic build.,"Lm6k, Of5k"
+4986,incoming,arriving or about to arrive,adjective,,B2,I have three incoming calls.,
+4987,intimate,very close and personal,adjective,,C1,They had an intimate dinner for two.,"Lm9k, Of5k"
+4994,devastating,causing great damage or shock,adjective,,C1,The news was devastating.,Lm9k
+4995,disabled,having a condition that limits movement or other activity,adjective,,B1,The hotel has rooms for disabled guests.,"Lm3k, Of5k"
+4996,unnecessary,not needed,adjective,,B1,Do not take unnecessary risks.,"Lm6k, Of3k"
+4997,exhausted,extremely tired,adjective,,B1,I am exhausted after the trip.,Lm6k
+,abnormal,,adjective,,,,Lm9k
+,abrupt,,adjective,,,,Lm9k
+,absent,,adjective,,,,"Lm3k, Of5k"
+,abstract,,"adjective, noun",,,,"Lm6k, Of5k"
+,absurd,,adjective,,,,"Lm6k, Of5k"
+,abundant,,adjective,,,,Lm9k
+,accidental,,adjective,,,,Lm6k
+,accountable,,adjective,,,,"Lm9k, Of5k"
+,acoustic,,adjective,,,,Lm9k
+,acquainted,,adjective,,,,Lm9k
+,acrimonious,,adjective,,,,Lm9k
+,acute,,adjective,,,,"Lm9k, Of5k"
+,addicted,,adjective,,,,Lm6k
+,addictive,,adjective,,,,Lm9k
+,adequate,,adjective,,,,"Lm6k, Of5k"
+,adjacent,,adjective,,,,"Lm9k, Of5k"
+,admirable,,adjective,,,,Lm9k
+,advantageous,,adjective,,,,Lm9k
+,adventurous,,adjective,,,,Lm9k
+,adverse,,adjective,,,,"Lm9k, Of5k"
+,advisory,,adjective,,,,Lm9k
+,aerial,,adjective,,,,Lm9k
+,aesthetic,,adjective,,,,"Lm9k, Of5k"
+,affectionate,,adjective,,,,Lm9k
+,affluent,,adjective,,,,Lm9k
+,affordable,,adjective,,,,"Lm9k, Of5k"
+,agile,,adjective,,,,Lm9k
+,ajar,,adjective,,,,Lm9k
+,alarmed,,adjective,,,,Lm6k
+,alarming,,adjective,,,,Lm6k
+,alcoholic,,"adjective, noun",,,,"Lm6k, Of3k"
+,alight,,adjective,,,,Lm9k
+,all right,,"adjective, adverb, interjection",,,,"Lm3k, Of3k"
+,allergic,,adjective,,,,Lm9k
+,allied,,adjective,,,,Lm9k
+,almighty,,adjective,,,,Lm9k
+,alphabetical,,adjective,,,,Lm3k
+,amazed,,adjective,,,,"Lm3k, Of3k"
+,ambiguous,,adjective,,,,Lm6k
+,amicable,,adjective,,,,Lm9k
+,ample,,adjective,,,,Lm9k
+,amused,,adjective,,,,Lm6k
+,amusing,,adjective,,,,"Lm6k, Of5k"
+,analogous,,adjective,,,,Lm9k
+,analytical,,adjective,,,,Lm9k
+,annoyed,,adjective,,,,"Lm3k, Of3k"
+,annoying,,adjective,,,,"Lm3k, Of3k"
+,antique,,"adjective, noun",,,,Lm9k
+,anxious,,adjective,,,,"Lm6k, Of3k"
+,apathetic,,adjective,,,,Lm9k
+,apologetic,,adjective,,,,Lm9k
+,appalled,,adjective,,,,Lm9k
+,appalling,,adjective,,,,Lm9k
+,appealing,,adjective,,,,Of5k
+,appetizing,,adjective,,,,Lm9k
+,applicable,,adjective,,,,Of5k
+,apprehensive,,adjective,,,,Lm9k
+,approximate,,adjective,,,,Lm6k
+,apt,,adjective,,,,Lm9k
+,arbitrary,,adjective,,,,"Lm9k, Of5k"
+,architectural,,adjective,,,,Of5k
+,arguable,,adjective,,,,Lm9k
+,argumentative,,adjective,,,,Lm9k
+,arrogant,,adjective,,,,Lm9k
+,articulate,,"adjective, verb",,,,Lm9k
+,ashamed,,adjective,,,,"Lm6k, Of3k"
+,assertive,,adjective,,,,Lm9k
+,astonished,,adjective,,,,Lm9k
+,astonishing,,adjective,,,,"Lm9k, Of5k"
+,astute,,adjective,,,,Lm9k
+,atypical,,adjective,,,,Lm9k
+,austere,,adjective,,,,Lm9k
+,authentic,,adjective,,,,"Lm6k, Of5k"
+,authoritarian,,adjective,,,,Lm9k
+,authoritative,,adjective,,,,Lm9k
+,autonomous,,adjective,,,,Lm9k
+,awake,,adjective,,,,Lm3k
+,awkward,,adjective,,,,"Lm6k, Of5k"
+,backward,,"adjective, adverb",,,,Lm6k
+,bad-tempered,,adjective,,,,Lm6k
+,balanced,,adjective,,,,"Lm6k, Of5k"
+,bald,,adjective,,,,Lm6k
+,banal,,adjective,,,,Lm9k
+,bankrupt,,adjective,,,,Lm6k
+,barbaric,,adjective,,,,Lm9k
+,bare,,adjective,,,,"Lm6k, Of5k"
+,barren,,adjective,,,,Lm9k
+,behavioral,,adjective,,,,Of5k
+,beneficial,,adjective,,,,"Lm6k, Of5k"
+,benign,,adjective,,,,Lm9k
+,bent,,adjective,,,,Of3k
+,bewildered,,adjective,,,,Lm9k
+,bewildering,,adjective,,,,Lm9k
+,biased,,adjective,,,,Lm9k
+,big-headed,,adjective,,,,Lm9k
+,bilateral,,adjective,,,,Lm9k
+,bilingual,,adjective,,,,Lm6k
+,bizarre,,adjective,,,,"Lm6k, Of5k"
+,bland,,adjective,,,,Lm9k
+,blank,,"adjective, noun",,,,"Lm6k, Of3k"
+,blatant,,adjective,,,,Lm9k
+,bleak,,adjective,,,,Lm9k
+,blond,,adjective,,,,"Lm3k, Of3k"
+,blonde,,adjective,,,,Lm3k
+,blunt,,adjective,,,,Lm9k
+,blurred,,adjective,,,,Lm9k
+,boastful,,adjective,,,,Lm9k
+,boiling,,"adjective, adverb",,,,Lm9k
+,borderline,,adjective,,,,Lm9k
+,bored,,adjective,,,,"Lm3k, Of3k"
+,bossy,,adjective,,,,Lm6k
+,brainy,,adjective,,,,Lm9k
+,brand-new,,adjective,,,,Lm6k
+,brisk,,adjective,,,,Lm9k
+,built-in,,adjective,,,,Lm9k
+,bumpy,,adjective,,,,Lm6k
+,bureaucratic,,adjective,,,,Lm9k
+,burnt,,adjective,,,,Lm6k
+,candid,,adjective,,,,Lm9k
+,capitalist,,"adjective, noun",,,,"Lm9k, Of5k"
+,carefree,,adjective,,,,Lm9k
+,careless,,adjective,,,,"Lm6k, Of3k"
+,caring,,adjective,,,,Lm9k
+,casual,,adjective,,,,"Lm6k, Of5k"
+,catastrophic,,adjective,,,,Lm9k
+,cautious,,adjective,,,,"Lm6k, Of5k"
+,chaotic,,adjective,,,,Lm9k
+,characteristic,,"adjective, noun",,,,"Lm6k, Of3k"
+,charismatic,,adjective,,,,Lm9k
+,charming,,adjective,,,,"Lm6k, Of5k"
+,cheerful,,adjective,,,,"Lm6k, Of3k"
+,chilly,,adjective,,,,Lm6k
+,chronic,,adjective,,,,"Lm6k, Of5k"
+,chunky,,adjective,,,,Lm9k
+,circular,,adjective,,,,Lm6k
+,civic,,adjective,,,,"Lm9k, Of5k"
+,cloudy,,adjective,,,,Lm3k
+,clumsy,,adjective,,,,Lm6k
+,coarse,,adjective,,,,Lm9k
+,cognitive,,adjective,,,,"Lm9k, Of5k"
+,coherent,,adjective,,,,Lm9k
+,collaborative,,adjective,,,,Lm9k
+,colloquial,,adjective,,,,Lm9k
+,colonial,,adjective,,,,"Lm9k, Of5k"
+,colored,,adjective,,,,"Lm6k, Of3k"
+,colorful,,adjective,,,,"Lm6k, Of5k"
+,commonplace,,adjective,,,,Lm9k
+,communal,,adjective,,,,Lm9k
+,compact,,adjective,,,,Lm6k
+,comparable,,adjective,,,,"Lm9k, Of5k"
+,comparative,,adjective,,,,"Lm9k, Of5k"
+,compassionate,,adjective,,,,Lm9k
+,compatible,,adjective,,,,Lm6k
+,compelling,,adjective,,,,"Lm9k, Of5k"
+,competent,,adjective,,,,"Lm6k, Of5k"
+,complementary,,adjective,,,,Lm9k
+,compulsory,,adjective,,,,"Lm6k, Of5k"
+,conceited,,adjective,,,,Lm9k
+,conceivable,,adjective,,,,Lm9k
+,conceptual,,adjective,,,,Lm9k
+,concise,,adjective,,,,Lm9k
+,conditional,,adjective,,,,Lm9k
+,confidential,,adjective,,,,Lm6k
+,conflicting,,adjective,,,,Lm9k
+,confusing,,adjective,,,,"Lm3k, Of3k"
+,congested,,adjective,,,,Lm9k
+,congressional,,adjective,,,,Of5k
+,conscientious,,adjective,,,,Lm9k
+,consequent,,adjective,,,,Lm9k
+,considerate,,adjective,,,,Lm9k
+,conspicuous,,adjective,,,,Lm9k
+,constituent,,"adjective, noun",,,,Lm9k
+,constructive,,adjective,,,,Lm9k
+,contentious,,adjective,,,,Lm9k
+,continental,,adjective,,,,Lm6k
+,contingent,,adjective,,,,Lm9k
+,continual,,adjective,,,,Lm6k
+,contradictory,,adjective,,,,Lm6k
+,convertible,,adjective,,,,Lm9k
+,convincing,,adjective,,,,"Lm6k, Of5k"
+,cooperative,,adjective,,,,"Lm9k, Of5k"
+,corresponding,,adjective,,,,"Lm9k, Of5k"
+,corrupt,,"adjective, verb",,,,"Lm6k, Of5k"
+,cosmic,,adjective,,,,Lm9k
+,costly,,adjective,,,,"Lm6k, Of5k"
+,cosy,,adjective,,,,Lm6k
+,counterproductive,,adjective,,,,Lm9k
+,countless,,adjective,,,,"Lm6k, Of5k"
+,courageous,,adjective,,,,Lm9k
+,courteous,,adjective,,,,Lm9k
+,crafty,,adjective,,,,Lm9k
+,cramped,,adjective,,,,Lm9k
+,credible,,adjective,,,,"Lm9k, Of5k"
+,creepy,,adjective,,,,Lm9k
+,crisp,,adjective,,,,Lm9k
+,crooked,,adjective,,,,Lm9k
+,crowded,,adjective,,,,"Lm3k, Of3k"
+,crude,,adjective,,,,"Lm6k, Of5k"
+,crunchy,,adjective,,,,Lm6k
+,cubic,,adjective,,,,Lm9k
+,cumulative,,adjective,,,,Lm9k
+,cunning,,adjective,,,,Lm6k
+,curly,,adjective,,,,"Lm3k, Of3k"
+,curved,,adjective,,,,"Lm6k, Of3k"
+,customary,,adjective,,,,Lm9k
+,cute,,adjective,,,,"Lm3k, Of5k"
+,cynical,,adjective,,,,"Lm9k, Of5k"
+,dairy,,"adjective, noun",,,,Of5k
+,damaging,,adjective,,,,"Lm6k, Of5k"
+,damp,,adjective,,,,Lm6k
+,daring,,adjective,,,,Lm6k
+,daunting,,adjective,,,,Lm9k
+,day-to-day,,adjective,,,,Lm9k
+,deaf,,adjective,,,,Lm6k
+,decisive,,adjective,,,,"Lm9k, Of5k"
+,decorative,,adjective,,,,Lm9k
+,defective,,adjective,,,,Lm9k
+,definite,,adjective,,,,"Lm6k, Of3k"
+,definitive,,adjective,,,,Lm9k
+,deliberate,,adjective,,,,"Lm6k, Of3k"
+,delicate,,adjective,,,,"Lm6k, Of5k"
+,delicious,,adjective,,,,"Lm3k, Of3k"
+,delightful,,adjective,,,,Lm9k
+,demographic,,adjective,,,,Lm9k
+,dense,,adjective,,,,"Lm6k, Of5k"
+,dental,,adjective,,,,Lm9k
+,dependable,,adjective,,,,Lm9k
+,depressed,,adjective,,,,"Lm6k, Of3k"
+,depressing,,adjective,,,,"Lm6k, Of3k"
+,deprived,,adjective,,,,Lm9k
+,descriptive,,adjective,,,,Lm9k
+,deserted,,adjective,,,,Lm9k
+,desirable,,adjective,,,,"Lm6k, Of5k"
+,destined,,adjective,,,,Lm9k
+,destructive,,adjective,,,,"Lm9k, Of5k"
+,detrimental,,adjective,,,,Lm9k
+,devastated,,adjective,,,,Lm9k
+,developmental,,adjective,,,,Lm9k
+,devious,,adjective,,,,Lm9k
+,diagnostic,,adjective,,,,Lm9k
+,diagonal,,adjective,,,,Lm9k
+,dietary,,adjective,,,,Lm9k
+,dignified,,adjective,,,,Lm6k
+,dim,,adjective,,,,Lm9k
+,dire,,adjective,,,,Lm9k
+,disadvantaged,,adjective,,,,Lm9k
+,disappointing,,adjective,,,,"Lm6k, Of3k"
+,disastrous,,adjective,,,,"Lm6k, Of5k"
+,discouraged,,adjective,,,,Lm6k
+,discreet,,adjective,,,,Lm9k
+,disgraceful,,adjective,,,,Lm9k
+,disgusted,,adjective,,,,Lm6k
+,disgusting,,adjective,,,,Lm3k
+,dishonest,,adjective,,,,Of3k
+,dismal,,adjective,,,,Lm9k
+,disobedient,,adjective,,,,Lm9k
+,disorganized,,adjective,,,,Lm9k
+,dissatisfied,,adjective,,,,Lm9k
+,distinctive,,adjective,,,,"Lm6k, Of5k"
+,distressed,,adjective,,,,Lm9k
+,disturbing,,adjective,,,,"Lm6k, Of5k"
+,dizzy,,adjective,,,,Lm6k
+,dodgy,,adjective,,,,Lm9k
+,doubtful,,adjective,,,,Lm6k
+,downstairs,,"adjective, adverb",,,,Of3k
+,downward,,"adjective, adverb",,,,Of3k
+,drastic,,adjective,,,,Lm9k
+,dreadful,,adjective,,,,Lm6k
+,dried,,adjective,,,,Lm6k
+,dual,,adjective,,,,"Lm9k, Of5k"
+,dubious,,adjective,,,,Lm9k
+,dull,,adjective,,,,"Lm6k, Of5k"
+,dumb,,adjective,,,,"Lm6k, Of5k"
+,duplicate,,"adjective, noun, verb",,,,Lm9k
+,dusty,,adjective,,,,Lm6k
+,earnest,,adjective,,,,Lm9k
+,eccentric,,adjective,,,,Lm9k
+,eco-friendly,,adjective,,,,Lm9k
+,ecological,,adjective,,,,"Lm6k, Of5k"
+,economical,,adjective,,,,Lm6k
+,ecstatic,,adjective,,,,Lm9k
+,editorial,,"adjective, noun",,,,Of5k
+,elaborate,,adjective,,,,"Lm6k, Of5k"
+,eldest,,adjective,,,,Lm6k
+,electoral,,adjective,,,,"Lm9k, Of5k"
+,elegant,,adjective,,,,"Lm6k, Of5k"
+,eleventh,,adjective,,,,Lm3k
+,elusive,,adjective,,,,Lm9k
+,embarrassed,,adjective,,,,"Lm3k, Of3k"
+,embarrassing,,adjective,,,,"Lm3k, Of3k"
+,eminent,,adjective,,,,Lm9k
+,empirical,,adjective,,,,"Lm9k, Of5k"
+,endangered,,adjective,,,,Lm9k
+,endless,,adjective,,,,"Lm6k, Of5k"
+,energetic,,adjective,,,,Lm6k
+,engaging,,adjective,,,,Of5k
+,enhanced,,adjective,,,,Lm9k
+,enjoyable,,adjective,,,,"Lm6k, Of5k"
+,entertaining,,adjective,,,,"Lm6k, Of5k"
+,enthusiastic,,adjective,,,,"Lm6k, Of3k"
+,envious,,adjective,,,,Lm6k
+,environmentally friendly,,adjective,,,,Lm9k
+,equitable,,adjective,,,,Lm9k
+,ethical,,adjective,,,,"Lm6k, Of3k"
+,eventual,,adjective,,,,Lm6k
+,evident,,adjective,,,,"Lm6k, Of5k"
+,evolutionary,,adjective,,,,"Lm9k, Of5k"
+,exasperated,,adjective,,,,Lm9k
+,exasperating,,adjective,,,,Lm9k
+,excessive,,adjective,,,,"Lm6k, Of5k"
+,exempt,,adjective,,,,Lm9k
+,exhausting,,adjective,,,,Lm6k
+,exorbitant,,adjective,,,,Lm9k
+,exotic,,adjective,,,,"Lm6k, Of5k"
+,explanatory,,adjective,,,,Lm9k
+,explicit,,adjective,,,,"Lm9k, Of5k"
+,exquisite,,adjective,,,,Lm9k
+,extinct,,adjective,,,,Lm6k
+,extravagant,,adjective,,,,Lm6k
+,fabulous,,adjective,,,,"Lm6k, Of5k"
+,facial,,adjective,,,,Lm9k
+,factual,,adjective,,,,Lm9k
+,faint,,"adjective, verb",,,,Lm6k
+,far-reaching,,adjective,,,,Lm9k
+,fascinated,,adjective,,,,Lm6k
+,fascinating,,adjective,,,,"Lm6k, Of3k"
+,fashionable,,adjective,,,,"Lm3k, Of3k"
+,fattening,,adjective,,,,Lm9k
+,faulty,,adjective,,,,Lm9k
+,favorable,,adjective,,,,"Lm9k, Of5k"
+,fearful,,adjective,,,,Lm9k
+,feasible,,adjective,,,,Lm9k
+,feeble,,adjective,,,,Lm9k
+,feminine,,adjective,,,,Lm9k
+,feminist,,"adjective, noun",,,,Of5k
+,ferocious,,adjective,,,,Lm9k
+,fertile,,adjective,,,,Lm9k
+,fictional,,adjective,,,,Lm9k
+,fictitious,,adjective,,,,Lm9k
+,fierce,,adjective,,,,"Lm6k, Of5k"
+,fiery,,adjective,,,,Lm9k
+,figurative,,adjective,,,,Lm9k
+,filthy,,adjective,,,,Lm6k
+,finite,,adjective,,,,Lm9k
+,first-class,,adjective,,,,Lm9k
+,flabby,,adjective,,,,Lm9k
+,flawed,,adjective,,,,"Lm9k, Of5k"
+,flexible,,adjective,,,,"Lm6k, Of3k"
+,flimsy,,adjective,,,,Lm9k
+,fluent,,adjective,,,,Lm6k
+,foggy,,adjective,,,,Lm3k
+,folding,,adjective,,,,Of3k
+,fond,,adjective,,,,"Lm6k, Of5k"
+,foolish,,adjective,,,,Lm6k
+,foolproof,,adjective,,,,Lm9k
+,foremost,,adjective,,,,Lm9k
+,forensic,,adjective,,,,Lm9k
+,formidable,,adjective,,,,Lm9k
+,forthcoming,,adjective,,,,"Lm9k, Of5k"
+,fortunate,,adjective,,,,"Lm6k, Of5k"
+,fragile,,adjective,,,,"Lm6k, Of5k"
+,frail,,adjective,,,,Lm9k
+,frank,,adjective,,,,Lm6k
+,frantic,,adjective,,,,Lm9k
+,freak,,"adjective, noun",,,,Lm9k
+,freelance,,"adjective, adverb",,,,Lm9k
+,frightened,,adjective,,,,"Lm3k, Of3k"
+,frightening,,adjective,,,,"Lm3k, Of3k"
+,fruitful,,adjective,,,,Lm9k
+,frustrated,,adjective,,,,"Lm6k, Of5k"
+,frustrating,,adjective,,,,"Lm6k, Of5k"
+,fulfilling,,adjective,,,,Lm9k
+,full-time,,"adjective, adverb",,,,"Lm6k, Of5k"
+,functional,,adjective,,,,"Lm6k, Of5k"
+,furious,,adjective,,,,"Lm6k, Of5k"
+,futile,,adjective,,,,Lm9k
+,generic,,adjective,,,,"Lm9k, Of5k"
+,geographical,,adjective,,,,Lm9k
+,ghastly,,adjective,,,,Lm9k
+,gifted,,adjective,,,,Lm9k
+,gigantic,,adjective,,,,Lm6k
+,glamorous,,adjective,,,,Lm9k
+,gloomy,,adjective,,,,Lm9k
+,glorious,,adjective,,,,"Lm6k, Of5k"
+,glossy,,adjective,,,,Lm9k
+,good-looking,,adjective,,,,Lm3k
+,gorgeous,,adjective,,,,"Lm6k, Of5k"
+,governmental,,adjective,,,,Lm9k
+,graceful,,adjective,,,,Lm6k
+,gradual,,adjective,,,,Lm6k
+,grammatical,,adjective,,,,Lm9k
+,graphic,,adjective,,,,"Lm9k, Of5k"
+,greedy,,adjective,,,,Lm6k
+,grim,,adjective,,,,Lm6k
+,gripping,,adjective,,,,Lm9k
+,grotesque,,adjective,,,,Lm9k
+,grown-up,,"adjective, noun",,,,Lm6k
+,gruesome,,adjective,,,,Lm9k
+,grumpy,,adjective,,,,Lm9k
+,half-hearted,,adjective,,,,Lm9k
+,halfway,,"adjective, adverb",,,,Lm6k
+,handsome,,adjective,,,,Lm3k
+,handy,,adjective,,,,"Lm6k, Of5k"
+,hard-working,,adjective,,,,Lm6k
+,harmful,,adjective,,,,"Lm6k, Of3k"
+,harmless,,adjective,,,,Lm9k
+,haunted,,adjective,,,,Lm6k
+,hazardous,,adjective,,,,Lm9k
+,heated,,adjective,,,,Lm9k
+,heavenly,,adjective,,,,Lm9k
+,hefty,,adjective,,,,Lm9k
+,helpless,,adjective,,,,Lm9k
+,hereditary,,adjective,,,,Lm9k
+,heroic,,adjective,,,,Lm9k
+,heterosexual,,adjective,,,,Lm9k
+,hierarchical,,adjective,,,,Lm9k
+,high-level,,adjective,,,,Lm9k
+,high-profile,,adjective,,,,Of5k
+,high-speed,,adjective,,,,Lm9k
+,high-tech,,adjective,,,,Lm9k
+,hilarious,,adjective,,,,"Lm9k, Of5k"
+,hilly,,adjective,,,,Lm6k
+,hollow,,adjective,,,,"Lm6k, Of3k"
+,homesick,,adjective,,,,Lm6k
+,homogeneous,,adjective,,,,Lm9k
+,homosexual,,adjective,,,,Lm9k
+,honorary,,adjective,,,,Lm9k
+,honourable,,adjective,,,,Lm9k
+,hopeful,,adjective,,,,"Lm6k, Of5k"
+,hopeless,,adjective,,,,Lm6k
+,horizontal,,adjective,,,,Lm6k
+,horrendous,,adjective,,,,Lm9k
+,horrific,,adjective,,,,Lm9k
+,humanitarian,,adjective,,,,"Lm9k, Of5k"
+,humble,,adjective,,,,"Lm9k, Of5k"
+,humid,,adjective,,,,Lm6k
+,humorous,,adjective,,,,"Lm6k, Of3k"
+,hurtful,,adjective,,,,Lm9k
+,hygienic,,adjective,,,,Lm9k
+,hypocritical,,adjective,,,,Lm9k
+,hypothetical,,adjective,,,,Lm9k
+,hysterical,,adjective,,,,Lm9k
+,icy,,adjective,,,,Lm9k
+,idealistic,,adjective,,,,Lm9k
+,identifiable,,adjective,,,,Lm9k
+,ideological,,adjective,,,,"Lm9k, Of5k"
+,idiomatic,,adjective,,,,Lm9k
+,idle,,adjective,,,,Lm9k
+,ignorant,,adjective,,,,Lm6k
+,illicit,,adjective,,,,Lm9k
+,imaginary,,adjective,,,,"Lm9k, Of3k"
+,imaginative,,adjective,,,,Lm9k
+,immaculate,,adjective,,,,Lm9k
+,immature,,adjective,,,,Lm9k
+,immense,,adjective,,,,"Lm6k, Of5k"
+,imminent,,adjective,,,,"Lm9k, Of5k"
+,impartial,,adjective,,,,Lm9k
+,impatient,,adjective,,,,"Lm9k, Of3k"
+,imperfect,,adjective,,,,Lm9k
+,implicit,,adjective,,,,Lm9k
+,impulsive,,adjective,,,,Lm9k
+,inaccurate,,adjective,,,,Lm9k
+,inadequate,,adjective,,,,"Lm6k, Of5k"
+,inappropriate,,adjective,,,,"Lm6k, Of5k"
+,incapable,,adjective,,,,Lm9k
+,inclined,,adjective,,,,"Lm9k, Of5k"
+,inclusive,,adjective,,,,Lm9k
+,incompatible,,adjective,,,,Lm9k
+,incomplete,,adjective,,,,Lm9k
+,incomprehensible,,adjective,,,,Lm9k
+,inconsiderate,,adjective,,,,Lm9k
+,inconsistent,,adjective,,,,Lm9k
+,inconvenient,,adjective,,,,Lm9k
+,incorrect,,adjective,,,,"Lm6k, Of5k"
+,indecisive,,adjective,,,,Lm9k
+,indefinite,,adjective,,,,Lm9k
+,indicative,,adjective,,,,Lm9k
+,indifferent,,adjective,,,,Lm9k
+,indirect,,adjective,,,,"Lm6k, Of3k"
+,indispensable,,adjective,,,,Lm9k
+,indistinguishable,,adjective,,,,Lm9k
+,indoor,,adjective,,,,"Lm6k, Of3k"
+,industrialized,,adjective,,,,Lm9k
+,ineffective,,adjective,,,,Lm9k
+,inefficient,,adjective,,,,Lm9k
+,inevitable,,adjective,,,,"Lm6k, Of5k"
+,inexpensive,,adjective,,,,Lm9k
+,inexperienced,,adjective,,,,Lm9k
+,infamous,,adjective,,,,"Lm9k, Of5k"
+,infectious,,adjective,,,,Lm9k
+,inferior,,adjective,,,,Lm6k
+,infinite,,adjective,,,,Lm6k
+,informal,,adjective,,,,"Lm3k, Of3k"
+,informative,,adjective,,,,Lm9k
+,ingenious,,adjective,,,,Lm9k
+,inherent,,adjective,,,,"Lm9k, Of5k"
+,innate,,adjective,,,,Lm9k
+,innovative,,adjective,,,,"Lm9k, Of5k"
+,insecure,,adjective,,,,Lm9k
+,insignificant,,adjective,,,,Lm9k
+,insincere,,adjective,,,,Lm9k
+,instinctive,,adjective,,,,Lm9k
+,institutional,,adjective,,,,"Lm9k, Of5k"
+,insufficient,,adjective,,,,"Lm6k, Of5k"
+,insulting,,adjective,,,,Lm6k
+,intact,,adjective,,,,"Lm9k, Of5k"
+,integral,,adjective,,,,"Lm9k, Of5k"
+,intensive,,adjective,,,,"Lm6k, Of5k"
+,intentional,,adjective,,,,Lm6k
+,interactive,,adjective,,,,"Lm6k, Of5k"
+,interim,,adjective,,,,"Lm9k, Of5k"
+,intermediate,,adjective,,,,"Lm3k, Of5k"
+,intolerable,,adjective,,,,Lm9k
+,intricate,,adjective,,,,Lm9k
+,intriguing,,adjective,,,,Of5k
+,intrinsic,,adjective,,,,Lm9k
+,introductory,,adjective,,,,Lm9k
+,invalid,,adjective,,,,Lm9k
+,invaluable,,adjective,,,,Lm9k
+,invisible,,adjective,,,,"Lm6k, Of5k"
+,inward,,adjective,,,,Lm9k
+,ironic,,adjective,,,,"Lm9k, Of5k"
+,irrational,,adjective,,,,Lm9k
+,irregular,,adjective,,,,Lm9k
+,irrelevant,,adjective,,,,"Lm6k, Of5k"
+,irresistible,,adjective,,,,Lm9k
+,irresponsible,,adjective,,,,Lm9k
+,irritated,,adjective,,,,Lm6k
+,irritating,,adjective,,,,Lm6k
+,itchy,,adjective,,,,Lm9k
+,jealous,,adjective,,,,Lm3k
+,juicy,,adjective,,,,Lm6k
+,justified,,adjective,,,,Lm6k
+,lacking,,adjective,,,,Lm6k
+,large-scale,,adjective,,,,"Lm9k, Of5k"
+,last-minute,,adjective,,,,Lm9k
+,lavish,,"adjective, verb",,,,Lm9k
+,lawful,,adjective,,,,Lm9k
+,lazy,,adjective,,,,"Lm3k, Of3k"
+,left-hand,,adjective,,,,Lm6k
+,left-handed,,adjective,,,,Lm6k
+,left-wing,,adjective,,,,Lm9k
+,legislative,,adjective,,,,"Lm9k, Of5k"
+,lengthy,,adjective,,,,"Lm6k, Of5k"
+,lesbian,,adjective,,,,Of5k
+,lesser,,adjective,,,,"Lm6k, Of5k"
+,lethal,,adjective,,,,"Lm6k, Of5k"
+,liable,,adjective,,,,"Lm9k, Of5k"
+,licensed,,adjective,,,,Lm9k
+,lifelong,,adjective,,,,"Lm9k, Of5k"
+,linear,,adjective,,,,Of5k
+,linguistic,,adjective,,,,Lm6k
+,literal,,adjective,,,,Lm9k
+,lively,,adjective,,,,"Lm6k, Of3k"
+,lonesome,,adjective,,,,Lm9k
+,long-distance,,adjective,,,,Lm9k
+,long-standing,,adjective,,,,Of5k
+,long-term,,"adjective, adverb",,,,"Lm6k, Of3k"
+,longtime,,adjective,,,,Of5k
+,lucrative,,adjective,,,,Lm9k
+,luxurious,,adjective,,,,Lm9k
+,magnificent,,adjective,,,,"Lm6k, Of5k"
+,mainstream,,"adjective, noun",,,,Of5k
+,man-made,,adjective,,,,Lm9k
+,managerial,,adjective,,,,Lm9k
+,mandatory,,adjective,,,,"Lm9k, Of5k"
+,marginal,,adjective,,,,"Lm9k, Of5k"
+,marital,,adjective,,,,Lm9k
+,maritime,,adjective,,,,Lm9k
+,marvellous,,adjective,,,,Lm6k
+,masculine,,adjective,,,,Lm6k
+,maternal,,adjective,,,,Lm9k
+,maternity,,adjective,,,,Lm9k
+,mathematical,,adjective,,,,"Lm6k, Of5k"
+,meaningless,,adjective,,,,Lm9k
+,medieval,,adjective,,,,"Lm6k, Of5k"
+,memorable,,adjective,,,,"Lm6k, Of5k"
+,merry,,adjective,,,,Lm6k
+,messy,,adjective,,,,Lm3k
+,metaphorical,,adjective,,,,Lm9k
+,middle-aged,,adjective,,,,Lm6k
+,middle-class,,adjective,,,,Lm6k
+,midway,,"adjective, adverb",,,,Lm9k
+,mighty,,adjective,,,,Lm6k
+,militant,,"adjective, noun",,,,"Lm9k, Of5k"
+,miniature,,adjective,,,,Lm9k
+,minimal,,adjective,,,,"Lm6k, Of5k"
+,miserable,,adjective,,,,"Lm3k, Of5k"
+,misleading,,adjective,,,,"Lm6k, Of5k"
+,mistaken,,adjective,,,,Lm9k
+,misty,,adjective,,,,Lm6k
+,moist,,adjective,,,,Lm9k
+,momentary,,adjective,,,,Lm9k
+,mountainous,,adjective,,,,Lm9k
+,muddy,,adjective,,,,Lm6k
+,multicultural,,adjective,,,,Lm9k
+,multinational,,"adjective, noun",,,,Lm9k
+,mundane,,adjective,,,,Lm9k
+,municipal,,adjective,,,,"Lm9k, Of5k"
+,muscular,,adjective,,,,Lm6k
+,mystical,,adjective,,,,Lm9k
+,naive,,adjective,,,,Lm9k
+,nasty,,adjective,,,,"Lm3k, Of5k"
+,nationwide,,adjective,,,,"Lm6k, Of5k"
+,naughty,,adjective,,,,Lm6k
+,neat,,adjective,,,,"Lm3k, Of3k"
+,needless,,adjective,,,,Lm9k
+,needy,,adjective,,,,Lm9k
+,neighboring,,adjective,,,,"Lm9k, Of5k"
+,net,,"adjective, noun",,,,"Lm9k, Of5k"
+,noisy,,adjective,,,,"Lm3k, Of3k"
+,nominal,,adjective,,,,Lm9k
+,nonprofit,,adjective,,,,Of5k
+,nonstop,,adjective,,,,Lm9k
+,northeast,,"adjective, noun",,,,Lm6k
+,nostalgic,,adjective,,,,Lm9k
+,nosy,,adjective,,,,Lm9k
+,noticeable,,adjective,,,,Lm6k
+,notorious,,adjective,,,,"Lm9k, Of5k"
+,nude,,adjective,,,,Lm6k
+,numb,,adjective,,,,Lm6k
+,numerical,,adjective,,,,Lm9k
+,nutritional,,adjective,,,,Lm9k
+,obedient,,adjective,,,,Lm9k
+,obese,,adjective,,,,Lm9k
+,obligatory,,adjective,,,,Lm9k
+,obscene,,adjective,,,,Lm9k
+,obscure,,"adjective, verb",,,,Lm9k
+,obsolete,,adjective,,,,Lm6k
+,occasional,,adjective,,,,"Lm6k, Of5k"
+,occupational,,adjective,,,,Lm9k
+,OK,,"adjective, adverb, interjection",,,,"Lm3k, Of3k"
+,old-fashioned,,adjective,,,,"Lm3k, Of3k"
+,opaque,,adjective,,,,Lm9k
+,oppressive,,adjective,,,,Lm9k
+,optical,,adjective,,,,"Lm9k, Of5k"
+,optimal,,adjective,,,,Lm9k
+,optimistic,,adjective,,,,"Lm6k, Of5k"
+,optimum,,adjective,,,,Lm9k
+,optional,,adjective,,,,Lm6k
+,oral,,adjective,,,,"Lm6k, Of5k"
+,orderly,,adjective,,,,Lm9k
+,organizational,,adjective,,,,Of5k
+,orthodox,,adjective,,,,Lm9k
+,out-of-date,,adjective,,,,Lm9k
+,outgoing,,adjective,,,,Lm9k
+,outrageous,,adjective,,,,Lm9k
+,outright,,adjective,,,,Lm9k
+,outward,,adjective,,,,Lm9k
+,overcast,,adjective,,,,Lm9k
+,overcrowded,,adjective,,,,Lm9k
+,overdue,,adjective,,,,Lm9k
+,overt,,adjective,,,,Lm9k
+,overweight,,adjective,,,,Lm6k
+,overwhelming,,adjective,,,,"Lm9k, Of5k"
+,painless,,adjective,,,,Lm9k
+,painstaking,,adjective,,,,Lm9k
+,pale,,adjective,,,,"Lm6k, Of3k"
+,paramount,,adjective,,,,Lm9k
+,parental,,adjective,,,,"Lm9k, Of5k"
+,parliamentary,,adjective,,,,Lm9k
+,part-time,,"adjective, adverb",,,,"Lm6k, Of5k"
+,passionate,,adjective,,,,"Lm6k, Of5k"
+,passive,,"adjective, noun",,,,"Lm6k, Of5k"
+,pathetic,,adjective,,,,Lm6k
+,patriotic,,adjective,,,,Lm9k
+,patronizing,,adjective,,,,Lm9k
+,PC,,"adjective, noun",,,,Lm9k
+,peculiar,,adjective,,,,"Lm6k, Of5k"
+,periodic,,adjective,,,,Lm9k
+,peripheral,,adjective,,,,Lm9k
+,perpetual,,adjective,,,,Lm9k
+,persistent,,adjective,,,,"Lm9k, Of5k"
+,persuasive,,adjective,,,,Lm9k
+,pessimistic,,adjective,,,,Lm9k
+,petty,,adjective,,,,Lm9k
+,pharmaceutical,,adjective,,,,Lm9k
+,phenomenal,,adjective,,,,Lm9k
+,philosophical,,adjective,,,,"Lm9k, Of5k"
+,photographic,,adjective,,,,Lm6k
+,picturesque,,adjective,,,,Lm9k
+,plausible,,adjective,,,,Lm9k
+,plump,,adjective,,,,Lm9k
+,plural,,"adjective, noun",,,,Lm3k
+,poetic,,adjective,,,,Lm9k
+,pointless,,adjective,,,,Lm9k
+,poised,,adjective,,,,Lm9k
+,poisonous,,adjective,,,,"Lm6k, Of3k"
+,polite,,adjective,,,,"Lm3k, Of3k"
+,portable,,adjective,,,,Lm6k
+,posh,,adjective,,,,Lm9k
+,postwar,,adjective,,,,Of5k
+,potent,,adjective,,,,Lm9k
+,powerless,,adjective,,,,Lm9k
+,pragmatic,,adjective,,,,Lm9k
+,predetermined,,adjective,,,,Lm9k
+,predictable,,adjective,,,,"Lm6k, Of5k"
+,preferable,,adjective,,,,Lm9k
+,prejudiced,,adjective,,,,Lm6k
+,premature,,adjective,,,,Lm9k
+,pressing,,adjective,,,,Lm9k
+,prestigious,,adjective,,,,"Lm9k, Of5k"
+,pretentious,,adjective,,,,Lm9k
+,prevailing,,adjective,,,,Lm9k
+,prevalent,,adjective,,,,Lm9k
+,priceless,,adjective,,,,Lm9k
+,primitive,,adjective,,,,Lm6k
+,privileged,,adjective,,,,Lm6k
+,probable,,adjective,,,,"Lm6k, Of5k"
+,problematic,,adjective,,,,"Lm9k, Of5k"
+,productive,,adjective,,,,"Lm6k, Of5k"
+,profitable,,adjective,,,,"Lm6k, Of5k"
+,profound,,adjective,,,,"Lm6k, Of5k"
+,prolonged,,adjective,,,,Lm9k
+,prompt,,"adjective, noun, verb",,,,Lm6k
+,prone,,adjective,,,,Lm6k
+,prospective,,adjective,,,,"Lm9k, Of5k"
+,prosperous,,adjective,,,,Lm9k
+,provincial,,adjective,,,,"Lm9k, Of5k"
+,provisional,,adjective,,,,Lm9k
+,provocative,,adjective,,,,Lm9k
+,prudent,,adjective,,,,Lm9k
+,psychiatric,,adjective,,,,"Lm6k, Of5k"
+,punitive,,adjective,,,,Lm9k
+,puzzled,,adjective,,,,Lm6k
+,puzzling,,adjective,,,,Lm6k
+,quaint,,adjective,,,,Lm9k
+,qualitative,,adjective,,,,Lm9k
+,quantitative,,adjective,,,,Lm9k
+,quarterly,,"adjective, adverb",,,,Lm9k
+,questionable,,adjective,,,,Lm9k
+,racist,,"adjective, noun",,,,Of5k
+,radioactive,,adjective,,,,Lm9k
+,rainy,,adjective,,,,Lm3k
+,rational,,adjective,,,,"Lm6k, Of5k"
+,reassuring,,adjective,,,,Lm6k
+,rebellious,,adjective,,,,Lm9k
+,reciprocal,,adjective,,,,Lm9k
+,reckless,,adjective,,,,Lm9k
+,rectangular,,adjective,,,,Lm9k
+,redundant,,adjective,,,,Lm6k
+,regulatory,,adjective,,,,Of5k
+,relaxed,,adjective,,,,"Lm3k, Of3k"
+,relaxing,,adjective,,,,"Lm6k, Of3k"
+,relentless,,adjective,,,,Lm9k
+,reliant,,adjective,,,,Lm9k
+,relieved,,adjective,,,,"Lm6k, Of5k"
+,reluctant,,adjective,,,,"Lm6k, Of5k"
+,reminiscent,,adjective,,,,Lm9k
+,renewable,,adjective,,,,Lm9k
+,renewed,,adjective,,,,Lm9k
+,renowned,,adjective,,,,"Lm9k, Of5k"
+,repulsive,,adjective,,,,Lm9k
+,residual,,adjective,,,,Lm9k
+,resistant,,adjective,,,,Lm9k
+,respectable,,adjective,,,,Lm6k
+,respectful,,adjective,,,,Lm9k
+,respective,,adjective,,,,"Lm6k, Of5k"
+,responsive,,adjective,,,,Lm9k
+,restless,,adjective,,,,Lm9k
+,restrictive,,adjective,,,,Lm9k
+,revolting,,adjective,,,,Lm9k
+,rewarding,,adjective,,,,Lm9k
+,rhythmic,,adjective,,,,Lm9k
+,right-hand,,adjective,,,,Lm6k
+,right-handed,,adjective,,,,Lm6k
+,right-wing,,adjective,,,,Lm9k
+,rigid,,adjective,,,,Lm6k
+,rigorous,,adjective,,,,Lm9k
+,ripe,,adjective,,,,Lm6k
+,risky,,adjective,,,,"Lm6k, Of5k"
+,roast,,"adjective, verb",,,,Lm6k
+,robust,,adjective,,,,"Lm9k, Of5k"
+,rotten,,adjective,,,,Lm6k
+,rude,,adjective,,,,"Lm3k, Of3k"
+,rugged,,adjective,,,,Lm9k
+,rusty,,adjective,,,,Lm9k
+,ruthless,,adjective,,,,Lm9k
+,salty,,adjective,,,,Lm6k
+,sane,,adjective,,,,Lm9k
+,sarcastic,,adjective,,,,Lm9k
+,satisfactory,,adjective,,,,Lm6k
+,satisfying,,adjective,,,,Lm6k
+,savage,,adjective,,,,Lm9k
+,scarce,,adjective,,,,Lm6k
+,scarlet,,adjective,,,,Lm9k
+,scary,,adjective,,,,"Lm3k, Of3k"
+,second-hand,,adjective,,,,Lm6k
+,secular,,adjective,,,,"Lm9k, Of5k"
+,segregated,,adjective,,,,Lm9k
+,selective,,adjective,,,,"Lm9k, Of5k"
+,selfish,,adjective,,,,Lm6k
+,semantic,,adjective,,,,Lm9k
+,sensational,,adjective,,,,Lm9k
+,sensible,,adjective,,,,"Lm6k, Of3k"
+,sentimental,,adjective,,,,Lm9k
+,sexy,,adjective,,,,"Lm9k, Of5k"
+,shabby,,adjective,,,,Lm9k
+,shaky,,adjective,,,,Lm9k
+,shallow,,adjective,,,,"Lm3k, Of3k"
+,sheer,,adjective,,,,"Lm6k, Of5k"
+,shiny,,adjective,,,,"Lm6k, Of3k"
+,shocking,,adjective,,,,"Lm3k, Of5k"
+,short-lived,,adjective,,,,Lm9k
+,short-term,,adjective,,,,"Lm6k, Of5k"
+,shrewd,,adjective,,,,Lm9k
+,simplistic,,adjective,,,,Lm9k
+,simulated,,adjective,,,,Lm9k
+,simultaneous,,adjective,,,,Lm9k
+,sincere,,adjective,,,,"Lm9k, Of3k"
+,singular,,"adjective, noun",,,,Lm3k
+,sinister,,adjective,,,,Lm9k
+,situated,,adjective,,,,"Lm6k, Of5k"
+,skeptical,,adjective,,,,"Lm9k, Of5k"
+,skilful,,adjective,,,,Lm3k
+,skinny,,adjective,,,,Lm9k
+,sleepy,,adjective,,,,Lm3k
+,slender,,adjective,,,,Lm9k
+,slim,,adjective,,,,Lm6k
+,slippery,,adjective,,,,Lm6k
+,sneaky,,adjective,,,,Lm9k
+,snowy,,adjective,,,,Lm3k
+,so-called,,adjective,,,,"Lm6k, Of5k"
+,so-so,,"adjective, adverb",,,,Lm6k
+,sober,,adjective,,,,Lm9k
+,socialist,,adjective,,,,"Lm9k, Of5k"
+,sold out,,adjective,,,,Lm6k
+,solemn,,adjective,,,,Lm9k
+,solitary,,adjective,,,,Lm9k
+,soppy,,adjective,,,,Lm9k
+,sore,,adjective,,,,Lm3k
+,sour,,adjective,,,,Lm3k
+,sovereign,,"adjective, noun",,,,Lm9k
+,spacious,,adjective,,,,Lm6k
+,specialized,,adjective,,,,"Lm9k, Of5k"
+,spicy,,adjective,,,,"Lm3k, Of3k"
+,splendid,,adjective,,,,Lm6k
+,spontaneous,,adjective,,,,Lm9k
+,stale,,adjective,,,,Lm6k
+,stark,,adjective,,,,Of5k
+,static,,adjective,,,,Lm9k
+,stationary,,adjective,,,,Lm9k
+,statistical,,adjective,,,,"Lm6k, Of5k"
+,statutory,,adjective,,,,Lm9k
+,steep,,adjective,,,,"Lm6k, Of3k"
+,stern,,adjective,,,,Lm9k
+,sticky,,adjective,,,,"Lm6k, Of3k"
+,stiff,,adjective,,,,"Lm6k, Of3k"
+,stimulating,,adjective,,,,Lm9k
+,stormy,,adjective,,,,Lm3k
+,straightforward,,adjective,,,,"Lm6k, Of5k"
+,stray,,"adjective, verb",,,,Lm9k
+,stressful,,adjective,,,,Lm9k
+,striped,,adjective,,,,Lm6k
+,structural,,adjective,,,,"Lm9k, Of5k"
+,stubborn,,adjective,,,,Lm6k
+,stuffed,,adjective,,,,Lm9k
+,stunned,,adjective,,,,Lm9k
+,stunning,,adjective,,,,"Lm9k, Of5k"
+,sturdy,,adjective,,,,Lm9k
+,stylish,,adjective,,,,Lm9k
+,subjective,,adjective,,,,Lm9k
+,sublime,,adjective,,,,Lm9k
+,subordinate,,"adjective, noun",,,,Lm9k
+,subsidiary,,"adjective, noun",,,,Lm9k
+,substantive,,adjective,,,,Lm9k
+,subtle,,adjective,,,,"Lm6k, Of5k"
+,suburban,,adjective,,,,Of5k
+,successive,,adjective,,,,"Lm9k, Of5k"
+,superb,,adjective,,,,"Lm6k, Of5k"
+,superficial,,adjective,,,,Lm9k
+,superstitious,,adjective,,,,Lm9k
+,supplementary,,adjective,,,,Lm9k
+,supportive,,adjective,,,,"Lm9k, Of5k"
+,supreme,,adjective,,,,"Lm9k, Of5k"
+,surgical,,adjective,,,,"Lm9k, Of5k"
+,surplus,,"adjective, noun",,,,Lm9k
+,susceptible,,adjective,,,,Lm9k
+,sustainable,,adjective,,,,"Lm9k, Of5k"
+,sweeping,,adjective,,,,Lm9k
+,symbolic,,adjective,,,,"Lm9k, Of5k"
+,symmetrical,,adjective,,,,Lm9k
+,sympathetic,,adjective,,,,"Lm6k, Of5k"
+,synonymous,,adjective,,,,Lm9k
+,synthetic,,adjective,,,,Lm9k
+,systematic,,adjective,,,,"Lm9k, Of5k"
+,tactical,,adjective,,,,"Lm9k, Of5k"
+,talkative,,adjective,,,,Lm6k
+,tangible,,adjective,,,,Lm9k
+,tasty,,adjective,,,,Lm6k
+,technological,,adjective,,,,"Lm6k, Of5k"
+,tedious,,adjective,,,,Lm9k
+,teen,,"adjective, noun",,,,Of5k
+,tempting,,adjective,,,,Lm6k
+,tender,,adjective,,,,"Lm9k, Of5k"
+,tentative,,adjective,,,,Lm9k
+,tenth,,adjective,,,,Lm3k
+,terrific,,adjective,,,,"Lm6k, Of5k"
+,terrified,,adjective,,,,Lm6k
+,terrifying,,adjective,,,,Lm6k
+,territorial,,adjective,,,,Lm9k
+,theatrical,,adjective,,,,"Lm9k, Of5k"
+,theoretical,,adjective,,,,"Lm6k, Of5k"
+,therapeutic,,adjective,,,,Lm9k
+,thirsty,,adjective,,,,"Lm3k, Of3k"
+,thorough,,adjective,,,,"Lm6k, Of5k"
+,thought-provoking,,adjective,,,,Of5k
+,thoughtful,,adjective,,,,"Lm9k, Of5k"
+,thoughtless,,adjective,,,,Lm9k
+,three-dimensional,,adjective,,,,Lm9k
+,thrilled,,adjective,,,,"Lm6k, Of5k"
+,thrilling,,adjective,,,,Lm6k
+,tidy,,"adjective, verb",,,,Lm3k
+,time-consuming,,adjective,,,,Lm9k
+,timeless,,adjective,,,,Lm9k
+,timely,,adjective,,,,"Lm9k, Of5k"
+,tiresome,,adjective,,,,Lm9k
+,tiring,,adjective,,,,Lm3k
+,titled,,adjective,,,,Lm9k
+,token,,"adjective, noun",,,,Lm9k
+,tolerant,,adjective,,,,Lm6k
+,transitional,,adjective,,,,Lm9k
+,transparent,,adjective,,,,"Lm6k, Of5k"
+,traumatic,,adjective,,,,Lm9k
+,triangular,,adjective,,,,Lm9k
+,tricky,,adjective,,,,Lm6k
+,triumphant,,adjective,,,,Lm9k
+,trivial,,adjective,,,,Lm6k
+,troubled,,adjective,,,,"Lm9k, Of5k"
+,troublesome,,adjective,,,,Lm9k
+,trustworthy,,adjective,,,,Lm9k
+,turbulent,,adjective,,,,Lm9k
+,twisted,,adjective,,,,Lm6k
+,two-dimensional,,adjective,,,,Lm9k
+,ubiquitous,,adjective,,,,Lm9k
+,unacceptable,,adjective,,,,"Lm6k, Of5k"
+,unaffected,,adjective,,,,Lm9k
+,unambiguous,,adjective,,,,Lm9k
+,unanimous,,adjective,,,,Lm9k
+,unauthorized,,adjective,,,,Lm9k
+,unavailable,,adjective,,,,Lm9k
+,unavoidable,,adjective,,,,Lm9k
+,unaware,,adjective,,,,Lm6k
+,unbelievable,,adjective,,,,Lm9k
+,uncertain,,adjective,,,,Lm6k
+,unchanging,,adjective,,,,Lm6k
+,uncommon,,adjective,,,,Lm9k
+,unconditional,,adjective,,,,Lm9k
+,unconstitutional,,adjective,,,,"Lm9k, Of5k"
+,underlying,,adjective,,,,"Lm6k, Of5k"
+,understandable,,adjective,,,,Lm9k
+,underwater,,adjective,,,,Lm6k
+,underway,,adjective,,,,Lm9k
+,undesirable,,adjective,,,,Lm9k
+,undone,,adjective,,,,Lm6k
+,uneasy,,adjective,,,,Lm9k
+,unemployed,,adjective,,,,"Lm3k, Of3k"
+,unequal,,adjective,,,,Lm9k
+,uneven,,adjective,,,,Lm9k
+,unfair,,adjective,,,,"Lm3k, Of3k"
+,unfaithful,,adjective,,,,Lm9k
+,unfamiliar,,adjective,,,,Lm9k
+,unfashionable,,adjective,,,,Lm6k
+,unfinished,,adjective,,,,Lm6k
+,unfortunate,,adjective,,,,"Lm6k, Of5k"
+,unfounded,,adjective,,,,Lm9k
+,unfriendly,,adjective,,,,Lm6k
+,unhealthy,,adjective,,,,Lm6k
+,unhurt,,adjective,,,,Lm6k
+,unilateral,,adjective,,,,Lm9k
+,united,,adjective,,,,"Lm6k, Of3k"
+,unjust,,adjective,,,,Lm9k
+,unkind,,adjective,,,,Lm6k
+,unlawful,,adjective,,,,Lm9k
+,unlimited,,adjective,,,,Lm6k
+,unmarried,,adjective,,,,Lm9k
+,unmistakable,,adjective,,,,Lm9k
+,unnatural,,adjective,,,,Lm9k
+,unofficial,,adjective,,,,Lm9k
+,unorthodox,,adjective,,,,Lm9k
+,unpaid,,adjective,,,,Lm9k
+,unpleasant,,adjective,,,,"Lm6k, Of3k"
+,unpopular,,adjective,,,,Lm6k
+,unprecedented,,adjective,,,,"Lm9k, Of5k"
+,unpredictable,,adjective,,,,Lm9k
+,unreal,,adjective,,,,Lm9k
+,unrealistic,,adjective,,,,Lm9k
+,unreasonable,,adjective,,,,Lm6k
+,unrelated,,adjective,,,,Lm9k
+,unreliable,,adjective,,,,Lm6k
+,unsafe,,adjective,,,,Lm9k
+,unsatisfactory,,adjective,,,,Lm9k
+,unscrupulous,,adjective,,,,Lm9k
+,unseen,,adjective,,,,Lm9k
+,unskilled,,adjective,,,,Lm9k
+,unspecified,,adjective,,,,Lm9k
+,unspoiled,,adjective,,,,Lm9k
+,unstable,,adjective,,,,Lm9k
+,unsuccessful,,adjective,,,,Lm6k
+,unsuitable,,adjective,,,,Lm9k
+,unsure,,adjective,,,,Lm9k
+,untouched,,adjective,,,,Lm9k
+,untrained,,adjective,,,,Lm9k
+,unused,,adjective,,,,Lm9k
+,unwanted,,adjective,,,,Lm9k
+,unwell,,adjective,,,,Lm9k
+,unwilling,,adjective,,,,Lm6k
+,unwise,,adjective,,,,Lm9k
+,up-to-date,,adjective,,,,Lm6k
+,upright,,"adjective, adverb",,,,Lm9k
+,upstairs,,"adjective, adverb",,,,Of3k
+,upward,,"adjective, adverb",,,,Lm9k
+,user-friendly,,adjective,,,,Lm9k
+,utter,,"adjective, verb",,,,Lm9k
+,vacant,,adjective,,,,Lm6k
+,vague,,adjective,,,,"Lm6k, Of5k"
+,vain,,adjective,,,,Lm9k
+,vanilla,,"adjective, noun",,,,Lm6k
+,variable,,"adjective, noun",,,,"Lm6k, Of5k"
+,varied,,adjective,,,,"Lm6k, Of5k"
+,verbal,,adjective,,,,"Lm6k, Of5k"
+,versatile,,adjective,,,,Lm9k
+,vertical,,adjective,,,,"Lm6k, Of5k"
+,viable,,adjective,,,,"Lm9k, Of5k"
+,vibrant,,adjective,,,,"Lm9k, Of5k"
+,vicious,,adjective,,,,"Lm6k, Of5k"
+,victorious,,adjective,,,,Lm9k
+,vigorous,,adjective,,,,Lm9k
+,vintage,,adjective,,,,Lm9k
+,viral,,adjective,,,,Lm9k
+,vivid,,adjective,,,,Lm6k
+,vocational,,adjective,,,,Lm9k
+,void,,"adjective, noun",,,,Lm9k
+,volatile,,adjective,,,,Lm9k
+,voluntary,,adjective,,,,"Lm6k, Of5k"
+,vulgar,,adjective,,,,Lm9k
+,wary,,adjective,,,,Lm9k
+,wasteful,,adjective,,,,Lm9k
+,weary,,adjective,,,,Lm9k
+,well-established,,adjective,,,,Lm9k
+,well-known,,adjective,,,,Lm6k
+,wholesale,,"adjective, noun",,,,Lm9k
+,wicked,,adjective,,,,Lm6k
+,wide-ranging,,adjective,,,,Lm9k
+,windy,,adjective,,,,Lm3k
+,witty,,adjective,,,,Lm9k
+,world-class,,adjective,,,,Lm9k
+,worrying,,adjective,,,,Lm6k
+,worthless,,adjective,,,,Lm9k
+,worthwhile,,adjective,,,,"Lm6k, Of5k"
+,would-be,,adjective,,,,Lm9k
+,yearly,,adjective,,,,Lm9k
+,youthful,,adjective,,,,Lm9k
+,yummy,,adjective,,,,Lm6k

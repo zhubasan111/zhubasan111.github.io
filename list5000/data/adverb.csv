@@ -1,262 +1,476 @@
-rank,word,definition,part_of_speech,origin,level,example
-22,not,reversing what follows,adverb,,A1,I do not agree.
-37,there,in that place,adverb,,A1,There is a problem.
-42,so,to that degree; therefore,"adverb, conjunction",,A1,It was so cold last night.
-46,no,none at all,"determiner, adverb",,A1,There is no milk left.
-48,when,at the time that,"conjunction, adverb",,A1,When did you arrive?
-51,more,a greater amount,"determiner, adverb",,A1,I need more time.
-52,up,toward a higher place,"adverb, preposition",,A1,He stood up slowly.
-53,out,away from the inside,adverb,,A1,She went out an hour ago.
-62,first,coming before all others,"adjective, adverb",,A1,This is my first visit.
-63,just,only; or a moment ago,adverb,,A1,He has just arrived.
-66,now,at the present moment,adverb,,A1,We must go now.
-68,also,in addition,adverb,,A1,She also speaks French.
-69,over,"above, or across the top of","preposition, adverb",,A1,The bridge goes over the river.
-74,only,and nothing else,"adverb, adjective",,A1,Only one seat was free.
-76,well,in a good way,adverb,,A1,She sings very well.
-79,where,in which place,"adverb, conjunction",,A1,Where do you live?
-80,then,at that time; next,adverb,,A1,"We had lunch, then we left."
-83,how,in what way,adverb,,A1,How are you today?
-90,back,toward the rear; or the rear of the body,"adverb, noun",,A1,He came back late.
-94,right,correct; or the side opposite left,"adjective, adverb",,A1,That is the right answer.
-95,most,the greatest amount,"determiner, adverb",,A1,Most of them agreed.
-96,very,to a high degree,adverb,,A1,It is very hot today.
-100,even,surprisingly including,adverb,,A1,Even the children helped.
-110,much,a large amount,"determiner, adverb",,A1,There is not much time.
-114,down,toward a lower place,"adverb, preposition",,A1,"Sit down, please."
-115,last,final; or most recent,"adjective, adverb",,A1,This is the last train.
-117,still,up to now; or without moving,adverb,,A1,She is still waiting.
-119,here,in this place,adverb,,A1,Come here a moment.
-127,around,on every side of; approximately,"preposition, adverb",,A1,We walked around the lake.
-130,off,"away, or no longer attached","adverb, preposition",,A1,Turn the light off.
-131,home,the place where you live,"noun, adverb",,A1,I want to go home.
-139,never,at no time,adverb,,A1,She never eats meat.
-145,too,more than is wanted; as well,adverb,,A1,This coffee is too hot.
-166,again,one more time,adverb,,A1,"Say that again, please."
-168,why,for what reason,adverb,,A1,Why are you laughing?
-169,next,coming immediately after,"adjective, adverb",,A1,The next bus is at six.
-170,later,at a time after this,adverb,,A1,I will call you later.
-182,always,at all times,adverb,,A1,He is always early.
-183,really,"truly, or very",adverb,,A1,It was really cold.
-187,away,to or at a distance,adverb,,A1,She moved away last year.
-201,however,nevertheless; in whatever way,adverb,,B1,"It rained; however, we went out."
-209,today,on this day,"adverb, noun",,A1,Today is my birthday.
-211,once,on one occasion; formerly,adverb,,A2,"I met her once, years ago."
-217,together,with each other,adverb,,A1,We travelled together.
-235,early,near the start of a period,"adjective, adverb",,A1,We left early.
-240,ever,at any time,adverb,,A2,Have you ever been to Greece?
-241,enough,as much as is needed,"determiner, adverb",,A1,We have enough chairs.
-244,already,"by this time, sooner than expected",adverb,,A1,They have already left.
-262,late,after the expected time,"adjective, adverb",,A1,"Sorry, I am late."
-266,often,many times,adverb,,A1,We often eat outside.
-271,yet,up to now; nevertheless,adverb,,A2,She has not arrived yet.
-276,far,a long distance off,adverb,,A1,Is the station far?
-286,according,as stated by,adverb,,B1,"According to the map, we turn left."
-292,less,a smaller amount,"determiner, adverb",,A2,I have less time this week.
-293,least,the smallest amount,adverb,,A2,It costs at least twenty euros.
-309,almost,very nearly,adverb,,A1,It is almost eight o'clock.
-337,actually,in reality,adverb,,A2,It is actually quite simple.
-345,soon,in a short while,adverb,,A1,We will be home soon.
-350,hard,firm to the touch; difficult,"adjective, adverb",,A1,The exam was hard.
-371,outside,beyond the walls or limits,"adverb, preposition",,A1,The children are playing outside.
-386,further,to a greater distance or extent,"adverb, adjective",,B1,The village is further up the hill.
-388,sometimes,"now and then, but not always",adverb,,A1,Sometimes I walk to work.
-394,rather,somewhat; in preference,adverb,,B1,It is rather cold today.
-424,instead,in place of the other,adverb,,A2,Take the bus instead.
-425,finally,at last,adverb,,A2,The bus finally arrived.
-435,probably,most likely,adverb,,A2,She is probably at work.
-441,inside,within the walls or limits,"preposition, adverb",,A1,The keys are inside the bag.
-460,especially,more than in other cases,adverb,,B1,"It is cold, especially at night."
-472,longer,for a greater time,"adverb, adjective",long,A2,I cannot wait any longer.
-475,ago,"in the past, counting back from now",adverb,,A1,We moved here two years ago.
-479,quite,"fairly, or completely",adverb,,A2,The room is quite small.
-518,alone,with nobody else,"adjective, adverb",,A2,She lives alone.
-526,else,"besides, or instead",adverb,,A1,Would you like anything else?
-529,usually,on most occasions,adverb,,A1,I usually walk to work.
-550,earlier,before the time mentioned,adverb,early,A2,I called you earlier.
-589,forward,toward the front,adverb,,B1,Move forward a little.
-614,quickly,at speed,adverb,,A1,She walked quickly away.
-653,perhaps,"possibly, though not certainly",adverb,,A2,Perhaps she missed the train.
-665,likely,probable,"adjective, adverb",,B1,Rain is likely tonight.
-666,exactly,"precisely, with no difference",adverb,,A2,That is exactly what I meant.
-682,please,used to make a polite request,adverb,,A1,Please sit down.
-687,nearly,almost,adverb,,A2,It is nearly midnight.
-711,ahead,"in front, or further on",adverb,,B1,The road ahead was closed.
-743,completely,entirely,adverb,,B1,The road was completely blocked.
-768,maybe,it could be so,adverb,,A1,Maybe she is still asleep.
-774,recently,not long ago,adverb,,B1,She moved here recently.
-780,simply,in a plain way; merely,adverb,,B1,It is simply too expensive.
-809,immediately,at once,adverb,,B1,Call me immediately.
-820,fast,moving at speed,"adjective, adverb",,A1,The train is very fast.
-851,eventually,in the end,adverb,,B1,Eventually the rain stopped.
-874,pretty,fairly; or pleasant to look at,"adverb, adjective",,A2,The garden is pretty.
-926,straight,going without a bend,"adjective, adverb",,A2,Go straight on.
-946,directly,in a straight line; without anything between,adverb,,B1,Call the office directly.
-987,particularly,more than usually,adverb,,B1,It was particularly cold.
-1002,therefore,for that reason; as a result,adverb,,B1,"It was late, therefore we took a taxi."
-1031,currently,at the present time,adverb,,B1,She is currently living in Rome.
-1045,previously,at an earlier time,adverb,,B1,She previously worked in a bank.
-1097,certainly,without any doubt,adverb,,A2,I will certainly be there.
-1108,thus,as a result; in this way,adverb,,C1,He was ill and thus unable to come.
-1127,extra,more than usual or needed,"adjective, adverb",,A2,Can I have an extra blanket?
-1129,online,on the internet,"adjective, adverb",,A2,I bought the tickets online.
-1158,mostly,mainly; for the greater part,adverb,,B1,The guests were mostly students.
-1162,easily,without difficulty,adverb,,A2,She won the race easily.
-1202,highly,very much; to a great degree,adverb,,B2,She is a highly skilled nurse.
-1215,otherwise,if not; or in a different way,adverb,,B2,"Hurry, otherwise we will be late."
-1222,fully,"completely, in every way",adverb,,B2,The hotel is fully booked.
-1266,daily,happening every day,"adjective, adverb",,B1,She reads the daily newspaper.
-1273,twice,two times,adverb,,A2,I have been there twice.
-1279,clearly,in a way that is easy to see or hear,adverb,,B1,Please speak clearly.
-1311,indeed,truly; used to stress something,adverb,,B2,It was indeed a great day.
-1319,apart,separated by a distance,adverb,,B2,The two towns are ten miles apart.
-1335,approximately,close to an exact number; about,adverb,,B1,The trip takes approximately two hours.
-1336,extremely,to the greatest possible degree,adverb,,B1,It is extremely cold today.
-1407,generally,usually; in most cases,adverb,,B1,I generally get up at seven.
-1431,possibly,perhaps; maybe,adverb,,B1,It is possibly the best film of the year.
-1447,closer,comparative of close,"adjective, adverb",close,B1,Come a little closer.
-1486,absolutely,totally; used to agree strongly,adverb,,B1,You are absolutely right.
-1517,seriously,badly; or in a way that is not joking,adverb,,B1,He was seriously injured in the crash.
-1558,faster,at greater speed than before,"adverb, adjective",fast,A2,Can you walk a bit faster?
-1623,apparently,according to what you have heard,adverb,,B1,"Apparently, the shop is closed today."
-1637,tomorrow,on the day after today,"adverb, noun",,A1,See you tomorrow morning.
-1646,truly,really and sincerely,adverb,,B2,I am truly sorry.
-1652,anywhere,in or to any place at all,adverb,,A2,You can sit anywhere you like.
-1708,entirely,"completely, in every way",adverb,,B2,I entirely agree with you.
-1714,tonight,this evening or this night,"adverb, noun",,A1,What are you doing tonight?
-1751,obviously,in a way that is clear to everyone,adverb,,B1,"Obviously, we cannot go out in this rain."
-1771,totally,"completely, absolutely",adverb,,B1,I totally agree with you.
-1797,slightly,a little; not much,adverb,,B1,I feel slightly better today.
-1801,forever,for all time,adverb,,B1,I will love you forever.
-1816,originally,"at first, before any changes",adverb,,B2,He is originally from Spain.
-1820,definitely,"certainly, without any doubt",adverb,,B1,I will definitely be there.
-1834,overall,including everything; in general,"adjective, adverb",,B2,The overall cost was lower than expected.
-1847,anyway,despite that; in any case,adverb,,A2,"It was raining, but we went anyway."
-1875,suddenly,quickly and without warning,adverb,,A2,Suddenly the lights went out.
-1880,nearby,not far away,"adjective, adverb",,B1,We stayed at a nearby hotel.
-1899,slowly,at a low speed,adverb,,A1,Please speak slowly and clearly.
-1914,somewhere,in or to a place not named,adverb,,A2,I left my keys somewhere.
-1924,heavily,"a lot, or with great force",adverb,,B2,It rained heavily all night.
-1931,shortly,soon; in a little while,adverb,,B2,The train will arrive shortly.
-1936,unfortunately,sadly; used when giving bad news,adverb,,A2,"Unfortunately, the shop was closed."
-1946,officially,in a formal way approved by those in charge,adverb,,B2,The bridge was officially opened today.
-1983,besides,in addition to; also,"preposition, adverb",,B2,"Besides English, she speaks French."
-1984,normally,usually; in the ordinary way,adverb,,B1,I normally get up at seven.
-2048,ultimately,"in the end, after everything",adverb,,B2,"Ultimately, the choice is yours."
-2057,typically,"usually, in most cases",adverb,,B2,The trip typically takes two hours.
-2063,specifically,for one particular purpose and no other,adverb,,B2,The course is specifically for beginners.
-2173,downtown,to or in the main business area of a city,"adverb, noun",,B1,We drove downtown for dinner.
-2200,deeply,"very much, to a great degree",adverb,,B2,I am deeply sorry.
-2201,properly,in the correct way,adverb,,B1,Make sure the door is closed properly.
-2211,aside,"to one side, out of the way",adverb,,B2,She put her book aside.
-2222,anymore,"any longer, now",adverb,,B1,She does not live here anymore.
-2244,closely,with great care and attention,adverb,,B2,Watch the teacher closely.
-2277,relatively,"fairly, when compared with others",adverb,,B2,The test was relatively easy.
-2283,everywhere,in or to all places,adverb,,A2,I looked everywhere for my keys.
-2294,personally,"speaking for yourself, in your own opinion",adverb,,B1,"Personally, I prefer tea."
-2322,literally,"exactly, or used to stress that something is true",adverb,,B2,There were literally thousands of people.
-2352,initially,"at the start, at first",adverb,,B2,"Initially, I did not like him."
-2375,mainly,"mostly, more than anything else",adverb,,B1,The workers are mainly young.
-2408,yesterday,on the day before today,adverb,,A1,I saw her yesterday.
-2444,perfectly,in a way that could not be better,adverb,,B1,The dress fits perfectly.
-2474,naturally,"as you would expect, of course",adverb,,B1,"Naturally, I was very pleased."
-2537,somewhat,to a certain degree; a little,adverb,,B2,The film was somewhat boring.
-2560,basically,in the most important respects; simply put,adverb,,B1,"Basically, we need more money."
-2562,necessarily,in every case; as an unavoidable result,adverb,,B1,Expensive is not necessarily better.
-2589,carefully,"with great attention, to avoid mistakes or harm",adverb,,A2,Drive carefully in the rain.
-2590,largely,mostly; to a great extent,adverb,,B2,The project was largely successful.
-2610,elsewhere,in or to some other place,adverb,,B1,Let us eat elsewhere tonight.
-2621,alongside,"next to, or together with","preposition, adverb",,B2,He worked alongside his father.
-2687,frequently,often; many times,adverb,,B1,He frequently travels for work.
-2716,increasingly,more and more as time passes,adverb,,B2,It is getting increasingly cold.
-2760,worldwide,across every country on earth,"adjective, adverb",,B2,The song was a worldwide hit.
-2805,solo,"done alone, without anyone else; or a piece for one performer","adjective, adverb, noun",,B2,She sailed solo around the world.
-2806,merely,only; nothing more than,adverb,,B2,It was merely a mistake.
-2819,strongly,in a forceful or very sure way,adverb,,B1,I strongly agree with you.
-2825,underground,below the surface of the earth,"adjective, adverb, noun",,B1,The car park is underground.
-2833,hardly,almost not at all,adverb,,B1,I can hardly hear you.
-2839,barely,only just; by the smallest amount,adverb,,B2,I could barely see the road.
-2841,fairly,quite; or in a just and honest way,adverb,,B1,The test was fairly easy.
-2844,regardless,without being affected by something,adverb,,B2,He carried on regardless.
-2875,constantly,all the time; again and again,adverb,,B2,He is constantly late.
-2896,rarely,not often; hardly ever,adverb,,B1,He rarely goes out.
-2898,roughly,approximately; not exactly,adverb,,B2,There were roughly fifty people.
-2901,rapidly,very quickly; at great speed,adverb,,B2,Prices rose rapidly last year.
-2923,somehow,in a way that is not known or clear,adverb,,B1,We will finish it somehow.
-2924,widely,by a lot of people or over a large area,adverb,,B2,English is widely spoken.
-2932,forth,forward or onward,adverb,,C1,He paced back and forth.
-2976,abroad,in or to a foreign country,adverb,,A2,She has lived abroad for years.
-3004,regularly,"often, at even intervals",adverb,,B1,She visits her parents regularly.
-3012,potentially,"possibly, though not yet so",adverb,,B2,This is potentially dangerous.
-3028,successfully,in a way that achieves the aim,adverb,,B1,The test was completed successfully.
-3046,essentially,in its most basic nature,adverb,,B2,The two plans are essentially the same.
-3050,pm,"after midday, when giving a time",adverb,,A2,The shop closes at 6 pm.
-3070,primarily,"mainly, above all",adverb,,B2,The course is primarily for beginners.
-3074,effectively,in a way that works well,adverb,,B2,She manages the team effectively.
-3109,afterwards,"later, at a following time",adverb,,B1,We had dinner and went home afterwards.
-3157,greatly,very much,adverb,,B2,Prices have greatly increased.
-3161,hence,for this reason,adverb,,C1,"The road was closed, hence the delay."
-3196,badly,poorly; or seriously,adverb,,A2,He was badly injured.
-3220,significantly,by a large or important amount,adverb,,B2,Prices rose significantly.
-3229,newly,"recently, not long ago",adverb,,B2,They are a newly married couple.
-3259,physically,in relation to the body,adverb,,B2,He is physically strong.
-3268,nevertheless,in spite of that,adverb,,B2,"It was raining; nevertheless, we went out."
-3276,nowhere,not in or to any place,adverb,,B1,There was nowhere to sit.
-3285,equally,in the same amount or way,adverb,,B1,Divide the cake equally.
-3325,occasionally,sometimes but not often,adverb,,B1,We occasionally eat out.
-3396,surely,used to show you think something must be true,adverb,,B1,Surely you don't believe him?
-3479,safely,without harm or danger,adverb,,B1,They arrived safely.
-3501,publicly,"openly, where everyone can see or hear",adverb,,B2,The minister apologised publicly yesterday.
-3515,strictly,"completely, with no exceptions allowed",adverb,,B2,Smoking is strictly forbidden here.
-3520,differently,"in another way, not the same",adverb,,B1,She sees things differently now.
-3549,weekly,happening once every seven days,"adjective, adverb",,B1,We have a weekly meeting on Monday.
-3638,commonly,"often, by many people",adverb,,B2,This mistake is commonly made by students.
-3661,wherever,in any place at all,"conjunction, adverb",,B1,Sit wherever you like.
-3677,gradually,"slowly, a little at a time",adverb,,B2,The weather gradually improved.
-3681,repeatedly,"many times, again and again",adverb,,B2,He was warned repeatedly but did not listen.
-3690,monthly,happening once in each of the twelve parts of the year,"adjective, adverb",,B1,We pay the rent monthly.
-3730,precisely,"exactly, at that very point",adverb,,B2,The train left at precisely nine o'clock.
-3735,partly,to some degree but not completely,adverb,,B2,The accident was partly my fault.
-3748,aboard,"on or into a ship, plane, train or bus","adverb, preposition",,B2,All passengers are now aboard the ship.
-3772,legally,according to the law,adverb,,B2,You are legally required to wear a seatbelt.
-3795,virtually,almost completely,adverb,,B2,The town was virtually empty.
-3811,incredibly,"extremely, to a surprising degree",adverb,,B1,The film was incredibly boring.
-3853,overseas,in or to a foreign country across the sea,"adverb, adjective",,B2,She has worked overseas for years.
-3871,fucking,a very rude word used to add force,"adjective, adverb",,C2,Shut the fucking door!
-3957,overnight,for or during the whole night,"adverb, adjective",,B2,We stayed overnight in a hotel.
-4014,technically,according to the strict facts or rules,adverb,,B2,"Technically, the shop is still open."
-4024,allegedly,according to claims not yet proved,adverb,,C1,He allegedly stole the money.
-4032,sometime,at a point in time not yet fixed,adverb,,B1,Let us meet sometime next week.
-4054,automatically,"by itself, without a person controlling it",adverb,,B1,The doors open automatically.
-4122,sooner,comparative of soon,adverb,soon,B1,I wish you had told me sooner.
-4161,similarly,in almost the same way,adverb,,B2,The two boys were similarly dressed.
-4189,alike,in the same way; very similar,"adverb, adjective",,B2,The twins look alike.
-4219,honestly,"truthfully, without lying",adverb,,B1,"Honestly, I did not know."
-4240,practically,almost; very nearly,adverb,,B2,The bottle is practically empty.
-4297,correctly,"in the right way, without mistakes",adverb,,A2,Did I spell your name correctly?
-4314,formerly,"in the past, but not now",adverb,,C1,The hotel was formerly a castle.
-4353,underneath,directly below,"preposition, adverb",,B1,The cat is hiding underneath the bed.
-4361,briefly,"for a short time, or in few words",adverb,,B2,She spoke briefly to the press.
-4408,importantly,used to mark a point that matters greatly,adverb,,B2,"More importantly, nobody was hurt."
-4420,reportedly,according to what people say,adverb,,C1,The singer is reportedly very ill.
-4486,temporarily,for a limited time only,adverb,,B2,The shop is temporarily closed.
-4529,hopefully,it is wished that,adverb,,B1,Hopefully the rain will stop soon.
-4590,quietly,making very little noise,adverb,,A2,She closed the door quietly.
-4612,subsequently,after that,adverb,,C1,He was subsequently arrested.
-4652,freely,without limits or control,adverb,,B2,You can speak freely here.
-4681,accidentally,"by chance, without meaning to",adverb,,B1,I accidentally deleted the file.
-4695,historically,in the past; or in terms of the past,adverb,,B2,"Historically, the city was a port."
-4713,altogether,in total; or completely,adverb,,B2,There were ten of us altogether.
-4736,partially,not completely,adverb,,C1,The road is partially closed.
-4768,deliberately,on purpose,adverb,,B2,He broke the window deliberately.
-4774,formally,"officially, or in a correct, serious way",adverb,,B2,He was formally charged with murder.
-4815,nonetheless,in spite of that,adverb,,C1,"It was hard; nonetheless, we finished."
-4818,severely,very badly or seriously,adverb,,B2,The building was severely damaged.
-4823,poorly,badly,adverb,,B2,The room was poorly lit.
-4831,simultaneously,at the same time,adverb,,C1,They both spoke simultaneously.
-4881,sexually,in a way connected with sex,adverb,,B2,The disease is sexually transmitted.
-4882,seemingly,in a way that appears true,adverb,,C1,He was seemingly unaware of the danger.
-4893,likewise,in the same way; also,adverb,,C1,Watch him and do likewise.
-4894,exclusively,"only, and for no one or nothing else",adverb,,C1,The offer is exclusively for members.
-4930,traditionally,according to long-held custom,adverb,,B2,"Traditionally, the bride wears white."
-4972,solely,"only, and involving nothing or nobody else",adverb,,C1,He is solely responsible for the error.
+rank,word,definition,part_of_speech,origin,level,example,labels
+22,not,reversing what follows,adverb,,A1,I do not agree.,"Lm3k, Of3k"
+37,there,in that place,adverb,,A1,There is a problem.,"Lm3k, Lm6k, Of3k"
+42,so,to that degree; therefore,"adverb, conjunction",,A1,It was so cold last night.,"Lm3k, Of3k"
+46,no,none at all,"determiner, adverb",,A1,There is no milk left.,"Lm3k, Of3k"
+48,when,at the time that,"conjunction, adverb",,A1,When did you arrive?,"Lm3k, Of3k"
+51,more,a greater amount,"determiner, adverb",,A1,I need more time.,"Lm3k, Of3k"
+52,up,toward a higher place,"adverb, preposition",,A1,He stood up slowly.,"Lm3k, Of3k"
+53,out,away from the inside,adverb,,A1,She went out an hour ago.,"Lm3k, Of3k"
+62,first,coming before all others,"adjective, adverb",,A1,This is my first visit.,"Lm3k, Of3k"
+63,just,only; or a moment ago,adverb,,A1,He has just arrived.,"Lm3k, Lm6k, Of3k, Of5k"
+66,now,at the present moment,adverb,,A1,We must go now.,"Lm3k, Of3k"
+68,also,in addition,adverb,,A1,She also speaks French.,"Lm3k, Of3k"
+69,over,"above, or across the top of","preposition, adverb",,A1,The bridge goes over the river.,"Lm3k, Of3k"
+74,only,and nothing else,"adverb, adjective",,A1,Only one seat was free.,"Lm3k, Lm9k, Of3k"
+76,well,in a good way,adverb,,A1,She sings very well.,"Lm3k, Lm6k, Of3k, Of5k"
+79,where,in which place,"adverb, conjunction",,A1,Where do you live?,"Lm3k, Of3k"
+80,then,at that time; next,adverb,,A1,"We had lunch, then we left.","Lm3k, Of3k"
+83,how,in what way,adverb,,A1,How are you today?,"Lm3k, Of3k"
+90,back,toward the rear; or the rear of the body,"adverb, noun",,A1,He came back late.,"Lm3k, Of3k"
+94,right,correct; or the side opposite left,"adjective, adverb",,A1,That is the right answer.,"Lm3k, Of3k"
+95,most,the greatest amount,"determiner, adverb",,A1,Most of them agreed.,"Lm3k, Of3k"
+96,very,to a high degree,adverb,,A1,It is very hot today.,"Lm3k, Lm6k, Of3k"
+100,even,surprisingly including,adverb,,A1,Even the children helped.,"Lm3k, Lm6k, Lm9k, Of3k"
+110,much,a large amount,"determiner, adverb",,A1,There is not much time.,"Lm3k, Of3k"
+114,down,toward a lower place,"adverb, preposition",,A1,"Sit down, please.","Lm3k, Of3k"
+115,last,final; or most recent,"adjective, adverb",,A1,This is the last train.,"Lm3k, Of3k"
+117,still,up to now; or without moving,adverb,,A1,She is still waiting.,"Lm3k, Of3k"
+119,here,in this place,adverb,,A1,Come here a moment.,"Lm3k, Of3k"
+127,around,on every side of; approximately,"preposition, adverb",,A1,We walked around the lake.,"Lm3k, Of3k"
+130,off,"away, or no longer attached","adverb, preposition",,A1,Turn the light off.,"Lm3k, Of3k"
+131,home,the place where you live,"noun, adverb",,A1,I want to go home.,"Lm3k, Lm9k, Of3k"
+139,never,at no time,adverb,,A1,She never eats meat.,"Lm3k, Of3k"
+145,too,more than is wanted; as well,adverb,,A1,This coffee is too hot.,"Lm3k, Of3k"
+166,again,one more time,adverb,,A1,"Say that again, please.","Lm3k, Of3k"
+168,why,for what reason,adverb,,A1,Why are you laughing?,"Lm3k, Of3k"
+169,next,coming immediately after,"adjective, adverb",,A1,The next bus is at six.,"Lm3k, Of3k"
+170,later,at a time after this,adverb,,A1,I will call you later.,"Lm3k, Of3k"
+182,always,at all times,adverb,,A1,He is always early.,"Lm3k, Of3k"
+183,really,"truly, or very",adverb,,A1,It was really cold.,"Lm3k, Of3k"
+187,away,to or at a distance,adverb,,A1,She moved away last year.,"Lm3k, Of3k"
+201,however,nevertheless; in whatever way,adverb,,B1,"It rained; however, we went out.","Lm3k, Of3k"
+209,today,on this day,"adverb, noun",,A1,Today is my birthday.,"Lm3k, Of3k"
+211,once,on one occasion; formerly,adverb,,A2,"I met her once, years ago.","Lm3k, Of3k"
+217,together,with each other,adverb,,A1,We travelled together.,"Lm3k, Of3k"
+235,early,near the start of a period,"adjective, adverb",,A1,We left early.,"Lm3k, Of3k"
+240,ever,at any time,adverb,,A2,Have you ever been to Greece?,"Lm3k, Of3k"
+241,enough,as much as is needed,"determiner, adverb",,A1,We have enough chairs.,"Lm3k, Of3k"
+244,already,"by this time, sooner than expected",adverb,,A1,They have already left.,"Lm3k, Of3k"
+262,late,after the expected time,"adjective, adverb",,A1,"Sorry, I am late.","Lm3k, Of3k"
+266,often,many times,adverb,,A1,We often eat outside.,"Lm3k, Of3k"
+271,yet,up to now; nevertheless,adverb,,A2,She has not arrived yet.,"Lm3k, Of3k"
+276,far,a long distance off,adverb,,A1,Is the station far?,"Lm3k, Of3k"
+286,according,as stated by,adverb,,B1,"According to the map, we turn left.",
+292,less,a smaller amount,"determiner, adverb",,A2,I have less time this week.,"Lm3k, Of3k"
+293,least,the smallest amount,adverb,,A2,It costs at least twenty euros.,"Lm3k, Lm6k, Of3k"
+309,almost,very nearly,adverb,,A1,It is almost eight o'clock.,"Lm3k, Of3k"
+337,actually,in reality,adverb,,A2,It is actually quite simple.,"Lm3k, Of3k"
+345,soon,in a short while,adverb,,A1,We will be home soon.,"Lm3k, Of3k"
+350,hard,firm to the touch; difficult,"adjective, adverb",,A1,The exam was hard.,"Lm3k, Of3k"
+371,outside,beyond the walls or limits,"adverb, preposition",,A1,The children are playing outside.,"Lm3k, Of3k"
+386,further,to a greater distance or extent,"adverb, adjective",,B1,The village is further up the hill.,"Lm3k, Lm9k, Of3k"
+388,sometimes,"now and then, but not always",adverb,,A1,Sometimes I walk to work.,"Lm3k, Of3k"
+394,rather,somewhat; in preference,adverb,,B1,It is rather cold today.,"Lm3k, Of3k"
+424,instead,in place of the other,adverb,,A2,Take the bus instead.,"Lm3k, Of3k"
+425,finally,at last,adverb,,A2,The bus finally arrived.,"Lm3k, Of3k"
+435,probably,most likely,adverb,,A2,She is probably at work.,"Lm3k, Of3k"
+441,inside,within the walls or limits,"preposition, adverb",,A1,The keys are inside the bag.,"Lm3k, Of3k"
+460,especially,more than in other cases,adverb,,B1,"It is cold, especially at night.","Lm3k, Of3k"
+472,longer,for a greater time,"adverb, adjective",long,A2,I cannot wait any longer.,
+475,ago,"in the past, counting back from now",adverb,,A1,We moved here two years ago.,"Lm3k, Of3k"
+479,quite,"fairly, or completely",adverb,,A2,The room is quite small.,"Lm3k, Of3k"
+518,alone,with nobody else,"adjective, adverb",,A2,She lives alone.,"Lm3k, Of3k"
+526,else,"besides, or instead",adverb,,A1,Would you like anything else?,"Lm3k, Of3k"
+529,usually,on most occasions,adverb,,A1,I usually walk to work.,"Lm3k, Of3k"
+550,earlier,before the time mentioned,adverb,early,A2,I called you earlier.,
+589,forward,toward the front,adverb,,B1,Move forward a little.,"Lm3k, Lm6k, Lm9k, Of3k"
+614,quickly,at speed,adverb,,A1,She walked quickly away.,"Lm3k, Of3k"
+653,perhaps,"possibly, though not certainly",adverb,,A2,Perhaps she missed the train.,"Lm3k, Of3k"
+665,likely,probable,"adjective, adverb",,B1,Rain is likely tonight.,"Lm6k, Of3k"
+666,exactly,"precisely, with no difference",adverb,,A2,That is exactly what I meant.,"Lm3k, Of3k"
+682,please,used to make a polite request,adverb,,A1,Please sit down.,"Lm3k, Of3k"
+687,nearly,almost,adverb,,A2,It is nearly midnight.,"Lm3k, Of3k"
+711,ahead,"in front, or further on",adverb,,B1,The road ahead was closed.,"Lm3k, Of3k"
+743,completely,entirely,adverb,,B1,The road was completely blocked.,"Lm3k, Of3k"
+768,maybe,it could be so,adverb,,A1,Maybe she is still asleep.,"Lm3k, Of3k"
+774,recently,not long ago,adverb,,B1,She moved here recently.,"Lm3k, Of3k"
+780,simply,in a plain way; merely,adverb,,B1,It is simply too expensive.,"Lm3k, Of3k"
+809,immediately,at once,adverb,,B1,Call me immediately.,"Lm3k, Of3k"
+820,fast,moving at speed,"adjective, adverb",,A1,The train is very fast.,"Lm3k, Of3k"
+851,eventually,in the end,adverb,,B1,Eventually the rain stopped.,"Lm3k, Of3k"
+874,pretty,fairly; or pleasant to look at,"adverb, adjective",,A2,The garden is pretty.,"Lm3k, Of3k"
+926,straight,going without a bend,"adjective, adverb",,A2,Go straight on.,"Lm3k, Of3k"
+946,directly,in a straight line; without anything between,adverb,,B1,Call the office directly.,"Lm3k, Of3k"
+987,particularly,more than usually,adverb,,B1,It was particularly cold.,"Lm3k, Of3k"
+1002,therefore,for that reason; as a result,adverb,,B1,"It was late, therefore we took a taxi.","Lm3k, Of3k"
+1031,currently,at the present time,adverb,,B1,She is currently living in Rome.,"Lm3k, Of3k"
+1045,previously,at an earlier time,adverb,,B1,She previously worked in a bank.,"Lm3k, Of3k"
+1097,certainly,without any doubt,adverb,,A2,I will certainly be there.,"Lm3k, Of3k"
+1108,thus,as a result; in this way,adverb,,C1,He was ill and thus unable to come.,"Lm6k, Of3k"
+1127,extra,more than usual or needed,"adjective, adverb",,A2,Can I have an extra blanket?,"Lm6k, Of3k"
+1129,online,on the internet,"adjective, adverb",,A2,I bought the tickets online.,"Lm3k, Of3k"
+1158,mostly,mainly; for the greater part,adverb,,B1,The guests were mostly students.,"Lm3k, Of3k"
+1162,easily,without difficulty,adverb,,A2,She won the race easily.,"Lm3k, Of3k"
+1202,highly,very much; to a great degree,adverb,,B2,She is a highly skilled nurse.,"Lm3k, Of3k"
+1215,otherwise,if not; or in a different way,adverb,,B2,"Hurry, otherwise we will be late.","Lm3k, Of3k"
+1222,fully,"completely, in every way",adverb,,B2,The hotel is fully booked.,"Lm3k, Of3k"
+1266,daily,happening every day,"adjective, adverb",,B1,She reads the daily newspaper.,"Lm6k, Of3k"
+1273,twice,two times,adverb,,A2,I have been there twice.,"Lm3k, Of3k"
+1279,clearly,in a way that is easy to see or hear,adverb,,B1,Please speak clearly.,"Lm3k, Of3k"
+1311,indeed,truly; used to stress something,adverb,,B2,It was indeed a great day.,"Lm3k, Of3k"
+1319,apart,separated by a distance,adverb,,B2,The two towns are ten miles apart.,"Lm3k, Of3k"
+1335,approximately,close to an exact number; about,adverb,,B1,The trip takes approximately two hours.,"Lm6k, Of3k"
+1336,extremely,to the greatest possible degree,adverb,,B1,It is extremely cold today.,"Lm3k, Of3k"
+1407,generally,usually; in most cases,adverb,,B1,I generally get up at seven.,"Lm3k, Of3k"
+1431,possibly,perhaps; maybe,adverb,,B1,It is possibly the best film of the year.,"Lm3k, Of3k"
+1447,closer,comparative of close,"adjective, adverb",close,B1,Come a little closer.,
+1486,absolutely,totally; used to agree strongly,adverb,,B1,You are absolutely right.,"Lm3k, Of3k"
+1517,seriously,badly; or in a way that is not joking,adverb,,B1,He was seriously injured in the crash.,"Lm3k, Of3k"
+1558,faster,at greater speed than before,"adverb, adjective",fast,A2,Can you walk a bit faster?,
+1623,apparently,according to what you have heard,adverb,,B1,"Apparently, the shop is closed today.","Lm3k, Of3k"
+1637,tomorrow,on the day after today,"adverb, noun",,A1,See you tomorrow morning.,"Lm3k, Of3k"
+1646,truly,really and sincerely,adverb,,B2,I am truly sorry.,"Lm6k, Of3k"
+1652,anywhere,in or to any place at all,adverb,,A2,You can sit anywhere you like.,"Lm3k, Of3k"
+1708,entirely,"completely, in every way",adverb,,B2,I entirely agree with you.,"Lm3k, Of3k"
+1714,tonight,this evening or this night,"adverb, noun",,A1,What are you doing tonight?,"Lm3k, Of3k"
+1751,obviously,in a way that is clear to everyone,adverb,,B1,"Obviously, we cannot go out in this rain.","Lm3k, Of3k"
+1771,totally,"completely, absolutely",adverb,,B1,I totally agree with you.,"Lm3k, Of3k"
+1797,slightly,a little; not much,adverb,,B1,I feel slightly better today.,"Lm3k, Of3k"
+1801,forever,for all time,adverb,,B1,I will love you forever.,"Lm3k, Of3k"
+1816,originally,"at first, before any changes",adverb,,B2,He is originally from Spain.,"Lm3k, Of3k"
+1820,definitely,"certainly, without any doubt",adverb,,B1,I will definitely be there.,"Lm3k, Of3k"
+1834,overall,including everything; in general,"adjective, adverb",,B2,The overall cost was lower than expected.,"Lm6k, Of3k"
+1847,anyway,despite that; in any case,adverb,,A2,"It was raining, but we went anyway.","Lm3k, Of3k"
+1875,suddenly,quickly and without warning,adverb,,A2,Suddenly the lights went out.,"Lm3k, Of3k"
+1880,nearby,not far away,"adjective, adverb",,B1,We stayed at a nearby hotel.,"Lm3k, Of5k"
+1899,slowly,at a low speed,adverb,,A1,Please speak slowly and clearly.,"Lm3k, Of3k"
+1914,somewhere,in or to a place not named,adverb,,A2,I left my keys somewhere.,"Lm3k, Of3k"
+1924,heavily,"a lot, or with great force",adverb,,B2,It rained heavily all night.,"Lm6k, Of3k"
+1931,shortly,soon; in a little while,adverb,,B2,The train will arrive shortly.,"Lm3k, Of5k"
+1936,unfortunately,sadly; used when giving bad news,adverb,,A2,"Unfortunately, the shop was closed.","Lm3k, Of3k"
+1946,officially,in a formal way approved by those in charge,adverb,,B2,The bridge was officially opened today.,Lm6k
+1983,besides,in addition to; also,"preposition, adverb",,B2,"Besides English, she speaks French.","Lm6k, Of5k"
+1984,normally,usually; in the ordinary way,adverb,,B1,I normally get up at seven.,"Lm3k, Of3k"
+2048,ultimately,"in the end, after everything",adverb,,B2,"Ultimately, the choice is yours.","Lm6k, Of3k"
+2057,typically,"usually, in most cases",adverb,,B2,The trip typically takes two hours.,"Lm6k, Of3k"
+2063,specifically,for one particular purpose and no other,adverb,,B2,The course is specifically for beginners.,"Lm6k, Of3k"
+2173,downtown,to or in the main business area of a city,"adverb, noun",,B1,We drove downtown for dinner.,"Lm3k, Of3k"
+2200,deeply,"very much, to a great degree",adverb,,B2,I am deeply sorry.,"Lm3k, Of3k"
+2201,properly,in the correct way,adverb,,B1,Make sure the door is closed properly.,"Lm3k, Of3k"
+2211,aside,"to one side, out of the way",adverb,,B2,She put her book aside.,"Lm6k, Of3k"
+2222,anymore,"any longer, now",adverb,,B1,She does not live here anymore.,"Lm3k, Of3k"
+2244,closely,with great care and attention,adverb,,B2,Watch the teacher closely.,"Lm3k, Of3k"
+2277,relatively,"fairly, when compared with others",adverb,,B2,The test was relatively easy.,"Lm6k, Of3k"
+2283,everywhere,in or to all places,adverb,,A2,I looked everywhere for my keys.,"Lm3k, Of3k"
+2294,personally,"speaking for yourself, in your own opinion",adverb,,B1,"Personally, I prefer tea.","Lm3k, Of3k"
+2322,literally,"exactly, or used to stress that something is true",adverb,,B2,There were literally thousands of people.,"Lm6k, Of5k"
+2352,initially,"at the start, at first",adverb,,B2,"Initially, I did not like him.","Lm6k, Of3k"
+2375,mainly,"mostly, more than anything else",adverb,,B1,The workers are mainly young.,"Lm3k, Of3k"
+2408,yesterday,on the day before today,adverb,,A1,I saw her yesterday.,"Lm3k, Of3k"
+2444,perfectly,in a way that could not be better,adverb,,B1,The dress fits perfectly.,"Lm3k, Of3k"
+2474,naturally,"as you would expect, of course",adverb,,B1,"Naturally, I was very pleased.","Lm6k, Of3k"
+2537,somewhat,to a certain degree; a little,adverb,,B2,The film was somewhat boring.,"Lm3k, Of3k"
+2560,basically,in the most important respects; simply put,adverb,,B1,"Basically, we need more money.","Lm3k, Of3k"
+2562,necessarily,in every case; as an unavoidable result,adverb,,B1,Expensive is not necessarily better.,"Lm3k, Of3k"
+2589,carefully,"with great attention, to avoid mistakes or harm",adverb,,A2,Drive carefully in the rain.,"Lm3k, Of3k"
+2590,largely,mostly; to a great extent,adverb,,B2,The project was largely successful.,"Lm6k, Of3k"
+2610,elsewhere,in or to some other place,adverb,,B1,Let us eat elsewhere tonight.,"Lm3k, Of3k"
+2621,alongside,"next to, or together with","preposition, adverb",,B2,He worked alongside his father.,"Lm6k, Of5k"
+2687,frequently,often; many times,adverb,,B1,He frequently travels for work.,"Lm3k, Of3k"
+2716,increasingly,more and more as time passes,adverb,,B2,It is getting increasingly cold.,"Lm6k, Of3k"
+2760,worldwide,across every country on earth,"adjective, adverb",,B2,The song was a worldwide hit.,"Lm6k, Of3k"
+2805,solo,"done alone, without anyone else; or a piece for one performer","adjective, adverb, noun",,B2,She sailed solo around the world.,"Lm6k, Of5k"
+2806,merely,only; nothing more than,adverb,,B2,It was merely a mistake.,"Lm6k, Of5k"
+2819,strongly,in a forceful or very sure way,adverb,,B1,I strongly agree with you.,"Lm6k, Of3k"
+2825,underground,below the surface of the earth,"adjective, adverb, noun",,B1,The car park is underground.,"Lm6k, Of3k"
+2833,hardly,almost not at all,adverb,,B1,I can hardly hear you.,"Lm3k, Of3k"
+2839,barely,only just; by the smallest amount,adverb,,B2,I could barely see the road.,"Lm6k, Of5k"
+2841,fairly,quite; or in a just and honest way,adverb,,B1,The test was fairly easy.,"Lm3k, Of3k"
+2844,regardless,without being affected by something,adverb,,B2,He carried on regardless.,"Lm6k, Of5k"
+2875,constantly,all the time; again and again,adverb,,B2,He is constantly late.,"Lm6k, Of3k"
+2896,rarely,not often; hardly ever,adverb,,B1,He rarely goes out.,"Lm3k, Of3k"
+2898,roughly,approximately; not exactly,adverb,,B2,There were roughly fifty people.,"Lm3k, Of5k"
+2901,rapidly,very quickly; at great speed,adverb,,B2,Prices rose rapidly last year.,"Lm6k, Of3k"
+2923,somehow,in a way that is not known or clear,adverb,,B1,We will finish it somehow.,"Lm3k, Of5k"
+2924,widely,by a lot of people or over a large area,adverb,,B2,English is widely spoken.,"Lm3k, Of3k"
+2932,forth,forward or onward,adverb,,C1,He paced back and forth.,"Lm9k, Of5k"
+2976,abroad,in or to a foreign country,adverb,,A2,She has lived abroad for years.,"Lm3k, Of3k"
+3004,regularly,"often, at even intervals",adverb,,B1,She visits her parents regularly.,"Lm3k, Of3k"
+3012,potentially,"possibly, though not yet so",adverb,,B2,This is potentially dangerous.,"Lm6k, Of5k"
+3028,successfully,in a way that achieves the aim,adverb,,B1,The test was completed successfully.,Of3k
+3046,essentially,in its most basic nature,adverb,,B2,The two plans are essentially the same.,"Lm6k, Of5k"
+3050,pm,"after midday, when giving a time",adverb,,A2,The shop closes at 6 pm.,
+3070,primarily,"mainly, above all",adverb,,B2,The course is primarily for beginners.,"Lm6k, Of5k"
+3074,effectively,in a way that works well,adverb,,B2,She manages the team effectively.,"Lm3k, Of3k"
+3109,afterwards,"later, at a following time",adverb,,B1,We had dinner and went home afterwards.,Lm3k
+3157,greatly,very much,adverb,,B2,Prices have greatly increased.,"Lm6k, Of5k"
+3161,hence,for this reason,adverb,,C1,"The road was closed, hence the delay.","Lm9k, Of5k"
+3196,badly,poorly; or seriously,adverb,,A2,He was badly injured.,"Lm3k, Of3k"
+3220,significantly,by a large or important amount,adverb,,B2,Prices rose significantly.,"Lm6k, Of3k"
+3229,newly,"recently, not long ago",adverb,,B2,They are a newly married couple.,"Lm6k, Of5k"
+3259,physically,in relation to the body,adverb,,B2,He is physically strong.,Lm6k
+3268,nevertheless,in spite of that,adverb,,B2,"It was raining; nevertheless, we went out.","Lm6k, Of3k"
+3276,nowhere,not in or to any place,adverb,,B1,There was nowhere to sit.,"Lm3k, Of3k"
+3285,equally,in the same amount or way,adverb,,B1,Divide the cake equally.,"Lm6k, Of3k"
+3325,occasionally,sometimes but not often,adverb,,B1,We occasionally eat out.,"Lm3k, Of3k"
+3396,surely,used to show you think something must be true,adverb,,B1,Surely you don't believe him?,"Lm3k, Of3k"
+3479,safely,without harm or danger,adverb,,B1,They arrived safely.,Lm6k
+3501,publicly,"openly, where everyone can see or hear",adverb,,B2,The minister apologised publicly yesterday.,Lm6k
+3515,strictly,"completely, with no exceptions allowed",adverb,,B2,Smoking is strictly forbidden here.,"Lm6k, Of5k"
+3520,differently,"in another way, not the same",adverb,,B1,She sees things differently now.,Of3k
+3549,weekly,happening once every seven days,"adjective, adverb",,B1,We have a weekly meeting on Monday.,"Lm3k, Of5k"
+3638,commonly,"often, by many people",adverb,,B2,This mistake is commonly made by students.,"Lm6k, Of3k"
+3661,wherever,in any place at all,"conjunction, adverb",,B1,Sit wherever you like.,"Lm3k, Of3k"
+3677,gradually,"slowly, a little at a time",adverb,,B2,The weather gradually improved.,"Lm3k, Of3k"
+3681,repeatedly,"many times, again and again",adverb,,B2,He was warned repeatedly but did not listen.,Lm6k
+3690,monthly,happening once in each of the twelve parts of the year,"adjective, adverb",,B1,We pay the rent monthly.,"Lm6k, Of5k"
+3730,precisely,"exactly, at that very point",adverb,,B2,The train left at precisely nine o'clock.,"Lm6k, Of5k"
+3735,partly,to some degree but not completely,adverb,,B2,The accident was partly my fault.,"Lm3k, Of3k"
+3748,aboard,"on or into a ship, plane, train or bus","adverb, preposition",,B2,All passengers are now aboard the ship.,Lm9k
+3772,legally,according to the law,adverb,,B2,You are legally required to wear a seatbelt.,Lm6k
+3795,virtually,almost completely,adverb,,B2,The town was virtually empty.,Lm3k
+3811,incredibly,"extremely, to a surprising degree",adverb,,B1,The film was incredibly boring.,"Lm6k, Of3k"
+3853,overseas,in or to a foreign country across the sea,"adverb, adjective",,B2,She has worked overseas for years.,"Lm6k, Of3k"
+3871,fucking,a very rude word used to add force,"adjective, adverb",,C2,Shut the fucking door!,
+3957,overnight,for or during the whole night,"adverb, adjective",,B2,We stayed overnight in a hotel.,"Lm6k, Of5k"
+4014,technically,according to the strict facts or rules,adverb,,B2,"Technically, the shop is still open.",Lm9k
+4024,allegedly,according to claims not yet proved,adverb,,C1,He allegedly stole the money.,"Lm9k, Of5k"
+4032,sometime,at a point in time not yet fixed,adverb,,B1,Let us meet sometime next week.,"Lm3k, Of5k"
+4054,automatically,"by itself, without a person controlling it",adverb,,B1,The doors open automatically.,"Lm6k, Of3k"
+4122,sooner,comparative of soon,adverb,soon,B1,I wish you had told me sooner.,
+4161,similarly,in almost the same way,adverb,,B2,The two boys were similarly dressed.,"Lm6k, Of3k"
+4189,alike,in the same way; very similar,"adverb, adjective",,B2,The twins look alike.,"Lm6k, Of5k"
+4219,honestly,"truthfully, without lying",adverb,,B1,"Honestly, I did not know.",Lm6k
+4240,practically,almost; very nearly,adverb,,B2,The bottle is practically empty.,Lm6k
+4297,correctly,"in the right way, without mistakes",adverb,,A2,Did I spell your name correctly?,Of3k
+4314,formerly,"in the past, but not now",adverb,,C1,The hotel was formerly a castle.,"Lm6k, Of5k"
+4353,underneath,directly below,"preposition, adverb",,B1,The cat is hiding underneath the bed.,Lm3k
+4361,briefly,"for a short time, or in few words",adverb,,B2,She spoke briefly to the press.,"Lm6k, Of5k"
+4408,importantly,used to mark a point that matters greatly,adverb,,B2,"More importantly, nobody was hurt.",Lm6k
+4420,reportedly,according to what people say,adverb,,C1,The singer is reportedly very ill.,Of5k
+4486,temporarily,for a limited time only,adverb,,B2,The shop is temporarily closed.,Of5k
+4529,hopefully,it is wished that,adverb,,B1,Hopefully the rain will stop soon.,"Lm3k, Of5k"
+4590,quietly,making very little noise,adverb,,A2,She closed the door quietly.,"Lm3k, Of3k"
+4612,subsequently,after that,adverb,,C1,He was subsequently arrested.,"Lm6k, Of5k"
+4652,freely,without limits or control,adverb,,B2,You can speak freely here.,"Lm6k, Of5k"
+4681,accidentally,"by chance, without meaning to",adverb,,B1,I accidentally deleted the file.,"Lm9k, Of5k"
+4695,historically,in the past; or in terms of the past,adverb,,B2,"Historically, the city was a port.",
+4713,altogether,in total; or completely,adverb,,B2,There were ten of us altogether.,"Lm3k, Of5k"
+4736,partially,not completely,adverb,,C1,The road is partially closed.,"Lm9k, Of5k"
+4768,deliberately,on purpose,adverb,,B2,He broke the window deliberately.,"Lm6k, Of3k"
+4774,formally,"officially, or in a correct, serious way",adverb,,B2,He was formally charged with murder.,Lm6k
+4815,nonetheless,in spite of that,adverb,,C1,"It was hard; nonetheless, we finished.","Lm6k, Of5k"
+4818,severely,very badly or seriously,adverb,,B2,The building was severely damaged.,"Lm6k, Of5k"
+4823,poorly,badly,adverb,,B2,The room was poorly lit.,Lm6k
+4831,simultaneously,at the same time,adverb,,C1,They both spoke simultaneously.,Of5k
+4881,sexually,in a way connected with sex,adverb,,B2,The disease is sexually transmitted.,
+4882,seemingly,in a way that appears true,adverb,,C1,He was seemingly unaware of the danger.,"Lm9k, Of5k"
+4893,likewise,in the same way; also,adverb,,C1,Watch him and do likewise.,"Lm9k, Of5k"
+4894,exclusively,"only, and for no one or nothing else",adverb,,C1,The offer is exclusively for members.,"Lm9k, Of5k"
+4930,traditionally,according to long-held custom,adverb,,B2,"Traditionally, the bride wears white.",Lm6k
+4972,solely,"only, and involving nothing or nobody else",adverb,,C1,He is solely responsible for the error.,"Lm6k, Of5k"
+,a.m.,,adverb,,,,Lm3k
+,abruptly,,adverb,,,,Lm9k
+,accordingly,,adverb,,,,"Lm9k, Of5k"
+,accurately,,adverb,,,,Of5k
+,actively,,adverb,,,,Lm6k
+,acutely,,adverb,,,,Lm9k
+,additionally,,adverb,,,,"Lm9k, Of5k"
+,adequately,,adverb,,,,"Lm6k, Of5k"
+,admittedly,,adverb,,,,Lm9k
+,afterward,,adverb,,,,Of3k
+,all right,,"adjective, adverb, interjection",,,,"Lm3k, Of3k"
+,aloud,,adverb,,,,Lm3k
+,alternatively,,adverb,,,,Lm9k
+,annually,,adverb,,,,"Lm6k, Of5k"
+,anyhow,,adverb,,,,Lm6k
+,anytime,,adverb,,,,Lm3k
+,appropriately,,adverb,,,,"Lm6k, Of5k"
+,arguably,,adverb,,,,Lm9k
+,backward,,"adjective, adverb",,,,Of3k
+,backwards,,adverb,,,,Lm3k
+,beforehand,,adverb,,,,Lm9k
+,bitterly,,adverb,,,,Lm6k
+,bluntly,,adverb,,,,Lm9k
+,boiling,,"adjective, adverb",,,,Lm9k
+,broadly,,adverb,,,,"Lm9k, Of5k"
+,cautiously,,adverb,,,,Lm6k
+,chiefly,,adverb,,,,Lm9k
+,collectively,,adverb,,,,Lm9k
+,comfortably,,adverb,,,,Lm6k
+,commercially,,adverb,,,,Lm9k
+,comparatively,,adverb,,,,Lm9k
+,consciously,,adverb,,,,Lm9k
+,consequently,,adverb,,,,"Lm6k, Of5k"
+,considerably,,adverb,,,,"Lm6k, Of5k"
+,consistently,,adverb,,,,Of5k
+,continually,,adverb,,,,Of5k
+,conveniently,,adverb,,,,Lm6k
+,conversely,,adverb,,,,Lm9k
+,critically,,adverb,,,,"Lm9k, Of5k"
+,culturally,,adverb,,,,Lm6k
+,curiously,,adverb,,,,Lm9k
+,dangerously,,adverb,,,,Lm9k
+,decidedly,,adverb,,,,Lm9k
+,desperately,,adverb,,,,"Lm6k, Of5k"
+,distinctly,,adverb,,,,Lm9k
+,ditto,,adverb,,,,Lm9k
+,doubtless,,adverb,,,,Lm9k
+,downstairs,,"adjective, adverb",,,,"Lm3k, Of3k"
+,downward,,"adjective, adverb",,,,Of3k
+,downwards,,adverb,,,,Lm6k
+,dramatically,,adverb,,,,"Lm6k, Of5k"
+,e.g.,,adverb,,,,Lm6k
+,economically,,adverb,,,,Lm6k
+,efficiently,,adverb,,,,Of5k
+,emotionally,,adverb,,,,Of5k
+,enormously,,adverb,,,,Lm9k
+,etc.,,adverb,,,,Lm3k
+,evenly,,adverb,,,,Lm9k
+,evidently,,adverb,,,,Lm6k
+,exceptionally,,adverb,,,,Lm9k
+,explicitly,,adverb,,,,Of5k
+,expressly,,adverb,,,,Lm9k
+,extensively,,adverb,,,,Of5k
+,extraordinarily,,adverb,,,,Lm9k
+,fiercely,,adverb,,,,Lm6k
+,finely,,adverb,,,,Lm6k
+,firmly,,adverb,,,,Of5k
+,firstly,,adverb,,,,Lm6k
+,fortunately,,adverb,,,,"Lm6k, Of3k"
+,frankly,,adverb,,,,"Lm6k, Of5k"
+,freelance,,"adjective, adverb",,,,Lm9k
+,freshly,,adverb,,,,Lm6k
+,full-time,,"adjective, adverb",,,,"Lm6k, Of5k"
+,fundamentally,,adverb,,,,"Lm6k, Of5k"
+,furthermore,,adverb,,,,"Lm9k, Of3k"
+,gently,,adverb,,,,Lm6k
+,genuinely,,adverb,,,,"Lm6k, Of5k"
+,halfway,,"adjective, adverb",,,,"Lm6k, Of5k"
+,happily,,adverb,,,,"Lm6k, Of3k"
+,hastily,,adverb,,,,Lm9k
+,hitherto,,adverb,,,,Lm9k
+,hugely,,adverb,,,,Lm9k
+,i.e.,,adverb,,,,Lm6k
+,ideally,,adverb,,,,Lm6k
+,immensely,,adverb,,,,Lm9k
+,incidentally,,adverb,,,,Lm9k
+,indefinitely,,adverb,,,,Lm9k
+,individually,,adverb,,,,Lm6k
+,indoors,,adverb,,,,"Lm6k, Of3k"
+,inevitably,,adverb,,,,"Lm6k, Of5k"
+,infinitely,,adverb,,,,Lm9k
+,instantly,,adverb,,,,"Lm6k, Of5k"
+,invariably,,adverb,,,,Lm9k
+,ironically,,adverb,,,,"Lm9k, Of5k"
+,kindly,,adverb,,,,Lm6k
+,lastly,,adverb,,,,Lm6k
+,lately,,adverb,,,,"Lm3k, Of5k"
+,lightly,,adverb,,,,Lm6k
+,locally,,adverb,,,,Lm6k
+,long-term,,"adjective, adverb",,,,Of3k
+,loosely,,adverb,,,,Lm9k
+,loudly,,adverb,,,,Of3k
+,luckily,,adverb,,,,Lm6k
+,markedly,,adverb,,,,Lm9k
+,meanwhile,,adverb,,,,"Lm3k, Of3k"
+,midway,,"adjective, adverb",,,,Lm9k
+,mildly,,adverb,,,,Lm9k
+,moderately,,adverb,,,,Lm9k
+,momentarily,,adverb,,,,Lm9k
+,morally,,adverb,,,,Lm9k
+,moreover,,adverb,,,,"Lm6k, Of5k"
+,mutually,,adverb,,,,Lm9k
+,namely,,adverb,,,,"Lm6k, Of5k"
+,narrowly,,adverb,,,,Lm9k
+,nationally,,adverb,,,,Lm6k
+,next door,,adverb,,,,Lm3k
+,nicely,,adverb,,,,Lm6k
+,notably,,adverb,,,,"Lm6k, Of5k"
+,notwithstanding,,"adverb, preposition",,,,Lm9k
+,nowadays,,adverb,,,,"Lm6k, Of5k"
+,o’clock,,adverb,,,,Of3k
+,o'clock,,adverb,,,,Lm3k
+,oddly,,adverb,,,,Lm9k
+,of course,,adverb,,,,Lm3k
+,OK,,"adjective, adverb, interjection",,,,"Lm3k, Of3k"
+,onwards,,adverb,,,,Lm9k
+,openly,,adverb,,,,"Lm6k, Of5k"
+,outdoors,,adverb,,,,"Lm6k, Of3k"
+,outwards,,adverb,,,,Lm9k
+,overhead,,adverb,,,,Lm6k
+,overly,,adverb,,,,"Lm9k, Of5k"
+,overwhelmingly,,adverb,,,,Lm9k
+,p.m.,,adverb,,,,Lm3k
+,painfully,,adverb,,,,Lm9k
+,paradoxically,,adverb,,,,Lm9k
+,part-time,,"adjective, adverb",,,,Of5k
+,per annum,,adverb,,,,Lm9k
+,permanently,,adverb,,,,"Lm6k, Of5k"
+,plainly,,adverb,,,,Lm9k
+,politically,,adverb,,,,Lm6k
+,positively,,adverb,,,,Lm9k
+,predominantly,,adverb,,,,"Lm6k, Of5k"
+,preferably,,adverb,,,,Lm9k
+,presently,,adverb,,,,"Lm9k, Of5k"
+,presumably,,adverb,,,,"Lm6k, Of5k"
+,principally,,adverb,,,,Lm9k
+,privately,,adverb,,,,Lm9k
+,profoundly,,adverb,,,,Lm9k
+,progressively,,adverb,,,,Lm9k
+,promptly,,adverb,,,,Lm9k
+,purely,,adverb,,,,"Lm6k, Of5k"
+,quarterly,,"adjective, adverb",,,,Lm9k
+,radically,,adverb,,,,Lm9k
+,readily,,adverb,,,,"Lm6k, Of5k"
+,reasonably,,adverb,,,,"Lm6k, Of5k"
+,remarkably,,adverb,,,,"Lm6k, Of5k"
+,respectively,,adverb,,,,"Lm6k, Of5k"
+,rightly,,adverb,,,,Lm6k
+,routinely,,adverb,,,,Lm9k
+,sadly,,adverb,,,,"Lm6k, Of3k"
+,scarcely,,adverb,,,,Lm6k
+,secondly,,adverb,,,,"Lm6k, Of5k"
+,secretly,,adverb,,,,Lm6k
+,seldom,,adverb,,,,"Lm6k, Of5k"
+,sharply,,adverb,,,,Lm6k
+,sideways,,adverb,,,,Lm9k
+,sincerely,,adverb,,,,Lm9k
+,smoothly,,adverb,,,,Lm9k
+,so-so,,"adjective, adverb",,,,Lm6k
+,socially,,adverb,,,,Lm6k
+,someday,,adverb,,,,Lm6k
+,specially,,adverb,,,,Lm6k
+,steadily,,adverb,,,,"Lm6k, Of5k"
+,strangely,,adverb,,,,Lm6k
+,substantially,,adverb,,,,"Lm9k, Of5k"
+,sufficiently,,adverb,,,,Of5k
+,suitably,,adverb,,,,Lm9k
+,supposedly,,adverb,,,,"Lm9k, Of5k"
+,supremely,,adverb,,,,Lm9k
+,surprisingly,,adverb,,,,Lm6k
+,terribly,,adverb,,,,"Lm6k, Of5k"
+,thankfully,,adverb,,,,"Lm9k, Of5k"
+,theoretically,,adverb,,,,Lm9k
+,thereafter,,adverb,,,,"Lm9k, Of5k"
+,thereby,,adverb,,,,"Lm9k, Of5k"
+,thinly,,adverb,,,,Lm6k
+,thoroughly,,adverb,,,,"Lm6k, Of5k"
+,tightly,,adverb,,,,Lm6k
+,undoubtedly,,adverb,,,,"Lm6k, Of5k"
+,uniquely,,adverb,,,,Lm9k
+,universally,,adverb,,,,Lm9k
+,unusually,,adverb,,,,Lm6k
+,upright,,"adjective, adverb",,,,Lm9k
+,upside down,,adverb,,,,Lm6k
+,upstairs,,"adjective, adverb",,,,"Lm3k, Of3k"
+,upward,,"adjective, adverb",,,,Of3k
+,upwards,,adverb,,,,Lm6k
+,utterly,,adverb,,,,"Lm6k, Of5k"
+,vaguely,,adverb,,,,Lm9k
+,variously,,adverb,,,,Lm9k
+,vastly,,adverb,,,,Lm9k
+,vice versa,,adverb,,,,Lm9k
+,vigorously,,adverb,,,,Lm9k
+,violently,,adverb,,,,Lm9k
+,visually,,adverb,,,,Lm9k
+,voluntarily,,adverb,,,,Lm9k
+,warmly,,adverb,,,,Lm9k
+,whatsoever,,adverb,,,,"Lm6k, Of5k"
+,whereabouts,,"adverb, noun",,,,Lm6k
+,whereby,,adverb,,,,"Lm6k, Of5k"
+,wholly,,adverb,,,,"Lm9k, Of5k"
+,wildly,,adverb,,,,Lm6k
+,wonderfully,,adverb,,,,Lm9k
+,wrongly,,adverb,,,,Lm6k
