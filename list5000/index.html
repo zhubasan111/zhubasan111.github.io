@@ -635,7 +635,7 @@
       const dataByTable = {};
       let allRowsCache = null;
 
-      let activeTab = 'noun';
+      let activeTab = 'all';
       let searchQuery = '';
       let activeLevel = 'ALL';
       let verbBaseOnly = false;
@@ -790,21 +790,23 @@
 
       function renderTabs() {
         const allCount = allRowsCache ? allRowsCache.length : getAllRows().length;
-        const buttons = TABLES.map((tbl) => {
-          const cnt = (dataByTable[tbl.id] || []).length;
-          return `
+        const buttons = [
+          `
+          <button type="button" class="pos-tab ${activeTab === 'all' ? 'active' : ''}" data-tab="all">
+            All Combined
+            <span class="pos-count">${allCount.toLocaleString()}</span>
+          </button>
+        `,
+          ...TABLES.map((tbl) => {
+            const cnt = (dataByTable[tbl.id] || []).length;
+            return `
             <button type="button" class="pos-tab ${activeTab === tbl.id ? 'active' : ''}" data-tab="${tbl.id}">
               ${tbl.label}
               <span class="pos-count">${cnt.toLocaleString()}</span>
             </button>
           `;
-        });
-        buttons.push(`
-          <button type="button" class="pos-tab ${activeTab === 'all' ? 'active' : ''}" data-tab="all">
-            All Combined
-            <span class="pos-count">${allCount.toLocaleString()}</span>
-          </button>
-        `);
+          }),
+        ];
         els.posTabs.innerHTML = buttons.join('');
 
         // Download CSV button
