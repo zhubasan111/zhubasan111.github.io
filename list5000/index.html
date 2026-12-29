@@ -1100,7 +1100,9 @@
         }
       });
 
-      // Load all 10 CSV files in parallel
+      const DATA_VERSION = '20261230';
+
+      // Load all 11 CSV files in parallel
       async function init() {
         const initialHash = (window.location.hash || '').replace(/^#/, '').toLowerCase();
         if (initialHash === 'all' || TABLES.some((t) => t.id === initialHash)) {
@@ -1110,7 +1112,7 @@
         try {
           await Promise.all(
             TABLES.map(async (tbl) => {
-              const res = await fetch(`./data/${tbl.file}`);
+              const res = await fetch(`./data/${tbl.file}?v=${DATA_VERSION}`);
               if (!res.ok) throw new Error(`Failed to load ${tbl.file}`);
               const text = await res.text();
               dataByTable[tbl.id] = parseCSV(text);
